@@ -1,9 +1,14 @@
-## Reinstall dev environnment (2017-10-23)
+## Reinstall development environment
+
+:warning: **Needs to be updated!**
 
 ```bash
 docker-compose down
 docker rmi rero/reroils-app:dev
 ```
+
+To refresh the docker images, `docker-compose pull` should do it.
+
 Then update your `docker-compose.yml` with the new version on `INSTALL.rst`
 
 Do not forget to change the two `changeit` inside the `docker-compose.yml` file with your **new** dev directory.
