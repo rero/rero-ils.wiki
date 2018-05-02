@@ -1,44 +1,44 @@
 **This page explains how to use the [public demo site](https://ils.test.rero.ch), which runs the last released version of *reroils*.**
 
-This help isn't detailed at all, and is for now only in English. But feel free to reach us on [gitter](https://gitter.im/rero/reroils) or on [twitter](https://twitter.com/rero_centrale) to ask anything!
+This help isn't detailed at all, and is only in English for now. But feel free to reach us on [gitter](https://gitter.im/rero/reroils) or on [twitter](https://twitter.com/rero_centrale) to ask anything!
 
 ## Data persistance
 
-:warning: [ils.test.rero.ch](https://ils.test.rero.ch) is a demo site, therefor the data created or modified by any users aren't ment to persist. The data will be refreshed at every deployment.
+:warning: [ils.test.rero.ch](https://ils.test.rero.ch) is a demo site, therefore the data created or modified by any users is not ment to persist. The data will be refreshed at every deployment.
 
 ## Search
 
-By default, the search will retrieve documents, ie books and items attached to it, that match the typed keywords.
+By default, the search retrieves documents - ie. books and their items - that match the typed keywords.
 
-The search looks for strings that exists in the document index. This index contains the documents data, which are bibliographic records (only books for the moment), and the items data, ie the barcode, the call number, and the item type. The items data contains also information related to circulation, such as the status (on loan, on shelf, missing) and the start date, end date and patron identifier if the item is on loan. Obviously, this will have to be modified in the future for privacy reasons.
+The search looks for strings that exist in the document index. This index contains the document data, which is composed of bibliographic records (only books for the moment) and item record. The item data includes barcode, call number, location, item type, and also also information related to circulation, such as the status (on loan, on shelf, missing) and the start date, end date and patron identifier if the item is on loan. Obviously, this will have to be modified in the future for privacy reasons.
 
-You can have a look on how these data are structured by exporting the JSON of a document. Type a query into the search field, even an empty one, click on a result which has some items. At the bottom of the page, you'll find a link to export the complete data of the documents displayed in a JSON file (web embedded).   
-Observing this data, you're now able to type advanced request in the search input, using the [*lucene* syntax](https://lucene.apache.org/core/2_9_4/queryparsersyntax.html).
+You can have a look on how these data are structured by exporting the JSON of a document. Type a query (even an empty one) into the search field and click on a result which has some items. At the bottom of the page, you will find a link to export the complete data of the documents displayed in a JSON file (web embedded).
+Observing this data, you could be able to type advanced requests in the search input, using the [*lucene* syntax](https://lucene.apache.org/core/2_9_4/queryparsersyntax.html).
 
 Try this query: `_exists_:abstracts AND publishers.place:(genève OR lausanne) AND itemslist._circulation.status:on_shelf`
 
-It will retrieve documents that have an abstract, and that their publisher place is either Geneva or Lausanne and that have at least one item available.
+It retrieves documents that have an abstract, whose publisher place is either Geneva or Lausanne, and that have at least one item available.
 
 ## Sign up and Log in
 
-### Users and patrons accounts
+### User and patron accounts
 
-#### Users accounts
+#### User accounts
 
-You can create yourself and account, using the *Sign Up* button. All you need is a valid email and to set a password. You'll have to confirm your email.   
+You can create yourself an account, using the *Sign Up* button. All you need is a valid email and a password. You have to confirm your email.
 For now, the user account has no other right than the ability to log in.
 
-#### Patrons accounts
+#### Patron accounts
 
-There are three patrons accounts already registered. You can log in through any of them using their email address and the `123456` password. The available emails are:
+There are three patron accounts already registered. You can log in through any of them using their email address and the `123456` password. The available emails are:
 
 - `****@***.**`
 - `****@***.**`
 - `****@***.**`
 
-These patrons have already borrowed and requested items. You can see it displaying their profile once you're connected with one of them.
+These patrons have already borrowed and requested items. You can see them in their profile once you're connected with one of the patron.
 
-Patrons can make requests on all items, except if the item is missing, or already requested by the patron who makes the request, of course.
+Patrons can make requests on all items, except on missing items or on item already requested by themselves.
 
 ### Librarian account
 
@@ -47,7 +47,7 @@ A professional account exists and is ready for use:
 - username (email): `librarian@rero.ch`
 - password: `librarian`
 
-The librarian can manage, ie create, edit, delete:
+The librarian can manage, ie. create, edit and delete:
 
 - documents (and items),
 - organisations (and members and locations) (this is the beginning of the consortium structure of *reroils*),
@@ -55,13 +55,13 @@ The librarian can manage, ie create, edit, delete:
 
 The librarian can also perform some basic circulation actions, such as check in and check out.
 
-All this feature are available through the *managing* drop down menu on the left of the languages choice.
+All these features are available through the *managing* drop down menu on the left of the languages choice.
 
 ## Managing ...
 
-The *managing* drop-down menu is available to the librarian account. As the librarian select an item in the menu, the page displayed is the result of an empty query made to the index of the selected item. And then, the search input can be used to make any query in that same index, be it documents, patrons, organisations (and members and locations).
+The *managing* drop-down menu is available to the librarian account. When the librarian select an option in this menu, the page displays the result list of an empty query made to the index in relation to the selected option. And then, the search input can be used to make any query in that same index, be it documents, patrons, organisations (and members and locations).
 
-The menu item *circulation* displays the circulation interface.
+The menu option *circulation* displays the circulation interface.
 
 ### Documents
 
@@ -75,7 +75,7 @@ Once the form is completed the *submit* button will add the new document to the 
 
 #### Editing and deleting documents
 
-To edit or delete documents, the detailed view of the document have to be displayed, clicking the document's title.
+To edit or delete documents, the detailed view of the document have to be displayed, clicking the document title.
 
 #### Adding items to a document
 
@@ -83,11 +83,11 @@ On the document detailed view, an *add* button opens the item editor. Items shou
 
 ### Organisations
 
-This view displays the list of organisations existing in the demo instance. Clicking on a given organisation lists the members of this organisation, and then the list of location inside a selected member.
+This view displays the list of organisations existing in the demo instance. Clicking on a given organisation lists the members of this organisation, and then the list of locations inside a selected member.
 
 This is minimal consortium structure implemented yet.
 
-Through this view a librarian can create, edit, delete organisations, members and locations. Even that the elements of this structure are linked together, there is still no checks made when the librarian decides to delete an organisation or a member.
+Through this view a librarian can create, edit, delete organisations, members and locations. Even if the elements of this structure are linked together, there is still no checks made when the librarian decides to delete an organisation or a member.
 
 ### Patrons
 
@@ -95,9 +95,9 @@ This view lists the patrons existing in the system. The librarian can create, ed
 
 When creating a new patron, the system checks if the email used for this patron matches the email of an existing user. It it matches, then the patron is link to that user, in other word the user is now a patron.
 
-It it doesn't match, it means that there's no user that this patron could be linked to. So the system creates a new user with the same email address.
+If it doesn't match, it means that there is no user corresponding to this patron. So the system creates a new user with the same email address.
 
-In both cases, the email used has to be valid, because email will be send to the user in order to verify the email or the ask the user to reset the password.
+In both cases, the email used has to be valid, because a message is send to the user in order to verify the email or the ask the user to reset the password.
 
 ## Circulation
 
@@ -105,10 +105,10 @@ The circulation interface is reachable through the *managing* menu, selecting th
 
 When this view is loaded, the focus is by default in the input field: patron card or item barcode are ready to be scanned!
 
-Basically, the librarian can use the input field either to enter a patron barcode or an item barcode. Then, the system tries to understand what is the default action to be proposed to the librarian, or to be done if it's crystal clear.
+Basically, the librarian can use the input field either to enter a patron barcode or an item barcode. Then, the system tries to understand what is the default action to be proposed to the librarian, or to be done if it is crystal clear.
 
-If it's a patron barcode, then the needed information of the patron is displayed. The focus stays in the input field, because most of the time, the librarian will then scan items to be loaned to this patron.
+If a patron barcode is entered, then the needed information of the patron is displayed. The focus stays in the input field, because most of the time, the librarian will borrow or return items.
 
-If it's an item barcode, it could be an item to be returned, a missing item that has been found or an item to be loaned to a patron, but the patron barcode has not been entered yet.
+If an item barcode is entered, it could be an item to be returned, a missing item that has been found or an item to be loaned to a patron, but the patron barcode is not given yet.
 
-The circulation interface has to be explored for this is only a proof of concept yet. The idea is to reduce drastically the number of clicks needed in order to do most of the circulations actions.
+The circulation interface has to be explored; at this stage, this is only a proof of concept. The idea is to reduce drastically the number of clicks needed in order to do most of the circulation actions.
