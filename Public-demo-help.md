@@ -32,9 +32,11 @@ For now, the user account has no other right than the ability to log in.
 
 There are three patron accounts already registered. You can log in through any of them using their email address and the `123456` password. The available emails are:
 
-- `****@***.**`
-- `****@***.**`
-- `****@***.**`
+- `simolibri07@gmail.com`
+- `helder.figueiredo@hotmail.com`
+- `virgile.charbonnet@vionnaz.ch`
+
+**:warning: Theses are fake emails, please do not try to send message to it, thanks!**
 
 These patrons have already borrowed and requested items. You can see them in their profile once you're connected with one of the patron.
 
