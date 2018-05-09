@@ -4,7 +4,7 @@ Welcome to the reroils-app wiki!
 
 URL: [ils.test.rero.ch](https://ils.test.rero.ch).
 
-There is an [[help page|Public-demo-help-of-RERO-ILS]] for this public demo.
+There is an [[help page|Public-demo-help]] for this public demo.
 
 ## How to develop?
 
