@@ -13,7 +13,7 @@ By default, the search retrieves documents - i.e. books and their items - that m
 The search looks for strings that exist in the index of documents. This index contains the document data, which is composed of bibliographic records (only books for the moment) and item records. The item data includes barcode, call number, location, item type, and also information related to circulation, such as the status (on loan, on shelf, missing) and the start date, end date and patron identifier if the item is on loan. Obviously, this will have to be modified in the future for privacy reasons.
 
 You can have a look at how these data are structured by exporting the JSON of a document. Type a query (even an empty one) into the search field and click on a result which has some items. At the bottom of the page, you will find a link to export the complete data of the documents displayed in a JSON file (web embedded).
-Observing this data, you could be able to type advanced requests in the search input, using the [*Lucene* syntax](https://lucene.apache.org/core/2_9_4/queryparsersyntax.html).
+Observing this data, you should be able to type advanced requests in the search input, using the [*Lucene* syntax](https://lucene.apache.org/core/2_9_4/queryparsersyntax.html).
 
 Try this query: `_exists_:abstracts AND publishers.place:(genève OR lausanne) AND itemslist._circulation.status:on_shelf`
 
@@ -36,9 +36,9 @@ There are three patron accounts already registered. You can log in through any o
 - `helder.figueiredo@hotmail.com`
 - `virgile.charbonnet@vionnaz.ch`
 
-**:warning: Theses are fake emails, please do not try to send message to it, thanks!**
+**:warning: Theses are fake emails, please do not try sending messages to them, thanks!**
 
-These patrons already have borrowed and requested items. You can see them in the profile once you're connected with one of the patrons.
+These patrons already have borrowed and requested items. You can see them in the profile once you're connected with one of the patrons IDs.
 
 Patrons can make requests on items, except for missing or already requested items by the same patron.
 
@@ -77,7 +77,7 @@ Once the form is completed, the *submit* button will add the new document to the
 
 #### Editing and deleting documents
 
-In order to edit or delete documents, the detailed view of the document has to be displayed, by clicking the document title from the result list.
+In order to edit or delete documents, the detailed view of the document has to be displayed. Just click on the document title from the result list.
 
 #### Adding items to a document
 
@@ -99,7 +99,7 @@ When creating a new patron, the system checks if the email used for this patron 
 
 If it doesn't match, it means that there is no user corresponding to this patron. So the system creates a new user with the same email address.
 
-In both cases, the email used has to be valid, because a message is sent to the user in order to verify the email or in case of a password reset operation.
+In both cases, the email used has to be valid, because a message is sent to the user in order to verify the email or to ask the user to reset the password.
 
 ## Circulation
 
@@ -109,7 +109,7 @@ When this view is loaded, the focus is by default in the input field: patron car
 
 Basically, the librarian can use the input field either to enter a patron barcode or an item barcode. Then, the system tries to understand what is the default action to be proposed to the librarian, or to be done if it is crystal clear.
 
-If a patron barcode is entered, the needed information of the patron is displayed. The focus stays in the input field, because most of the time, the librarian will borrow or return items.
+If a patron barcode is entered, the needed information of the patron is displayed. The focus stays on the input field, because most of the time, the librarian will borrow or return items.
 
 If an item barcode is entered, it could be an item to be returned, a missing item that has been found or an item to be loaned to a patron, but the patron barcode is not given yet.
 
