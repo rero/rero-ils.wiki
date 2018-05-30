@@ -28,40 +28,43 @@ It retrieves documents that have an abstract, whose publisher place is either Ge
 You can create yourself an account, using the *Sign Up* button. All you need is a valid email and a password. You have to confirm your email.
 For now, the user account has no other right than the ability to log in.
 
+The librarian, through the *Manage > users* menu, can also create a new user.
+
 #### Patron accounts
 
 There are three patron accounts already registered. You can log in through any of them using their email address and the `123456` password. The available accounts are:
 
-- `simolibri07@gmail.com`
-- `helder.figueiredo@hotmail.com`
-- `virgile.charbonnet@vionnaz.ch`
+- `reroilstest+simonetta@gmail.com`
+- `reroilstest+helder@gmail.com`
+- `reroilstest+virgile@gmail.com`
 
-**:warning: Theses are fake emails, please do not try sending messages to them, thanks!**
+Notifications messages are sent to these emails, but for obvious reasons, the access to these accounts is restricted to the development team.
 
 These patrons already have borrowed and requested items. You can see them in the profile once you're connected with one of the patrons IDs.
 
 Patrons can make requests on items, except for missing or already requested items by the same patron.
 
-### Librarian account
+### Librarian accounts
 
-A professional account exists and is ready for use:
+Three professional accounts exist and are ready for use. You can log in through any of them using their email address and the `123456` password:
 
-- username (email): `librarian@rero.ch`
-- password: `librarian`
+- `reroilstest@gmail.com` is attached to the membre number (library) one.
+- `reroilstest+jean@gmail.com` is attached to the membre number (library) two.
+- `reroilstest+elena@gmail.com` is attached to the membre number (library) three.
 
-The librarian can manage, i.e. create, edit and delete:
+The librarians can manage, i.e. create, edit and delete:
 
 - documents (and items),
 - organisations (and members and locations) (this is the beginning of the consortium structure of *reroils*),
-- patrons.
+- users.
 
-The librarian can also perform some basic circulation actions, such as check in and check out.
+The librarian can also perform circulation actions, such as check in and check out, extension and request validation.
 
-All these features are available through the *managing* drop down menu at the left of the language choice.
+All these features are available through the *manage* drop down menu at the left of the language choice.
 
 ## Managing ...
 
-The *managing* drop-down menu is available to the librarian account. When the librarian selects an option in this menu, the page displays the complete result list of the corresponding index (an _empty query_). Then, the search input can be used to make any query in that same index, be it documents, patrons, organisations (and members and locations).
+The *manage* drop-down menu is available to the librarian account. When the librarian selects an option in this menu, the page displays the complete result list of the corresponding index (an _empty query_). Then, the search input can be used to make any query in that same index, be it documents, patrons, organisations (and members and locations).
 
 The menu option *circulation* displays the circulation interface.
 
@@ -91,26 +94,25 @@ This is a minimal consortium structure implemented yet.
 
 Through this view, a librarian can create, edit, delete organisations, members and locations. Even if the elements of this structure are linked together, there are still no checks made when the librarian decides to delete an organisation or a member.
 
-### Patrons
+### Users 
 
-This view lists the patrons existing in the system. The librarian can create, edit and delete patrons the same way as documents and organisations.
+This view lists the existing users. The librarian can create, edit and delete users the same way as documents and organisations.
 
-When creating a new patron, the system checks if the email used for this patron matches the email of an existing user. If it does, the patron is linked to that user, in other words, the user is now a patron.
+When creating a new user, or when editing an existing user, the librarians can check boxes in order to attributes roles to them. Some additional information is needed, depending on the role(s) attributed.
 
-If it doesn't match, it means that there is no user corresponding to this patron. So the system creates a new user with the same email address.
-
-In both cases, the email used has to be valid, because a message is sent to the user in order to verify the email or to ask the user to reset the password.
 
 ## Circulation
 
-The circulation interface is reachable through the *managing* menu, selecting the *circulation* item.
+The circulation interface is reachable through the *manage* drop-down menu, selecting the *circulation* item. It contains two tabs, the first for *check in / check out* and the second to manage pending requests.
 
-When this view is loaded, the focus is by default in the input field: patron card or item barcode are ready to be scanned!
+When the *check in / check out* view is loaded, the focus is by default in the input field: patron card or item barcode are ready to be scanned!
 
 Basically, the librarian can use the input field either to enter a patron barcode or an item barcode. Then, the system tries to understand what is the default action to be proposed to the librarian, or to be done if it is crystal clear.
 
-If a patron barcode is entered, the needed information of the patron is displayed. The focus stays on the input field, because most of the time, the librarian will borrow or return items.
+If a patron barcode is entered, the needed information of the patron is displayed. The focus stays on the input field, because most of the time, the librarian will then scan item barcode to borrow or return items. When all items have been processed, the librarian sees a list of items with the most probable action selected, that the librarian can modify if needed before validating.
 
 If an item barcode is entered, it could be an item to be returned, a missing item that has been found or an item to be loaned to a patron, but the patron barcode is not given yet.
 
-The design of the circulation interface has to be further explored; at this stage, this is only a proof of concept. The idea is to reduce drastically the number of clicks needed in order to do most of the circulation actions.
+Some messages are displayed to the operator, for instance to alert that a given item has been requested by another patron (and thus cannot be loaned), or that an item is now *in transit* because it has to be returned in another member (library).
+
+The design of the circulation interface has to be further explored; at this stage, this is only a proof of concept. The idea is to reduce drastically the need to use other input devices than a barcode scanner or a RFID reader in order to do most of the circulation actions.
