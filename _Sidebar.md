@@ -19,5 +19,6 @@
       - [Organisations](Public-demo-help#organisations)
       - [Patrons](Public-demo-help#patrons)
   - [Circulation](Public-demo-help#circulation)
+- [Circulation module](Circulation)
 - [Translation](Translation)
 - [Useful commands](Useful-commands)

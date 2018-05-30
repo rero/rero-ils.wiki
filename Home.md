@@ -17,7 +17,7 @@ Then, you may find some [usefull commands](https://github.com/rero/reroils-app/w
 
 For translations process: [[Translation|translation]].
 
-# How to reach the community?
+## How to reach the community?
 
 There are three channels:
 
