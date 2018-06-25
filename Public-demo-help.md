@@ -48,14 +48,14 @@ Patrons can make requests on items, except for missing or already requested item
 
 Three professional accounts exist and are ready for use. You can log in through any of them using their email address and the `123456` password:
 
-- `reroilstest@gmail.com` is attached to the membre number (library) one.
-- `reroilstest+jean@gmail.com` is attached to the membre number (library) two.
-- `reroilstest+elena@gmail.com` is attached to the membre number (library) three.
+- `reroilstest@gmail.com` is attached to the membre (library) number one.
+- `reroilstest+jean@gmail.com` is attached to the membre (library) number two.
+- `reroilstest+elena@gmail.com` is attached to the membre (library) number three.
 
 The librarians can manage, i.e. create, edit and delete:
 
 - documents (and items),
-- organisations (and members and locations) (this is the beginning of the consortium structure of *reroils*),
+- members and locations (this is the beginning of the consortium structure of *reroils*),
 - users.
 
 The librarian can also perform circulation actions, such as check in and check out, extension and request validation.
@@ -64,7 +64,7 @@ All these features are available through the *manage* drop down menu at the left
 
 ## Managing ...
 
-The *manage* drop-down menu is available to the librarian account. When the librarian selects an option in this menu, the page displays the complete result list of the corresponding index (an _empty query_). Then, the search input can be used to make any query in that same index, be it documents, patrons, organisations (and members and locations).
+The *manage* drop-down menu is available to the librarian account. When the librarian selects an option in this menu, the page displays the complete result list of the corresponding index (an _empty query_). Then, the search input can be used to make any query in that same index, be it documents, patrons, members and locations.
 
 The menu option *circulation* displays the circulation interface.
 
@@ -84,24 +84,26 @@ In order to edit or delete documents, the detailed view of the document has to b
 
 #### Adding items to a document
 
-On the document detailed view, an *add* button opens the item editor. Items should be linked to a location, for now through the persistent identifier of the location. This PID can be found through the organisation view, in the JSON export.
+On the document detailed view, an *add* button opens the item editor. Items should be linked to a location, for now through the persistent identifier of the location. This PID can be found through the member view, in the JSON export.
 
-### Organisations
+### Members (libraries)
 
-This view displays the list of organisations existing in the demo instance. Clicking on a given organisation lists the members of this organisation, and then the list of locations inside a selected member.
+This view displays the list of members existing in the demo instance. To simplify, all of them are attached to a unique organisation. Clicking on a given member lists all of the locations inside it.
 
 This is a minimal consortium structure implemented yet.
 
-Through this view, a librarian can create, edit, delete organisations, members and locations. Even if the elements of this structure are linked together, there are still no checks made when the librarian decides to delete an organisation or a member.
+Through this view, a librarian can create, edit, delete members and locations. Even if the elements of this structure are linked together, there are still no checks made when the librarian decides to delete a member or a location.
 
 ### Users 
 
-This view lists the existing users. The librarian can create, edit and delete users the same way as documents and organisations.
+This view lists the existing users. The librarian can create, edit and delete users the same way as documents and members.
 
 When creating a new user, or when editing an existing user, the librarians can check boxes in order to attributes roles to them. Some additional information is needed, depending on the role(s) attributed.
 
 
 ## Circulation
+
+The design of the circulation interface has to be further explored; at this stage, this is only a proof of concept. The idea is to reduce drastically the need to use other input devices than a barcode scanner or a RFID reader in order to do most of the circulation actions.
 
 The circulation interface is reachable through the *manage* drop-down menu, selecting the *circulation* item. It contains two tabs, the first for *check in / check out* and the second to manage pending requests.
 
@@ -115,4 +117,5 @@ If an item barcode is entered, it could be an item to be returned, a missing ite
 
 Some messages are displayed to the operator, for instance to alert that a given item has been requested by another patron (and thus cannot be loaned), or that an item is now *in transit* because it has to be returned in another member (library).
 
-The design of the circulation interface has to be further explored; at this stage, this is only a proof of concept. The idea is to reduce drastically the need to use other input devices than a barcode scanner or a RFID reader in order to do most of the circulation actions.
+In case of an item requested for a patron, the librarian can switch to the tab that allows to manage pending requests. There, he can enter the item barcode and thus validate the request. An email is automatically send to the patron who made the request as soon as the item is available at desk.
+
