@@ -18,8 +18,8 @@
 1. `cd reroils-app`
 1. `pip install -r requirements-devel.txt`
 1. `pip install -e .[all]`
-1. `cdvirtualenv var/instance/static`
 1. `invenio npm`
+1. `cdvirtualenv var/instance/static`
 1. `npm install -g --prefix $VIRTUAL_ENV npm`
 1. `npm install -g --prefix ${VIRTUAL_ENV} r node-sass clean-css clean-css-cli requirejs uglify-js`
 1. `npm install`
