@@ -8,14 +8,14 @@ This help isn't very detailed, and is only in English for now. But feel free to 
 
 ## Search
 
-By default, the search retrieves documents - i.e. books and their items - that match the typed keywords.
+By default, the search retrieves documents - i.e. books and their items - that match the typed keywords. Note that the default boolean operator is AND.
 
 The search looks for strings that exist in the index of documents. This index contains the document data, which is composed of bibliographic records (only books for the moment) and item records. The item data includes barcode, call number, location, item type, and also information related to circulation, such as the status (on loan, on shelf, missing) and the start date, end date and patron identifier if the item is on loan. Obviously, this will have to be modified in the future for privacy reasons.
 
 You can have a look at how these data are structured by exporting the JSON of a document. Type a query (even an empty one) into the search field and click on a result which has some items. At the bottom of the page, you will find a link to export the complete data of the documents displayed in a JSON file (web embedded).
 Observing this data, you should be able to type advanced requests in the search input, using the [*Lucene* syntax](https://lucene.apache.org/core/2_9_4/queryparsersyntax.html).
 
-Try this query: `_exists_:abstracts AND publishers.place:(genève OR lausanne) AND itemslist._circulation.status:on_shelf`
+Try this query: `_exists_:abstracts AND publishers.place:(genève OR lausanne) AND item_status:on_shelf`
 
 It retrieves documents that have an abstract, whose publisher place is either Geneva or Lausanne, and that have at least one item available.
 
@@ -38,7 +38,7 @@ There are three patron accounts already registered. You can log in through any o
 - `reroilstest+helder@gmail.com`
 - `reroilstest+virgile@gmail.com`
 
-Notifications messages are sent to these emails, but for obvious reasons, the access to these accounts is restricted to the development team.
+Notifications messages are sent to these emails, but for obvious reasons, the access to these email accounts is restricted to the development team.
 
 These patrons already have borrowed and requested items. You can see them in the profile once you're connected with one of the patrons IDs.
 
@@ -70,6 +70,16 @@ The menu option *circulation* displays the circulation interface.
 
 ### Documents
 
+RERO ILS is populated with bibliographic records imported from the RERO catalog. The document types are the following:
+
+- article
+- book
+- ebook
+- journal
+- score
+- sound
+- video
+
 #### Creating new documents
 
 In addition to the ability of searching for documents and items, this view enables the librarian to create a new document. The *create* button is on the top of the documents result list. At this stage, the document editor is *very, very, very* simple.
@@ -85,6 +95,11 @@ In order to edit or delete documents, the detailed view of the document has to b
 #### Adding items to a document
 
 On the document detailed view, an *add* button opens the item editor. Items should be linked to a location, for now through the persistent identifier of the location. This PID can be found through the member view, in the JSON export.
+
+#### ebooks
+
+The ebooks are a special document type. They are imported and synchronized regularly from external sources (Commercial platforms). Thus, it's not possible to edit or delete these records and no item are attached to them.   
+A link is provided to enable the end user to borrow the ebook through the intended web service.
 
 ### Members (libraries)
 
