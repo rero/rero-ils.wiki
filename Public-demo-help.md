@@ -8,9 +8,9 @@ This help isn't very detailed, and is only in English for now. But feel free to 
 
 ## Search
 
-By default, the search retrieves documents - i.e. books and their items - that match the typed keywords. Note that the default boolean operator is AND.
+By default, the search retrieves documents - i.e. books or other document types, and their items - that match the typed keywords. Note that the default boolean operator is AND.
 
-The search looks for strings that exist in the index of documents. This index contains the document data, which is composed of bibliographic records (only books for the moment) and item records. The item data includes barcode, call number, location, item type, and also information related to circulation, such as the status (on loan, on shelf, missing) and the start date, end date and patron identifier if the item is on loan. Obviously, this will have to be modified in the future for privacy reasons.
+The search looks for strings that exist in the index of documents. This index contains the document data, which is composed of bibliographic records and item records. The item data includes barcode, call number, location, item type, and also information related to circulation, such as the status (on loan, on shelf, missing) and the start date, end date and patron identifier if the item is on loan. Obviously, this will have to be modified in the future for privacy reasons.
 
 You can have a look at how these data are structured by exporting the JSON of a document. Type a query (even an empty one) into the search field and click on a result which has some items. At the bottom of the page, you will find a link to export the complete data of the documents displayed in a JSON file (web embedded).
 Observing this data, you should be able to type advanced requests in the search input, using the [*Lucene* syntax](https://lucene.apache.org/core/2_9_4/queryparsersyntax.html).
@@ -25,14 +25,14 @@ It retrieves documents that have an abstract, whose publisher place is either Ge
 
 #### User accounts
 
-You can create yourself an account, using the *Sign Up* button. All you need is a valid email and a password. You have to confirm your email.
+You can create yourself an account, using the *Sign Up* button in the *My account* menu. All you need is a valid email and a password. You have to confirm your email.
 For now, the user account has no other right than the ability to log in.
 
-The librarian, through the *Manage > users* menu, can also create a new user.
+The librarian, through the *Resources > Users* menu, can also create a new user.
 
 #### Patron accounts
 
-There are three patron accounts already registered. You can log in through any of them using their email address and the `123456` password. The available accounts are:
+There are several patron accounts already registered. You can log in through any of them using their email address and the `123456` password. You can use available accounts such as:
 
 - `reroilstest+simonetta@gmail.com`
 - `reroilstest+helder@gmail.com`
@@ -46,27 +46,28 @@ Patrons can make requests on items, except for missing or already requested item
 
 ### Librarian accounts
 
-Three professional accounts exist and are ready for use. You can log in through any of them using their email address and the `123456` password:
+Four professional accounts exist and are ready for use. Each one is attachad to a library. You can log in through any of them using their email address and the `123456` password:
 
-- `reroilstest@gmail.com` is attached to the membre (library) number one.
-- `reroilstest+jean@gmail.com` is attached to the membre (library) number two.
-- `reroilstest+elena@gmail.com` is attached to the membre (library) number three.
+- `reroilstest@gmail.com`
+- `reroilstest+jean@gmail.com`
+- `reroilstest+elena@gmail.com`
+- `reroilstest+virgile@gmail.com`
 
 The librarians can manage, i.e. create, edit and delete:
 
 - documents (and items),
-- members and locations (this is the beginning of the consortium structure of *reroils*),
+- libraries and locations (this is the beginning of the consortium structure of *reroils*),
 - users.
 
 The librarian can also perform circulation actions, such as check in and check out, extension and request validation.
 
-All these features are available through the *manage* drop down menu at the left of the language choice.
+All these features are available through the admin sidebar menu at the left of the screen displayed for logged-in professionals.
 
-## Managing ...
+## Admin ...
 
-The *manage* drop-down menu is available to the librarian account. When the librarian selects an option in this menu, the page displays the complete result list of the corresponding index (an _empty query_). Then, the search input can be used to make any query in that same index, be it documents, patrons, members and locations.
+The *Admin* sidebar menu is available to the librarian account. When the librarian selects an option in this menu, the page displays the complete result list of the corresponding index (an _empty query_). Then, the search input can be used to make any query in that same index, be it documents, patrons, libraries and locations.
 
-The menu option *circulation* displays the circulation interface.
+The entry *circulation* at the top of the sidebar displays the circulation interface.
 
 ### Documents
 
@@ -94,26 +95,36 @@ In order to edit or delete documents, the detailed view of the document has to b
 
 #### Adding items to a document
 
-On the document detailed view, an *add* button opens the item editor. Items should be linked to a location, for now through the persistent identifier of the location. This PID can be found through the member view, in the JSON export.
+On the document detailed view, an *add* button opens the item editor. Items should be linked to a location, for now through the persistent identifier of the location. This PID can be found through the library view, in the JSON export.
 
 #### ebooks
 
 The ebooks are a special document type. They are imported and synchronized regularly from external sources (Commercial platforms). Thus, it's not possible to edit or delete these records and no item are attached to them.   
 A link is provided to enable the end user to borrow the ebook through the intended web service.
 
-### Members (libraries)
+### Libraries
 
-This view displays the list of members existing in the demo instance. To simplify, all of them are attached to a unique organisation. Clicking on a given member lists all of the locations inside it.
+This view displays the list of libraries existing in the demo instance. To simplify, all of them are attached to a unique organisation. Clicking on a given library lists all of the locations inside it.
 
 This is a minimal consortium structure implemented yet.
 
-Through this view, a librarian can create, edit, delete members and locations. Even if the elements of this structure are linked together, there are still no checks made when the librarian decides to delete a member or a location.
+Through this view, a librarian can create, edit, delete libraries and locations. The elements of this structure are linked together, so there are checks performed when the librarian decides to delete a record. Be it a library, a location, a document, an item or a patron, existing links or transactions will block the deletion.
 
 ### Users 
 
-This view lists the existing users. The librarian can create, edit and delete users the same way as documents and members.
+This view lists the existing users. The librarian can create, edit and delete users the same way as documents and libraries.
 
 When creating a new user, or when editing an existing user, the librarians can check boxes in order to attributes roles to them. Some additional information is needed, depending on the role(s) attributed.
+
+
+### Patron types
+
+Four patron types are available: standard, student, children1 and children2.
+
+
+### Item types
+
+Four item types are available: standard, short, on-site and no-checkout.
 
 
 ## Circulation
@@ -130,7 +141,11 @@ If a patron barcode is entered, the needed information of the patron is displaye
 
 If an item barcode is entered, it could be an item to be returned, a missing item that has been found or an item to be loaned to a patron, but the patron barcode is not given yet.
 
-Some messages are displayed to the operator, for instance to alert that a given item has been requested by another patron (and thus cannot be loaned), or that an item is now *in transit* because it has to be returned in another member (library).
+Some messages are displayed to the operator, for instance to alert that a given item has been requested by another patron (and thus cannot be loaned), or that an item is now *in transit* because it has to be returned in another library.
 
 In case of an item requested for a patron, the librarian can switch to the tab that allows to manage pending requests. There, he can enter the item barcode and thus validate the request. An email is automatically send to the patron who made the request as soon as the item is available at desk.
 
+
+## Persons
+
+For the time, only a sample of about 100 records of person authorities from the catalogs of the BnF, GND and RERO are available for the librarian. These records from various catalogs are aligned automatically through the use of VIAF. This project launched by RERO is called MEF for Multilingual Entity File. Like for the other records, a brief and a detailed view is proposed for each person record. This last one highlights the potential of the project by providing two separates views of the person records, one displaying all sources in one frame with data tagged by source, the other displaying data separately by source. The prototype server under development by RERO will propose in the future records for persons, organisations, works, expressions, places, time spans and common names for reuse in integrated library systems (ILS). All information about the project can be found on [the MEF page](https://mef.test.rero.ch)
