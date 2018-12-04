@@ -19,6 +19,8 @@
       - [Organisations](Public-demo-help#organisations)
       - [Patrons](Public-demo-help#patrons)
   - [Circulation](Public-demo-help#circulation)
+      - [Check in / check out](Public-demo-help#check-in--check-out)
+      - [Pending requests](Public-demo-help#pending-requests)
 - [Circulation module](Circulation)
 - [Translation](Translation)
 - [Useful commands](Useful-commands)

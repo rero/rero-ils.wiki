@@ -133,6 +133,8 @@ The design of the circulation interface has to be further explored; at this stag
 
 The circulation interface is reachable through the *manage* drop-down menu, selecting the *circulation* item. It contains two tabs, the first for *check in / check out* and the second to manage pending requests.
 
+### Check in / check out
+
 When the *check in / check out* view is loaded, the focus is by default in the input field: patron card or item barcode are ready to be scanned!
 
 Basically, the librarian can use the input field either to enter a patron barcode or an item barcode. Then, the system tries to understand what is the default action to be proposed to the librarian, or to be done if it is crystal clear.
@@ -143,7 +145,9 @@ If an item barcode is entered, it could be an item to be returned, a missing ite
 
 Some messages are displayed to the operator, for instance to alert that a given item has been requested by another patron (and thus cannot be loaned), or that an item is now *in transit* because it has to be returned in another library.
 
-In case of an item requested for a patron, the librarian can switch to the tab that allows to manage pending requests. There, he can enter the item barcode and thus validate the request. An email is automatically send to the patron who made the request as soon as the item is available at desk.
+### Pending requests
+
+In case of an item requested for a patron, the librarian can switch to the tab that allows to manage pending requests. It displays requests on items that are available on shelf (only the first request per item). Once the librarian picked up the document on shelf, he can enter the item barcode and thus validate the request. An email is automatically send to the patron who made the request as soon as the item is available at desk.
 
 
 ## Persons
