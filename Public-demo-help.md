@@ -1,6 +1,6 @@
-**This page explains how to use the [public demo site of *RERO ILS*](https://ils.test.rero.ch), which runs the last released version of *RERO ILS*.**
+**This page explains how to use the [public demo site of *RERO ILS*](https://ils.test.rero.ch), which runs the [last released version](https://github.com/rero/rero-ils/releases/latest) of *RERO ILS*.**
 
-This help isn't very detailed, and is only in English for now. But feel free to reach us on [gitter](https://gitter.im/rero/reroils) or on [twitter](https://twitter.com/rero_centrale) to ask anything!
+This help isn't very detailed and isn't translated. But feel free to reach us on [gitter](https://gitter.im/rero/reroils) or on [twitter](https://twitter.com/rero_centrale) to ask anything!
 
 ## Data persistence
 
@@ -8,16 +8,11 @@ This help isn't very detailed, and is only in English for now. But feel free to 
 
 ## Search
 
-By default, the search retrieves documents - i.e. books or other document types, and their items - that match the typed keywords. Note that the default boolean operator is AND.
+By default, the search retrieves documents - i.e. books or other document types, and their items - and person authorities that match the typed keywords. Note that the default boolean operator is AND.
 
-The search looks for strings that exist in the index of documents. This index contains the document data, which is composed of bibliographic records and item records. The item data includes barcode, call number, location, item type, and also information related to circulation, such as the status (on loan, on shelf, missing) and the start date, end date and patron identifier if the item is on loan. Obviously, this will have to be modified in the future for privacy reasons.
+You can have a look at how these data are structured by exporting the JSON of a document. Find a document which is not an ebook and which has some items. At the bottom of this document's page, you will find a link to export the complete data of the documents in JSON format (web embedded).
 
-You can have a look at how these data are structured by exporting the JSON of a document. Type a query (even an empty one) into the search field and click on a result which has some items. At the bottom of the page, you will find a link to export the complete data of the documents displayed in a JSON file (web embedded).
 Observing this data, you should be able to type advanced requests in the search input, using the [*Lucene* syntax](https://lucene.apache.org/core/2_9_4/queryparsersyntax.html).
-
-Try this query: `_exists_:abstracts AND publishers.place:(genève OR lausanne) AND item_status:on_shelf`
-
-It retrieves documents that have an abstract, whose publisher place is either Geneva or Lausanne, and that have at least one item available.
 
 ## Sign up and Log in
 
@@ -46,7 +41,7 @@ Patrons can make requests on items, except for missing or already requested item
 
 ### Librarian accounts
 
-Four professional accounts exist and are ready for use. Each one is attachad to a library. You can log in through any of them using their email address and the `123456` password:
+Four professional accounts exist and are ready for use. Each one is attached to a library. You can log in through any of them using their email address and the `123456` password:
 
 - `reroilstest@gmail.com`
 - `reroilstest+jean@gmail.com`
@@ -57,19 +52,14 @@ The librarians can manage, i.e. create, edit and delete:
 
 - documents (and items),
 - libraries and locations (this is the beginning of the consortium structure of *reroils*),
-- users.
+- users,
+- item types, patron types, circulation policies.
 
 The librarian can also perform circulation actions, such as check in and check out, extension and request validation.
 
-All these features are available through the admin sidebar menu at the left of the screen displayed for logged-in professionals.
+All these features are available through the professional menu at the left of the header.
 
-## Admin ...
-
-The *Admin* sidebar menu is available to the librarian account. When the librarian selects an option in this menu, the page displays the complete result list of the corresponding index (an _empty query_). Then, the search input can be used to make any query in that same index, be it documents, patrons, libraries and locations.
-
-The entry *circulation* at the top of the sidebar displays the circulation interface.
-
-### Documents
+## Documents
 
 RERO ILS is populated with bibliographic records imported from the RERO catalog. The document types are the following:
 
@@ -83,19 +73,15 @@ RERO ILS is populated with bibliographic records imported from the RERO catalog.
 
 #### Creating new documents
 
-In addition to the ability of searching for documents and items, this view enables the librarian to create a new document. The *create* button is on the top of the documents result list. At this stage, the document editor is *very, very, very* simple.
+In addition to the ability of searching for documents and items, this view enables the librarian to create a new document. The *create* button is on the top of the documents result list. At this stage, the document editor is very simple, accordingly to the very simple metadata model used at the beginning of this project.
 
-At the right of the *ISBN* field, is a blue *import* button. If a EAN-13 number that exists in the [BNF](http://catalogue.bnf.fr/) catalog, clicking on the *import* button will populate the editor with data.
+At the top of the editor, there's an input field with a blue *import* button. If a EAN-13 number that exists in the [BNF](http://catalogue.bnf.fr/) catalog is entered into that field, clicking on the *import* button will populate the editor with existing data.
 
 Once the form is completed, the *submit* button will add the new document to the index.
 
 #### Editing and deleting documents
 
-In order to edit or delete documents, the detailed view of the document has to be displayed. Just click on the document title from the result list.
-
-#### Adding items to a document
-
-On the document detailed view, an *add* button opens the item editor. Items should be linked to a location, for now through the persistent identifier of the location. This PID can be found through the library view, in the JSON export.
+In order to edit, delete documents and to add items to it, use the *Catalogue / Document* menu, or display the detailed view of the document.
 
 #### ebooks
 
@@ -129,9 +115,13 @@ Four item types are available: standard, short, on-site and no-checkout.
 
 ## Circulation
 
+### Circulation settings
+
+To set circulation settings, use the *Admin & monitoring* menu and edit *patron types*, *item types* and *circulation policies*. The minimum required is to have a *default circulation policy*.
+
 The design of the circulation interface has to be further explored; at this stage, this is only a proof of concept. The idea is to reduce drastically the need to use other input devices than a barcode scanner or a RFID reader in order to do most of the circulation actions.
 
-The circulation interface is reachable through the *manage* drop-down menu, selecting the *circulation* item. It contains two tabs, the first for *check in / check out* and the second to manage pending requests.
+The circulation interface is reachable through the *User services / Circulation* menu. It contains two tabs, the first for *check in / check out* and the second to manage pending requests.
 
 ### Check in / check out
 
@@ -150,6 +140,8 @@ Some messages are displayed to the operator, for instance to alert that a given 
 In case of an item requested for a patron, the librarian can switch to the tab that allows to manage pending requests. It displays requests on items that are available on shelf (only the first request per item). Once the librarian picked up the document on shelf, he can enter the item barcode and thus validate the request. An email is automatically send to the patron who made the request as soon as the item is available at desk.
 
 
-## Persons
+## Authorities
 
-For the time, only a sample of about 100 records of person authorities from the catalogs of the BnF, GND and RERO are available for the librarian. These records from various catalogs are aligned automatically through the use of VIAF. This project launched by RERO is called MEF for Multilingual Entity File. Like for the other records, a brief and a detailed view is proposed for each person record. This last one highlights the potential of the project by providing two separates views of the person records, one displaying all sources in one frame with data tagged by source, the other displaying data separately by source. The prototype server under development by RERO will propose in the future records for persons, organisations, works, expressions, places, time spans and common names for reuse in integrated library systems (ILS). All information about the project can be found on [the MEF page](https://mef.test.rero.ch)
+For the time, only person authorities from the catalogs of the BnF, GND and RERO are available for the librarian. These records from various catalogs are aligned automatically through the use of VIAF. This project launched by RERO is called MEF for Multilingual Entity File. Like for the other records, a brief and a detailed view is proposed for each person record. This last one highlights the potential of the project by providing two separates views of the person records, one displaying all sources in one frame with data tagged by source, the other displaying data separately by source. The prototype server under development by RERO will propose in the future records for persons, organisations, works, expressions, places, time spans and common names for reuse in integrated library systems (ILS). All information about the project can be found on [the MEF page](https://mef.test.rero.ch)
+
+All the existing documents have to physical persons records. When a new document is created, in the author field, when a person type is selected, you can search for a person through the name field. The search fetch all records that matches in the MEF index and displays suggestions.
