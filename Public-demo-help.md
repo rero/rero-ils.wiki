@@ -31,7 +31,6 @@ There are several patron accounts already registered. You can log in through any
 
 - `reroilstest+simonetta@gmail.com`
 - `reroilstest+helder@gmail.com`
-- `reroilstest+virgile@gmail.com`
 
 Notifications messages are sent to these emails, but for obvious reasons, the access to these email accounts is restricted to the development team.
 
