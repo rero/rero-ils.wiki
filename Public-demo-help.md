@@ -10,9 +10,20 @@ This help isn't very detailed and isn't translated. But feel free to reach us on
 
 By default, the search retrieves documents - i.e. books or other document types, and their items - and person authorities that match the typed keywords. Note that the default boolean operator is AND.
 
+As you type a query into a search input field, an autocompletion mechanism provides suggestions, either for document titles or for persons authorities that matches the query. As you select one of these, a new query is ready to be sent to the system.
+
 You can have a look at how these data are structured by exporting the JSON of a document. Find a document which is not an ebook and which has some items. At the bottom of this document's page, you will find a link to export the complete data of the documents in JSON format (web embedded).
 
 Observing this data, you should be able to type advanced requests in the search input, using the [*Lucene* syntax](https://lucene.apache.org/core/2_9_4/queryparsersyntax.html).
+
+## Consortium
+
+RERO ILS will support many consortium features. Several organisations (networks) will share the same software base, the same RERO ILS instance. For now, the public demo website has two organisations:
+
+1. R\u00e9seau des biblioth\u00e8ques du Canton d'Aoste 
+1. Libraries of the British Ministry of Magic
+
+Each organisation has one or many libraries, which have one or many locations.
 
 ## Sign up and Log in
 
@@ -23,14 +34,15 @@ Observing this data, you should be able to type advanced requests in the search 
 You can create yourself an account, using the *Sign Up* button in the *My account* menu. All you need is a valid email and a password. You have to confirm your email.
 For now, the user account has no other right than the ability to log in.
 
-The librarian, through the *Resources > Users* menu, can also create a new user.
+The librarian, through the *Resources > Users* menu, can also create a new user, which can be a patron or a librarian.
 
 #### Patron accounts
 
 There are several patron accounts already registered. You can log in through any of them using their email address and the `123456` password. You can use available accounts such as:
 
-- `reroilstest+simonetta@gmail.com`
-- `reroilstest+helder@gmail.com`
+- `reroilstest+simonetta@gmail.com` (organisation 1)
+- `reroilstest+helder@gmail.com` (organisation 1)
+- `reroilstest+harry@gmail.com` (organisation 2)
 
 Notifications messages are sent to these emails, but for obvious reasons, the access to these email accounts is restricted to the development team.
 
@@ -42,10 +54,11 @@ Patrons can make requests on items, except for missing or already requested item
 
 Four professional accounts exist and are ready for use. Each one is attached to a library. You can log in through any of them using their email address and the `123456` password:
 
-- `reroilstest@gmail.com`
-- `reroilstest+jean@gmail.com`
-- `reroilstest+elena@gmail.com`
-- `reroilstest+virgile@gmail.com`
+- `reroilstest@gmail.com` (organisation 1)
+- `reroilstest+jean@gmail.com` (organisation 1)
+- `reroilstest+elena@gmail.com` (organisation 1)
+- `reroilstest+virgile@gmail.com` (organisation 1)
+- `reroilstest+irma@gmail.com` (organisation 2)
 
 The librarians can manage, i.e. create, edit and delete:
 
