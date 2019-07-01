@@ -34,7 +34,7 @@ Each organisation has one or many libraries, which have one or many locations.
 You can create yourself an account, using the *Sign Up* button in the *My account* menu. All you need is a valid email and a password. You have to confirm your email.
 For now, the user account has no other right than the ability to log in.
 
-The librarian, through the *Resources > Users* menu, can also create a new user, which can be a patron or a librarian.
+The librarian, through the *Resources > Users* menu, can also create a new user, which can be a patron or a librarian. The system librarian is able to create a new user with the system librarian role.
 
 #### Patron accounts
 
@@ -52,13 +52,13 @@ Patrons can make requests on items, except for missing or already requested item
 
 ### Librarian accounts
 
-Four professional accounts exist and are ready for use. Each one is attached to a library. You can log in through any of them using their email address and the `123456` password:
+Four professional accounts exist and are ready for use, with two distinct roles: librarian and system librarian. Each one is attached to a library. You can log in through any of them using their email address and the `123456` password:
 
-- `reroilstest@gmail.com` (organisation 1)
-- `reroilstest+jean@gmail.com` (organisation 1)
-- `reroilstest+elena@gmail.com` (organisation 1)
-- `reroilstest+virgile@gmail.com` (organisation 1)
-- `reroilstest+irma@gmail.com` (organisation 2)
+- `reroilstest@gmail.com` (organisation 1, system librarian)
+- `reroilstest+jean@gmail.com` (organisation 1, librarian)
+- `reroilstest+elena@gmail.com` (organisation 1, librarian)
+- `reroilstest+virgile@gmail.com` (organisation 1, librarian)
+- `reroilstest+irma@gmail.com` (organisation 2, system librarian)
 
 The librarians can manage, i.e. create, edit and delete:
 
