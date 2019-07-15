@@ -20,7 +20,7 @@ Observing this data, you should be able to type advanced requests in the search 
 
 RERO ILS will support many consortium features. Several organisations (networks) will share the same software base, the same RERO ILS instance. For now, the public demo website has two organisations:
 
-1. R\u00e9seau des biblioth\u00e8ques du Canton d'Aoste 
+1. Réseau des bibliothèques du Canton d'Aoste 
 1. Libraries of the British Ministry of Magic
 
 Each organisation has one or many libraries, which have one or many locations.
