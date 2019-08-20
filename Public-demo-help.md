@@ -8,7 +8,7 @@ This help isn't very detailed and isn't translated. But feel free to reach us on
 
 ## Search
 
-By default, the search retrieves documents - i.e. books or other document types, and their items - and person authorities that match the typed keywords. Note that the default boolean operator is AND.
+By default, the search retrieves documents &mdash; i.e. books or other document types, and their items &mdash; and person authorities that match the typed keywords.
 
 As you type a query into a search input field, an autocompletion mechanism provides suggestions, either for document titles or for persons authorities that matches the query. As you select one of these, a new query is ready to be sent to the system.
 
@@ -24,6 +24,10 @@ RERO ILS will support many consortium features. Several organisations (networks)
 1. Libraries of the British Ministry of Magic
 
 Each organisation has one or many libraries, which have one or many locations.
+
+### Views
+
+There's three different views, one for each organisation, with it's own content, and a global view, which is an union catalog. Depending on the visited view, the home page provides link to the other views.
 
 ## Sign up and Log in
 
