@@ -12,3 +12,4 @@
 - [Translation](Translation)
 - [Useful commands](Useful-commands)
 - [Data Model](DataModel)
+- [Lexicon](Global-RERO-Lexicon)
