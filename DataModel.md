@@ -9,4 +9,5 @@
 1. Adapt facets
 1. Adapt editor
 1. Adapt ebook (transformation, api)
+1. Update BnF import transformation
 1. Traduction (Transifex)
