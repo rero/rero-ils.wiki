@@ -17,6 +17,8 @@ List of words used in RERO that should be clarified for beginners.
 
 # Scrum
 
+Some definitions could be found [on our Taiga project wiki](https://tree.taiga.io/project/rero21-reroils/wiki/definitions)
+
   * Grooming : séance Scrum pour revoir le backlog (les US) et les mettre à jour
     * en ajouter
     * en supprimer
