@@ -13,8 +13,11 @@ List of words used in RERO that should be clarified for beginners.
 
   * fixtures : jeux d'essai
   * harvest / harvesting : moissonner
+  * mockup : maquette d'une interface graphique de l'application (un écran particulier par exemple)
 
 # Scrum
 
+  * PO : Product Owner = la personne qui commande le logiciel et exprime les fonctionnalités qu'il souhaite
+  * Scrum Master : personne qui encadre le projet (via la méthode Scrum)
   * spike : exploration hors sprint
   * US : User Stories
