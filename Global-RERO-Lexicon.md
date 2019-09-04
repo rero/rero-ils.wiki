@@ -17,6 +17,11 @@ List of words used in RERO that should be clarified for beginners.
 
 # Scrum
 
+  * Grooming : séance Scrum pour revoir le backlog (les US) et les mettre à jour
+    * en ajouter
+    * en supprimer
+    * évaluer leur difficulté en terme de « Story point »
+    * les compléter
   * PO : Product Owner = la personne qui commande le logiciel et exprime les fonctionnalités qu'il souhaite
   * Scrum Master : personne qui encadre le projet (via la méthode Scrum)
   * spike : exploration hors sprint
