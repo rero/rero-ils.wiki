@@ -1,15 +1,19 @@
 - [[Home|Home]]
-- [Public demo help](Public-demo-help)
-  - [Data persistence](Public-demo-help#data-persistence)
-  - [Search](Public-demo-help#search)
-  - [Sign up and Log in](Public-demo-help#sign-up-and-log-in)
-  - [Documents](Public-demo-help#documents)
-  - [Libraries](Public-demo-help#libraries)
-  - [Users](Public-demo-help#users)
-  - [Circulation](Public-demo-help#circulation)
-  - [Authorities](Public-demo-help#authorities)
-- [Circulation module](Circulation)
-- [Translation](Translation)
-- [Useful commands](Useful-commands)
-- [Data Model](DataModel)
-- [Lexicon](Global-RERO-Lexicon)
+- For Users:
+    - [Public demo help](Public-demo-help)
+      - [Data persistence](Public-demo-help#data-persistence)
+      - [Search](Public-demo-help#search)
+      - [Sign up and Log in](Public-demo-help#sign-up-and-log-in)
+      - [Documents](Public-demo-help#documents)
+      - [Libraries](Public-demo-help#libraries)
+      - [Users](Public-demo-help#users)
+      - [Circulation](Public-demo-help#circulation)
+      - [Authorities](Public-demo-help#authorities)
+- For Developers:
+    - [Useful commands](Useful-commands)
+    - [Translation](Translation)
+    - [Circulation module](Circulation)
+    - [Data Model](DataModel)
+    - [[Tests|Tests]]
+- For RERO Collaborators:
+    - [[Lexicon|Global-RERO-Lexicon]]
