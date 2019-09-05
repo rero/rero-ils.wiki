@@ -11,6 +11,7 @@
       - [Authorities](Public-demo-help#authorities)
 - For Developers:
     - [Useful commands](Useful-commands)
+    - [[Git workflow|Git-workflow]]
     - [Translation](Translation)
     - [Circulation module](Circulation)
     - [Data Model](DataModel)
