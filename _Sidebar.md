@@ -9,6 +9,7 @@
       - [Users](Public-demo-help#users)
       - [Circulation](Public-demo-help#circulation)
       - [Authorities](Public-demo-help#authorities)
+    - [[Troubleshooting|Troubleshooting]]
 - For Developers:
     - [Useful commands](Useful-commands)
     - [[Git workflow|Git-workflow]]
