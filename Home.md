@@ -46,4 +46,4 @@ You may find some [[usefull commands, and tips|Useful-commands]].
 
 ## For RERO collaborators
 
-- [[Global-RERO-Lexion|Lexicon]].
+- [[Global-RERO-Lexicon|Lexicon]].
