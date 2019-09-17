@@ -37,6 +37,8 @@ To install the development environment, first check:
 
 You may find some [[usefull commands, and tips|Useful-commands]].
 
+[[Git workflow|Git-workflow]] is a good starting point to understand how the developer team works.
+
 ### Specific `rero-ils` wiki pages
 
 - [[Translation process|Translation]].
