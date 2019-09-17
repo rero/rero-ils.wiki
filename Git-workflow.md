@@ -33,8 +33,8 @@ For the name, chose a name that you can easily memorize.
     - `git switch [branch name]`
 1. Update your branch:
     - `git pull [remote name] [branch name]` or
-    - `git rebase [remote name] [branch name]` or
-    - `git reset --hard [remote name] [branch name]` (this will overwrite all
+    - `git rebase [remote name]/[branch name]` or
+    - `git reset --hard [remote name]/[branch name]` (this will overwrite all
       your local changes).
 
 Very often, you'll need to rebase your working branch on the `dev` branch,
