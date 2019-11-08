@@ -1,7 +1,7 @@
 The circulation module follows a state chart:
 
-- [[PDF format|https://github.com/rero/reroils-app/blob/master/documentation/circulation_statechart/circulation_item_statechart.pdf]]
-- [[the sources (graffle)|https://github.com/rero/reroils-app/blob/master/documentation/circulation_statechart/circulation_item_statechart.graffle]]
+- [[PDF format|https://github.com/rero/rero-ils/blob/master/doc/circulation_statechart/circulation_item_statechart.pdf]]
+- [[the sources (graffle)|https://github.com/rero/rero-ils/blob/master/doc/circulation_statechart/circulation_item_statechart.graffle]]
 
 It is implemented:
 
