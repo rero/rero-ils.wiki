@@ -22,7 +22,6 @@ There's two resources for the `rero-ils` project on *Transifex*:
 
 1. Make sure you're in the `rero_ils` directory.
 1. Pull the modifications from transifex: `pipenv run tx pull` (you can force to pull all languages with `-f`).
-1. Update catalog: `pipenv run python setup.py update_catalog`.
 1. Extract message: `pipenv run python setup.py extract_messages`.
 1. Update catalog: `pipenv run python setup.py update_catalog`.
 1. Compile the catalog: `pipenv run python setup.py compile_catalog`.
@@ -36,7 +35,6 @@ There's two resources for the `rero-ils` project on *Transifex*:
 
 1. Make sure you're in the `rero_ils/ui` directory.
 1. Pull the modifications from transifex: `pipenv run tx pull` (you can force to pull all languages with `-f`).
-1. Update catalog: `pipenv run npm run update_catalog`.
 1. Extract message: `pipenv run npm run extract_messages`.
 1. Update catalog: `pipenv run npm run update_catalog`.
 1. Push the extracted message: `pipenv run tx push -st` (`-s` for source, `-t` for translations).
