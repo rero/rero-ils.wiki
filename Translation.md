@@ -1,15 +1,18 @@
 ## Translations
 
-There's four resources in *Transifex*:
-1. [ILS messages](https://www.transifex.com/rero/reroils/rero-ils-translations-messages-pot--dev/).
-1. [Professional interface](https://www.transifex.com/rero/rero-ils-ui/projects-admin-src-app-translate-i18n-en-us-json--dev/).
-1. [Public search](https://www.transifex.com/rero/rero-ils-ui/projects-public-search-src-app-translate-i18n-en-us-json--dev/).
-1. [`ng-core` messages](https://www.transifex.com/rero/ng-core/projects-rero-ng-core-src-lib-translate-i18n-en-us-json--dev/).
+There's three different projects in *Transifex*:
+1. [reroils](https://www.transifex.com/rero/reroils/dashboard/):
+    1. [ILS messages](https://www.transifex.com/rero/reroils/rero-ils-translations-messages-pot--dev/).
+1. [rero-ils-ui](https://www.transifex.com/rero/rero-ils-ui/dashboard/)
+    1. [Professional interface](https://www.transifex.com/rero/rero-ils-ui/projects-admin-src-app-translate-i18n-en-us-json--dev/).
+    1. [Public search](https://www.transifex.com/rero/rero-ils-ui/projects-public-search-src-app-translate-i18n-en-us-json--dev/).
+1. [ng-core](https://www.transifex.com/rero/ng-core/dashboard/)
+    1. [`ng-core` messages](https://www.transifex.com/rero/ng-core/projects-rero-ng-core-src-lib-translate-i18n-en-us-json--dev/).
 
 ### Extract messages
 
-**When your commit is ready** to be reviewed and/or tested by the PO group, **do not
-forget to extract new strings to be translated**.
+When your commit is ready to be reviewed and/or tested by the PO group, do not
+forget to extract new strings to be translated.
 
 If you're in a python module (ie `rero_ils`):
 
