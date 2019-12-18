@@ -1,6 +1,6 @@
 ## Translations
 
-There's four resources in *Transifex*, in three different projects:
+There's four resources in *Transifex*:
 1. [ILS messages](https://www.transifex.com/rero/reroils/rero-ils-translations-messages-pot--dev/).
 1. [Professional interface](https://www.transifex.com/rero/rero-ils-ui/projects-admin-src-app-translate-i18n-en-us-json--dev/).
 1. [Public search](https://www.transifex.com/rero/rero-ils-ui/projects-public-search-src-app-translate-i18n-en-us-json--dev/).
