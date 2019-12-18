@@ -11,7 +11,7 @@ There's four resources in *Transifex*, in three different projects:
 When your commit is ready to be reviewed and/or tested by the PO group, do not
 forget to extract new strings to be translated.
 
-If your in a python module (ie `rero_ils`):
+If you're in a python module (ie `rero_ils`):
 
     pipenv run python setup.py extract_messages
 
