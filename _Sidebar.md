@@ -17,5 +17,6 @@
     - [Circulation module](Circulation)
     - [Data Model](DataModel)
     - [[Tests|Tests]]
+    - [[RERO ILS UI integration]]
 - For RERO Collaborators:
     - [[Lexicon|Global-RERO-Lexicon]]
