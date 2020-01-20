@@ -7,7 +7,7 @@ To install latest version published on npm:
 `npm install @rero/rero-ils-ui@latest`
 
 ## From a PR
-1. In RERO-ILS-UI
+### In RERO-ILS-UI
 
 `git checkout rero/pr/xxx`
 
@@ -17,5 +17,5 @@ To install latest version published on npm:
 
 Copy path/to/rero-rero-ils-ui-0.0.x.tgz
 
-2. In RERO-ILS
+### In RERO-ILS
 `./scripts/bootstrap -t path/to/rero-rero-ils-ui-0.0.x.tgz`
