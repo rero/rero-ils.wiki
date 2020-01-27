@@ -45,6 +45,7 @@ You may find some [[usefull commands, and tips|Useful-commands]].
 - [[Circulation module|Circulation]].
 - [[Check list for data model updates|DataModel]].
 - [[Data structure for tests|Tests]].
+- [[Customization per organization|Customization]].
 
 ## For RERO collaborators
 
