@@ -6,9 +6,13 @@ Sometimes it's difficult to parse manually JSON files to find a specific piece o
 
 To avoid this problem we create a [script that generates a graph from JSON files](https://forge.o9.re/ODT/rero-ils-graphs/src/branch/master/by_json).
 
+# Usage
+
 To use it, please read [the README file](https://forge.o9.re/ODT/rero-ils-graphs/src/branch/master/by_json/README.md).
 
 # Result
+
+Anyway, you can find here the result of this script.
 
 ## Organisations
 
