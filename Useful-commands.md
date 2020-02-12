@@ -1,7 +1,5 @@
 # Development environment
 
-:warning: **Complete here with requirements (pyenv, nvm) and /var/ils/invenio.cfg, .env, directory structure and bootstrap/setup, pipenv sync --dev, script server**
-
 ## Requirements
 
 First install these tools on your operating system:
