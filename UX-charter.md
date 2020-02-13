@@ -11,9 +11,9 @@ The main navigation consists of a horizontal bar composed of different menus, wh
 
 ## Administration bar (administration functions)
 
-## Multi-windowing
+## Multi-windows
 
-Web applications: multi-windowing is managed through the web browser tabs.
+Web applications: multi-windows is managed through the web browser tabs.
 
 # 3. Navigation and interaction
 
@@ -21,7 +21,7 @@ Web applications: multi-windowing is managed through the web browser tabs.
 
 ## Links
 
-Interns at RERO ILS
+Intern to RERO ILS
 * All internal links open in the current window.
 * When the opening of a link results in the loss of current transactions, a modal window opens and asks for confirmation.
 
@@ -32,14 +32,14 @@ External to RERO ILS
 
 <table>
 <tr>
-<td>In general, using Bootstrap's Outline buttons</td><td></td>
+<td>In general, using Bootstrap's Outline buttons</td><td><img src="https://user-images.githubusercontent.com/8154915/74410123-9c8f6600-4e38-11ea-8ae0-5373f107b99a.png" alt="button 1" /></td>
 </tr>
 <tr>
-<td>Buttons for indirect action, i.e. leading to an intermediate stage before the action is carried out, have a label followed by three small points</td><td></td>
+<td>Buttons for indirect action, i.e. leading to an intermediate stage before the action is carried out, have a label followed by three small points</td><td><img src="https://user-images.githubusercontent.com/8154915/74410173-bf217f00-4e38-11ea-98b2-918857b876cd.png" alt="button 2" /></td>
 </tr>
 <tr>
 <td>The call to action buttons use Bootstrap's solid basic style, in the same color.<br/>
-Examples of call to action: Save (when changes have been made), Reserve (specific to the user interface), confirmation pop-ups</td><td></td>
+Examples of call to action: Save (when changes have been made), Reserve (specific to the user interface), confirmation pop-ups</td><td><img src="https://user-images.githubusercontent.com/8154915/74410386-3bb45d80-4e39-11ea-8d60-ad7bd352ad6e.png" alt="button 3" /></td>
 </tr>
 </table>
 
@@ -49,40 +49,50 @@ Location of buttons
    * placed at the bottom right of the object concerned, in principle at the bottom right of the page
    * visible at any time on an editor's page: sticky position
    * always associated with the cancel button on its left.
+<img src="https://user-images.githubusercontent.com/8154915/74410449-61416700-4e39-11ea-8248-301a59d786b3.png" alt="button save" />
 
 ## Input/search fields
 
 ## Drop-down menus
 
+## Colours (for buttons and feedback infos)
+
 # 4. Form design
 
 ## Help and description aspects
 
-JSON schema field: description
-Under RERO ILS
+JSON schema field: **description**
+
+In the context of RERO ILS
 * The description is displayed as a tooltip when hovering over the name of a field with the mouse.
 * Use description only if necessary/useful
 * Objective: that the user understands the content of the field. It is a simplified help within the system.
 * For cataloguing: indicate RDA toolkit extracts and MARC equivalences.
 
 Example
+![Description example](https://user-images.githubusercontent.com/8154915/74410509-89c96100-4e39-11ea-8225-02b3ae092ba4.png)
 
 ## Placeholder
 
-JSON schema field: placeholder
+JSON schema field: **placeholder**
+
 Definition
-    - A placeholder is a text that appears inside an input field, in light gray. When text is inserted into this field, the placeholder disappears.
-In RERO ILS
-    - Use placeholder only if necessary/useful
-    - Objective: that the user knows how, in what form, to enter the data.
-    - Use the placeholder only for examples of allowed values or formatting.
-    - Prefix it with the word "Example" so as not to confuse it with a value already entered or default value.
-    - For cataloguing: indicate examples or RDA terms when they are only recommendations (see example below).
-Examples are : 
+* A placeholder is a text that appears inside an input field, in light gray. When text is inserted into this field, the placeholder disappears.
+
+In the context of RERO ILS
+* Use placeholder only if necessary/useful
+* Objective: that the user knows how, in what form, to enter the data.
+* Use the placeholder only for examples of allowed values or formatting.
+* Prefix it with the word "Example" so as not to confuse it with a value already entered or default value.
+* For cataloguing: indicate examples or RDA terms when they are only recommendations (see example below).
+
+Examples are:
+![placeholder_example](https://user-images.githubusercontent.com/8154915/74410602-c432fe00-4e39-11ea-9df3-e49b8b6ced10.png)
 
 ## Validation aspects
 
-JSON schema field: validation / messages
+JSON schema field: **validation / messages**
+
 Validation messages must be used whenever the data type of the field contains restrictions (enumeration of possible values, pattern, etc.).
 
 # 5. Error handling and help
@@ -91,4 +101,4 @@ Validation messages must be used whenever the data type of the field contains re
 
 
 
-Translated with www.DeepL.com/Translator (free version)# 
+*Translated with www.DeepL.com/Translator (free version)*
