@@ -18,5 +18,6 @@
     - [Data Model](DataModel)
     - [[Tests|Tests]]
     - [[RERO ILS UI integration]]
+    - [[UX charter]]
 - For RERO Collaborators:
     - [[Lexicon|Global-RERO-Lexicon]]
