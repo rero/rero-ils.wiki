@@ -16,7 +16,7 @@ Anyway, you can find here the result of this script.
 
 ## Organisations
 
-![](https://framapic.org/ghZ8M1TGsG3q/jTTguXZcleNR)
+![](https://framapic.org/M1WahUoPJdJv/VbHLqtVkrxOY)
 
 ## Circulation policies
 
