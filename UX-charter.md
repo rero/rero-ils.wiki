@@ -84,7 +84,7 @@ In the context of RERO ILS
 * Objective: that the user knows how, in what form, to enter the data.
 * Use the placeholder only for examples of allowed values or formatting.
 * Prefix it with the word "Example" so as not to confuse it with a value already entered or default value.
-* For cataloguing: indicate examples or RDA terms when they are only recommendations (see example below).
+* For cataloguing: indicate examples or RDA terms when they are only recommendations (see example below). If a field consist of a closed list of accepted values, a drop-down menu is displayed and no placeholder is needed.
 
 Examples are:
 ![placeholder_example](https://user-images.githubusercontent.com/8154915/74410602-c432fe00-4e39-11ea-9df3-e49b8b6ced10.png)
