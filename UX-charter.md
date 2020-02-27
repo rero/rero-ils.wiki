@@ -93,7 +93,10 @@ Examples are:
 
 JSON schema field: **validation / messages**
 
-Validation messages must be used whenever the data type of the field contains restrictions (enumeration of possible values, pattern, etc.).
+Definition
+* A validation messages appears in red close to the field it applies to. It can exist only if a constraint has been defined in the data model, like a pattern (ex: e-mail), a datatype (ex: date as 4 integer) or a required field.
+
+![validation_example](https://user-images.githubusercontent.com/8154915/75450742-a7391780-596f-11ea-965d-84751b69621b.png)
 
 # 5. Error handling and help
 
