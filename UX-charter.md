@@ -30,6 +30,20 @@ External to RERO ILS
 
 ## Buttons
 
+Provisory:
+
+<table>
+<tr>
+<th></th><th>Primary action</th><th>Secondary action</th>
+</tr>
+<tr>
+<td>Standard</td><td><img src="https://user-images.githubusercontent.com/8154915/76531827-0faaed00-6476-11ea-89a7-f03a31455b32.png"/><br/>class="btn btn-primary"</td><td><img src="https://user-images.githubusercontent.com/8154915/76531857-19cceb80-6476-11ea-808e-9db1241854e3.png"/><br/>class="btn btn-primary" disabled</td>
+</tr>
+<tr>
+<td>Negative</td><td><img src="https://user-images.githubusercontent.com/8154915/76531882-22bdbd00-6476-11ea-8b8f-9c62dce22ea1.png"/><br/>class="btn btn-danger"</td><td><img src="https://user-images.githubusercontent.com/8154915/76531924-310bd900-6476-11ea-81b0-a440bdc722a7.png"/><br/>class="btn btn-danger" disabled</td>
+</tr>
+</table>
+
 <table>
 <tr>
 <td>In general, using Bootstrap's Outline buttons</td><td><img src="https://user-images.githubusercontent.com/8154915/74410123-9c8f6600-4e38-11ea-8ae0-5373f107b99a.png" alt="button 1" /></td>
