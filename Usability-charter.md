@@ -30,17 +30,19 @@ External to RERO ILS
 
 ## Buttons
 
-Provisory:
-
 <table>
 <tr>
-<th></th><th>Primary action</th><th>Secondary action</th>
+<th></th><th>Primary action<br/>enabled/disabled</th><th>Secondary action<br/>enabled/disabled</th>
+</tr>
+<tr>
+<td></td>
+<td>Usage: define the main action, only one per page if possible. Ex: save, request, delete (in delete confirmation popup)</td><td>Usage: for standard actions. Ex: edit, cancel, add</td>
 </tr>
 <tr>
 <td>Standard</td><td><img src="https://user-images.githubusercontent.com/8154915/76531827-0faaed00-6476-11ea-89a7-f03a31455b32.png"/><br/>class="btn btn-primary"</td><td><img src="https://user-images.githubusercontent.com/8154915/76531857-19cceb80-6476-11ea-808e-9db1241854e3.png"/><br/>class="btn btn-primary" disabled</td>
 </tr>
 <tr>
-<td>Negative</td><td><img src="https://user-images.githubusercontent.com/8154915/76531882-22bdbd00-6476-11ea-8b8f-9c62dce22ea1.png"/><br/>class="btn btn-danger"</td><td><img src="https://user-images.githubusercontent.com/8154915/76531924-310bd900-6476-11ea-81b0-a440bdc722a7.png"/><br/>class="btn btn-danger" disabled</td>
+<td>Negative<br/>Usage: cancel, delete</td><td><img src="https://user-images.githubusercontent.com/8154915/76531882-22bdbd00-6476-11ea-8b8f-9c62dce22ea1.png"/><br/>class="btn btn-danger"</td><td><img src="https://user-images.githubusercontent.com/8154915/76531924-310bd900-6476-11ea-81b0-a440bdc722a7.png"/><br/>class="btn btn-danger" disabled</td>
 </tr>
 </table>
 
