@@ -39,10 +39,10 @@ External to RERO ILS
 <td>Usage: define the main action, only one per page if possible. Ex: save, request, delete (in delete confirmation popup)</td><td>Usage: for standard actions. Ex: edit, cancel, add</td>
 </tr>
 <tr>
-<td>Standard</td><td><img src="https://user-images.githubusercontent.com/8154915/76531827-0faaed00-6476-11ea-89a7-f03a31455b32.png"/><br/>class="btn btn-primary"</td><td><img src="https://user-images.githubusercontent.com/8154915/76531857-19cceb80-6476-11ea-808e-9db1241854e3.png"/><br/>class="btn btn-primary" disabled</td>
+<td>Standard</td><td><img src="https://user-images.githubusercontent.com/8154915/76531827-0faaed00-6476-11ea-89a7-f03a31455b32.png"/><br/>class="btn btn-primary"</td><td><img src="https://user-images.githubusercontent.com/8154915/76531857-19cceb80-6476-11ea-808e-9db1241854e3.png"/><br/>class="btn btn-outline-primary"</td>
 </tr>
 <tr>
-<td>Negative<br/>Usage: cancel, delete</td><td><img src="https://user-images.githubusercontent.com/8154915/76531882-22bdbd00-6476-11ea-8b8f-9c62dce22ea1.png"/><br/>class="btn btn-danger"</td><td><img src="https://user-images.githubusercontent.com/8154915/76531924-310bd900-6476-11ea-81b0-a440bdc722a7.png"/><br/>class="btn btn-danger" disabled</td>
+<td>Negative<br/>Usage: cancel, delete</td><td><img src="https://user-images.githubusercontent.com/8154915/76531882-22bdbd00-6476-11ea-8b8f-9c62dce22ea1.png"/><br/>class="btn btn-danger"</td><td><img src="https://user-images.githubusercontent.com/8154915/76531924-310bd900-6476-11ea-81b0-a440bdc722a7.png"/><br/>class="btn btn-outline-danger"</td>
 </tr>
 </table>
 
@@ -53,16 +53,12 @@ External to RERO ILS
 <tr>
 <td>Buttons for indirect action, i.e. leading to an intermediate stage before the action is carried out, have a label followed by three small points</td><td><img src="https://user-images.githubusercontent.com/8154915/74410173-bf217f00-4e38-11ea-98b2-918857b876cd.png" alt="button 2" /></td>
 </tr>
-<tr>
-<td>The call to action buttons use Bootstrap's solid basic style, in the same color.<br/>
-Examples of call to action: Save (when changes have been made), Reserve (specific to the user interface), confirmation pop-ups</td><td><img src="https://user-images.githubusercontent.com/8154915/74410386-3bb45d80-4e39-11ea-8d60-ad7bd352ad6e.png" alt="button 3" /></td>
-</tr>
 </table>
 
 Location of buttons
 * The buttons are placed on the right of the objects concerned (examples: delete, edit).
 * Save button
-   * placed at the bottom right of the object concerned, in principle at the bottom right of the page
+   * placed at the bottom right (and top right?) of the object concerned
    * visible at any time on an editor's page: sticky position
    * always associated with the cancel button on its left.
 <img src="https://user-images.githubusercontent.com/8154915/74410449-61416700-4e39-11ea-8248-301a59d786b3.png" alt="button save" />
