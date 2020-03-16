@@ -58,7 +58,7 @@ Location of buttons
    * placed at the bottom right (and top right?) of the object concerned
    * visible at any time on an editor's page: sticky position
    * always associated with the cancel button on its left.
-<img src="https://user-images.githubusercontent.com/8154915/74410449-61416700-4e39-11ea-8248-301a59d786b3.png" alt="button save" />
+<img src="https://user-images.githubusercontent.com/8154915/76735507-4ed28a00-6765-11ea-8d18-8c03ab570d5c.png" alt="button save" />
 
 ## Input/search fields
 
