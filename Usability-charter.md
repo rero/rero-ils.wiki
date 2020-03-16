@@ -46,14 +46,10 @@ External to RERO ILS
 </tr>
 </table>
 
-<table>
-<tr>
-<td>In general, using Bootstrap's Outline buttons</td><td><img src="https://user-images.githubusercontent.com/8154915/74410123-9c8f6600-4e38-11ea-8ae0-5373f107b99a.png" alt="button 1" /></td>
-</tr>
-<tr>
-<td>Buttons for indirect action, i.e. leading to an intermediate stage before the action is carried out, have a label followed by three small points</td><td><img src="https://user-images.githubusercontent.com/8154915/74410173-bf217f00-4e38-11ea-98b2-918857b876cd.png" alt="button 2" /></td>
-</tr>
-</table>
+In general, using of Bootstrap's Outline buttons.
+
+Buttons for indirect action, i.e. leading to an intermediate stage before the action is carried out, have a label followed by three small points
+<img src="https://user-images.githubusercontent.com/8154915/74410173-bf217f00-4e38-11ea-98b2-918857b876cd.png" alt="button 2" />
 
 Location of buttons
 * The buttons are placed on the right of the objects concerned (examples: delete, edit).
