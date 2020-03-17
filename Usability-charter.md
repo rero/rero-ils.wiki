@@ -36,11 +36,12 @@ External to RERO ILS
 1. Except if a specific action is to be encouraged (call to action): this is a
    primary button. Only once per page. Primary buttons are not mandatory.
 1. All destructive actions are to be red (danger).
-1. When there's enough room, use a label. An additional icon is optional.
+1. When there's enough room, use a label. An additional icon is optional.   
    :warning: In the same group of button, do not mix button with or without
    icon.
 1. When place is scarce, use a button with an icon only. Try to [make it
-   accessible](https://developer.mozilla.org/fr/docs/Web/HTML/Element/button#Accessibilit%C3%A9)
+   accessible](https://developer.mozilla.org/fr/docs/Web/HTML/Element/button#Accessibilit%C3%A9)   
+   
 
 <table>
     <tr>
