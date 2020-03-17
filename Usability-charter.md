@@ -30,20 +30,38 @@ External to RERO ILS
 
 ## Buttons
 
+### Principles
+
+1. Use mostly outline buttons.
+1. Except if a specific action is to be encouraged (call to action): this is a
+   primary button. Only once per page. Primary buttons are not mandatory.
+1. All destructive actions are to be red (danger).
+1. When there's enough room, use a label. An additional icon is optional.
+   :warning: In the same group of button, do not mix button with or without
+   icon.
+1. When place is scarce, use a button with an icon only. Try to [make it
+   accessible](https://developer.mozilla.org/fr/docs/Web/HTML/Element/button#Accessibilit%C3%A9)
+
 <table>
-<tr>
-<th></th><th>Primary action<br/>enabled/disabled</th><th>Secondary action<br/>enabled/disabled</th>
-</tr>
-<tr>
-<td></td>
-<td>Usage: define the main action, only one per page if possible. Ex: save, request, delete (in delete confirmation popup)</td><td>Usage: for standard actions. Ex: edit, cancel, add</td>
-</tr>
-<tr>
-<td>Standard</td><td><img src="https://user-images.githubusercontent.com/8154915/76531827-0faaed00-6476-11ea-89a7-f03a31455b32.png"/><br/>class="btn btn-primary"</td><td><img src="https://user-images.githubusercontent.com/8154915/76531857-19cceb80-6476-11ea-808e-9db1241854e3.png"/><br/>class="btn btn-outline-primary"</td>
-</tr>
-<tr>
-<td>Negative<br/>Usage: destructive actions. Ex: cancel, delete</td><td><img src="https://user-images.githubusercontent.com/8154915/76531882-22bdbd00-6476-11ea-8b8f-9c62dce22ea1.png"/><br/>class="btn btn-danger"</td><td><img src="https://user-images.githubusercontent.com/8154915/76531924-310bd900-6476-11ea-81b0-a440bdc722a7.png"/><br/>class="btn btn-outline-danger"</td>
-</tr>
+    <tr>
+        <th></th>
+        <th>Primary action<br/>enabled/disabled</th>
+        <th>Secondary action<br/>enabled/disabled</th>
+    </tr>
+    <tr>
+        <td></td>
+        <td>Usage: define the main action, only one per page if possible. Ex: save, request, delete (in delete confirmation popup)</td><td>Usage: for standard actions. Ex: edit, cancel, add</td>
+    </tr>
+    <tr>
+        <td>Standard</td>
+        <td><img src="https://user-images.githubusercontent.com/8154915/76531827-0faaed00-6476-11ea-89a7-f03a31455b32.png"/><br/>class="btn btn-primary"</td>
+        <td><img src="https://user-images.githubusercontent.com/8154915/76531857-19cceb80-6476-11ea-808e-9db1241854e3.png"/><br/>class="btn btn-outline-primary"</td>
+    </tr>
+    <tr>
+        <td>Negative<br/>Usage: destructive actions. Ex: cancel, delete</td>
+        <td><img src="https://user-images.githubusercontent.com/8154915/76531882-22bdbd00-6476-11ea-8b8f-9c62dce22ea1.png"/><br/>class="btn btn-danger"</td>
+        <td><img src="https://user-images.githubusercontent.com/8154915/76531924-310bd900-6476-11ea-81b0-a440bdc722a7.png"/><br/>class="btn btn-outline-danger"</td>
+    </tr>
 </table>
 
 In general, using of Bootstrap's Outline buttons.
