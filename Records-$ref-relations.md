@@ -1,113 +1,81 @@
-**patron_transaction_events**
-1. libraries
-1. patrons
-  1. patron_types
-  1. libraries
-1. patron_transactions
-  1. organisations
-  1. patrons
-  1. notifications
-    1. loans
-      1. organisations
-      1. items
-        1. locations
-          1. libraries
-            1. organisations
-        1. documents
-        1. item_types
-        1. holdings
-          1. item_types
-          1. locations
-            1. libraries
-              1. organisations
-          1. documents
-        1. organisations
+**libraries**
 
-**circ_policies**
-1. organisations
-1. libraries
-1. patron_types
-1. item_types
-
-**acq_order_lines**
-1. acq_accounts
-  1. budgets
-    1. organisations
-  1. libraries
-  1. organisations
-1. acq_orders
-  1. vendors
-    1. organisations
-  1. libraries
-  1. organisations
-1. documents
-1. organisations
-
-***
+1. organisation (required)
 
 **locations**
-1. libraries
 
-**libraries**
-1. organisations
+1. library (required)
 
 **items**
-  1. locations
-  1. documents
-  1. item_types
-  1. holdings
-  1. organisations
+
+1. organisations
+1. locations (required)
+1. documents (required)
+1. holdings
+1. item\_types (required)
 
 **loans**
+
 1. items
 1. organisations
 
 **vendors**
-1. organisations
 
-**circ_policies**
-1. organisations
+1. organisations (required)
+
+**circ\_policies**
+
+1. organisations (required)
 1. libraries
-1. patron_types
-1. item_types
+1. patron\_types
+1. item\_types
 
 **patrons**
-1. patron_types
-1. libraries
+
+1. patron\_types (required)
+1. libraries (required)
 
 **holdings**
-1. item_types
+
+1. item\_types
 1. locations
 1. documents
 
-**patron_transaction_events**
-1. patron_transactions
-1. libraries
+**patron\_transaction\_events**
+
+1. patron\_transactions
+1. libraries (required)
 1. patrons
 
-**acq_accounts**
-1. budgets
-1. libraries
+**acq\_accounts**
+
+1. budgets (required)
+1. libraries (required)
 1. organisations
 
-**acq_orders**
-1. vendors
-1. libraries
+**acq\_orders**
+
+1. vendors (required)
+1. libraries (required)
 1. organisations
 
 **budgets**
+
 1. organisations
 
-**patron_transactions**
-1. patrons
+**patron\_transactions**
+
+1. patrons (required)
 1. notifications
 1. organisations
 
 **notifications**
-1. loans
 
-**acq_order_lines**
-1. acq_accounts
-1. acq_orders
-1. documents
+1. loans (required)
+
+**acq\_order\_lines**
+
+1. acq\_accounts (required)
+1. acq\_orders
+1. documents (required)
 1. organisations
