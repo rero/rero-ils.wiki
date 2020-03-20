@@ -7,21 +7,21 @@
   1. organisations
   1. patrons
   1. notifications
-      1. loans
-        1. organisations
-        1. items
+    1. loans
+      1. organisations
+      1. items
+        1. locations
+          1. libraries
+            1. organisations
+        1. documents
+        1. item_types
+        1. holdings
+          1. item_types
           1. locations
             1. libraries
               1. organisations
           1. documents
-          1. item_types
-          1. holdings
-            1. item_types
-            1. locations
-              1. libraries
-                1. organisations
-            1. documents
-          1. organisations
+        1. organisations
 
 **circ_policies**
 1. organisations
@@ -44,6 +44,7 @@
 1. organisations
 
 ***
+
 **locations**
 1. libraries
 
