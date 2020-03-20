@@ -32,8 +32,8 @@
 
 **patrons**
 
-1. patron\_types *(required for role patron)*
-1. libraries *(required for role librarian and system_librarian)*
+1. patron\_types *(required for role: patron)*
+1. libraries *(required for role: librarian and system_librarian)*
 
 **holdings**
 
