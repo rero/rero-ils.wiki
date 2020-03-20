@@ -46,7 +46,8 @@ You may find some [[usefull commands, and tips|Useful-commands]].
 - [[Check list for data model updates|DataModel]].
 - [[Data structure for tests|Tests]].
 - [[Customization per organization|Customization]].
-- [[Data graph generation|Data-graph-generation]]: how to generate a graph from JSON data (fixtures)
+- [[Data graph generation|Data-graph-generation]]: How to generate a graph from JSON data (fixtures)
+- [[Records $ref relations|Records-$ref-relations]]
 
 ## For RERO collaborators
 
