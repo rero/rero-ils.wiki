@@ -18,4 +18,4 @@ To install latest version published on npm:
 Copy path/to/rero-rero-ils-ui-0.0.x.tgz
 
 ### In RERO-ILS
-`./scripts/bootstrap -t path/to/rero-rero-ils-ui-0.0.x.tgz`
+`pipenv run bootstrap -t path/to/rero-rero-ils-ui-0.0.x.tgz`
