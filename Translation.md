@@ -14,7 +14,7 @@ There's three different projects in *Transifex*:
 
 :warning: **To EACH PR, you need to add your new strings:**
 
-1. [Extract messagess](#extract-messages).
+1. [Extract messages](#extract-messages).
 1. [Update catalog](#update-catalog).
 1. Look for [fuzzy strings](#fuzzy-strings), and if any, resolve it.
 
