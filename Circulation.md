@@ -1,9 +1,16 @@
 # State chart
 
-The circulation module follows a state chart:
+The circulation module follows 2 state charts: Item state chart and Loan state chart. See below.
+
+## Item state chart
 
 - [[PDF format|https://github.com/rero/rero-ils/blob/master/doc/circulation_statechart/circulation_item_statechart.pdf]]
 - [[the sources (graffle)|https://github.com/rero/rero-ils/blob/master/doc/circulation_statechart/circulation_item_statechart.graffle]]
+
+## Loan state chart
+
+- [[PDF format|https://github.com/rero/rero-ils/blob/master/doc/circulation_statechart/circulation_loan_statechart.pdf]]
+- [[the sources (graffle)|https://github.com/rero/rero-ils/blob/master/doc/circulation_statechart/circulation_loan_statechart.graffle]]
 
 # Implementation
 
