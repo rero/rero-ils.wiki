@@ -35,7 +35,7 @@
 ||||
 |**BUTTON LOGIN**||?|
 |_HOLDINGS_||?|
-|_**links**_|?=|
+||_**links**_|?=|
 
 ## Description Tab
 
