@@ -20,5 +20,6 @@
     - [[RERO ILS UI integration]]
     - [[Usability charter]]
     - [[UI Layout]]
+    - [[Records $ref relations]]
 - For RERO Collaborators:
     - [[Lexicon|Global-RERO-Lexicon]]
