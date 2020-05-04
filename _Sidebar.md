@@ -19,5 +19,6 @@
     - [[Tests|Tests]]
     - [[RERO ILS UI integration]]
     - [[Usability charter]]
+    - [[UI Layout]]
 - For RERO Collaborators:
     - [[Lexicon|Global-RERO-Lexicon]]
