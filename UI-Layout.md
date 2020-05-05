@@ -12,7 +12,7 @@
 * **B** text as badge
 * **b** with badge
 
-# Detailed view patron
+# Detailed view public
 
 |   |   |   |   |
 |---|---|---|---|
@@ -59,7 +59,7 @@
 |**Related resource**|other_access|?=l|
 |**Permalink**|permalink|-l|
 
-# Brief view patron
+# Brief view public
 |   |   |   |   |
 |---|---|---|---|
 |THUMB|_TITLE_|title_format_text_head|-|
@@ -69,3 +69,6 @@
 ||_EDITION STATEMENT_|editionStatement|=|
 |*|_AVAILABLE_|available|-|
 
+# Detailed view admin
+
+# Brief view admin
