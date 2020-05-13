@@ -8,11 +8,11 @@ First install these tools on your operating system:
   * nvm
   * pip
 
-Then install `pipenv` and Python:
+Then install `poetry` and Python:
 
 ```bash
 pyenv install 3.6.10
-pip install --user pipenv==2018.10.9
+pip install --user poetry==2018.10.9
 ```
 
 ## Preparation
@@ -77,7 +77,7 @@ pyenv local 3.6.10
 # Launch Docker
 docker-compose up -d && ./docker/wait-for-services.sh
 # Setup our instance (-w to avoid python warnings, -P to add persons without using internet)
-PIPENV_QUIET=1 ./scripts/setup -w -P
+poetry setup -w -P
 ```
 
 ## Usage
@@ -85,7 +85,7 @@ PIPENV_QUIET=1 ./scripts/setup -w -P
 Just launch rero-ils server:
 
 ```bash
-./scripts/server
+poetry server
 ```
 
 # Reinstall development environment
@@ -101,25 +101,24 @@ docker rmi `docker images|grep rero| tr -s " "| cut -d " " -f 3` --force
 docker volume prune --force
 ```
 
-Then flush your pipenv installation:
+Then flush your poetry installation:
 
 ```
-pipenv --rm
+poetry env list
+poetry env remove <virtualenv>
 ```
 
 And bootstrap a new environment (~3 min):
 
 ```bash
-./scripts/bootstrap
+poetry bootstrap
 ```
 
 Setup it (~23 min with -d, ~10 min without):
 
 ```bash
-# To avoid some warning during setup
-export PIPENV_QUIET=1
 # -w reduces warnings, -P uses local persons and -d loads big data for deployment
-docker-compose up -d && ./docker/wait-for-services.sh && pipenv run setup -w -P -d
+docker-compose up -d && ./docker/wait-for-services.sh && poetry run setup -w -P -d
 ```
 
 And finally launch server:

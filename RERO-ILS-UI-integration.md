@@ -1,4 +1,5 @@
 # RERO-ILS-UI integration
+
 ## Latest version
 To install latest version published on npm:
 
@@ -7,6 +8,7 @@ To install latest version published on npm:
 `npm install @rero/rero-ils-ui@latest`
 
 ## From a PR
+
 ### In RERO-ILS-UI
 
 `git checkout rero/pr/xxx`
@@ -18,4 +20,5 @@ To install latest version published on npm:
 Copy path/to/rero-rero-ils-ui-0.0.x.tgz
 
 ### In RERO-ILS
-`pipenv run bootstrap -t path/to/rero-rero-ils-ui-0.0.x.tgz`
+
+`poetry run bootstrap -t path/to/rero-rero-ils-ui-0.0.x.tgz`

@@ -25,7 +25,7 @@ forget to extract new strings to be translated.
 
 If you're in a python module (ie `rero_ils`):
 
-    pipenv run python setup.py extract_messages
+    poetry run python setup.py extract_messages
 
 The strings will be added to the `rero-ils/translations/messages.pot` file.
 Check the changes with `git diff`, to be sure that you got what you expected.
@@ -49,7 +49,7 @@ that have been changed).
 
 If you're in a python module (ie `rero_ils`):
 
-    pipenv run python setup.py update_catalog 
+    poetry run python setup.py update_catalog 
 
 If you're in an angular project (ie `rero-ils-ui` or `ng-core`)
 
@@ -83,7 +83,7 @@ existing strings.**
 Sometimes, though, there's too many fuzzy strings. Then you can try to update
 catalogs without fuzzy matching:
 
-    pipenv run python setup.py update_catalog --no-fuzzy-matching
+    poetry run python setup.py update_catalog --no-fuzzy-matching
 
 **Doing so, if you've updated existing strings, their translations will be
 removed in the translation files, and then on Transifex.**
@@ -105,10 +105,10 @@ In case you want to check your translation directly, you can use these commands:
 
 ```bash
 # Update all translation catalogs
-pipenv run python setup.py update_catalog
+poetry run python setup.py update_catalog
 # Then update yourself .pot files with new translation strings
 # And compile translated strings to generate .po files
-pipenv run python setup.py compile_catalog
+poetry run python setup.py compile_catalog
 # Finally update static files
-pipenv run invenio collect
+poetry run invenio collect
 ```
