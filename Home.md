@@ -42,6 +42,7 @@ You may find some [[usefull commands, and tips|Useful-commands]].
 ### Specific `rero-ils` wiki pages
 
 - [[Translation process|Translation]].
+- [[To edit the ILS help|ILS-wiki]].
 - [[Circulation module|Circulation]].
 - [[Check list for data model updates|DataModel]].
 - [[Data structure for tests|Tests]].
