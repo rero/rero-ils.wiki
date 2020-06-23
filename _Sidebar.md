@@ -23,3 +23,4 @@
     - [[Records $ref relations]]
 - For RERO Collaborators:
     - [[Lexicon|Global-RERO-Lexicon]]
+    - [[ILS wiki|ILS-wiki]]
