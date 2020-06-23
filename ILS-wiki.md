@@ -33,6 +33,7 @@ une autre langue, il est possible de l'éditer dans cette langue, ce qui revient
 - Depuis la page existante, cliquer sur *Edit*.
 - Tout au fond de la page, il y a un bouton *Éditer en*, avec un sélecteur qui
   permet de choisir la langue.
+- Ne pas oublier de sélectionner la langue lors de la création d'une nouvelle page
 
 :warning: lorsqu'une page est crée ainsi, le risque existe qu'elle ne soit
 référencée nulle part et qu'il ne soit pas possible de l'atteindre facilement.
@@ -89,6 +90,7 @@ cible selon le mode suivant :
 - `help/home/<nom-de-la-page>` va pointer vers cette page.
 
 Autrement dit, la plupart du temps `/help/home/` est un préfixe nécessaire.
+Les URL sont établis indépendemment de la langue. L'utilisateur est redirigé vers la bonne page selon la langue de l'interface.
 
 #### Liens internes à la page
 
