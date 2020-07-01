@@ -14,7 +14,7 @@ As you type a query into a search input field, an autocompletion mechanism provi
 
 You can have a look at how these data are structured by exporting the JSON of a document. Find a document which is not an ebook and which has some items. At the bottom of this document's page, you will find a link to export the complete data of the documents in JSON format (web embedded).
 
-Observing this data, you should be able to type advanced requests in the search input, using the [*Lucene* syntax](https://lucene.apache.org/core/2_9_4/queryparsersyntax.html).
+Observing this data, you should be able to type advanced requests in the search input, using the [*Elasticsearch* simple query string syntax](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-simple-query-string-query.html#simple-query-string-syntax).
 
 ## Consortium
 
