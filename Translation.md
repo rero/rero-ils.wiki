@@ -1,5 +1,7 @@
 ## Translations
 
+:warning: This is not relevant anymore. Search on our [developer-resource][1] project.
+
 There's three different projects in *Transifex*:
 
 1. [reroils](https://www.transifex.com/rero/reroils/dashboard/):
@@ -112,3 +114,5 @@ poetry run python setup.py compile_catalog
 # Finally update static files
 poetry run invenio collect
 ```
+
+[1]: https://github.com/rero/developer-resources/blob/master/translation/README.md
