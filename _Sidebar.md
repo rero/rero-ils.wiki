@@ -11,16 +11,6 @@
       - [Authorities](Public-demo-help#authorities)
     - [[Troubleshooting|Troubleshooting]]
 - For Developers:
-    - [Useful commands](Useful-commands)
-    - [[Git workflow|Git-workflow]]
-    - [Translation](Translation)
-    - [Circulation module](Circulation)
-    - [Data Model](DataModel)
-    - [[Tests|Tests]]
-    - [[RERO ILS UI integration]]
-    - [[Usability charter]]
-    - [[UI Layout]]
-    - [[Records $ref relations]]
+    - [dev-resources](https://github.com/rero/developer-resources)
 - For RERO Collaborators:
-    - [[Lexicon|Global-RERO-Lexicon]]
     - [[ILS wiki|ILS-wiki]]

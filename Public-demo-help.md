@@ -1,4 +1,8 @@
-**This page explains how to use the [public demo site of *RERO ILS*](https://ils.test.rero.ch), which runs the [last released version](https://github.com/rero/rero-ils/releases/latest) of *RERO ILS*.**
+:warning: Not up to date. Search for the help on https://ils.test.rero.ch
+
+**This page explains how to use the [public demo site of *RERO
+ILS*](https://ils.test.rero.ch), which runs the [last released
+version](https://github.com/rero/rero-ils/releases/latest) of *RERO ILS*.**
 
 This help isn't very detailed and isn't translated. But feel free to reach us on [gitter](https://gitter.im/rero/reroils) or on [twitter](https://twitter.com/rero_centrale) to ask anything!
 
