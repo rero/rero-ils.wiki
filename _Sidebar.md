@@ -12,5 +12,6 @@
     - [[Troubleshooting|Troubleshooting]]
 - For Developers:
     - [dev-resources](https://github.com/rero/developer-resources)
+    - [Migration workflow|Migration-workflow]
 - For RERO Collaborators:
     - [[ILS wiki|ILS-wiki]]
