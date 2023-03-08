@@ -14,9 +14,9 @@
     1. `invenio reroils fixtures import_system_role_policies data/system_role_policies.json`
 1. reindex all `Item` into a new index and switch new index with existing index.
 1. reindex the following indices in the new index (ES index side)
-  - acq_order_lines-acq_orders-acq_order-v0.0.1
-  - documents-document-v0.0.1
-  - patrons-patron-v0.0.1
+    1. acq_order_lines-acq_orders-acq_order-v0.0.1
+    1. documents-document-v0.0.1
+    1. patrons-patron-v0.0.1
 1. items  (python reindexing serial and with requests)
 1. patron_transactions.library (update + reindexing)
 1. reset password?
