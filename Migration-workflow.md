@@ -17,6 +17,7 @@
     1. acq_order_lines-acq_orders-acq_order-v0.0.1
     1. documents-document-v0.0.1
     1. patrons-patron-v0.0.1
+    1. items-item-v0.0.1
 1. items  (python reindexing serial and with requests)
 1. patron_transactions.library (update + reindexing)
 1. reset password?
