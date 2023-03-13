@@ -59,6 +59,11 @@ poetry run invenio reroils index runindex
 ``` 
 
 ### items  (python reindexing serial and with requests)
-
+```python
+item_requested_pids = set([hit.item_pid.value for hit in LoansSearch().filter('terms', state=states).source('item_pid').scan()])
+for pid in item_requested_pids:
+    rec = Item.get_record_by_pid(pid)
+    rec.reindex()
+```
 ### reset password?
 
