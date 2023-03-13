@@ -16,8 +16,11 @@ poetry run invenio rero es index update-mapping
 invenio alembic upgrade
 ```
 ### run command to assign permission to this new role using CLI command : 
-    1. `invenio reroils fixtures import_role_policies data/role_policies.json`
-    1. `invenio reroils fixtures import_system_role_policies data/system_role_policies.json`
+
+```shell
+invenio reroils fixtures import_role_policies data/role_policies.json
+invenio reroils fixtures import_system_role_policies data/system_role_policies.json
+```
 
 ### reindex all `Item` into a new index and switch new index with existing index.
 
