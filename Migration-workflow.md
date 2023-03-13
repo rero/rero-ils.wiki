@@ -7,18 +7,19 @@
 
 ## `v14.x` --> `v15.0`
 
-1. update ES mapping
+### update ES mapping
 ```shell
 poetry run invenio rero es index update-mapping
 ```
-1. run alembic migration scripts : 
+### run alembic migration scripts : 
 ```shell
 invenio alembic upgrade
 ```
-1. run command to assign permission to this new role using CLI command : 
+### run command to assign permission to this new role using CLI command : 
     1. `invenio reroils fixtures import_role_policies data/role_policies.json`
     1. `invenio reroils fixtures import_system_role_policies data/system_role_policies.json`
-2. reindex all `Item` into a new index and switch new index with existing index.
+
+### reindex all `Item` into a new index and switch new index with existing index.
 
 Easier with: https://github.com/rero/rero-invenio-base/pull/12 (`poetry run pip install git+https://github.com/rerowep/rero-invenio-base.git@wep-es-tasks`)
 ```shell
@@ -26,30 +27,35 @@ index_name=`poetry run invenio rero es index info -i items`
 echo $index_name
 poetry run invenio rero es index move $index_name items-item-v0.0.1-20230313
 ```
-3. reindex the following indices in the new index (ES index side)
-    1. acq_order_lines-acq_orders-acq_order-v0.0.1
+### reindex the following indices in the new index (ES index side)
+
+#### acq_order_lines-acq_orders-acq_order-v0.0.1
 ```shell
 index_name=`poetry run invenio rero es index info -i acq_order_lines`
 echo $index_name
 poetry run invenio rero es index move $index_name acq_order_lines-acq_orders-acq_order-v0.0.1-20230313
 ```
-    1. documents-document-v0.0.1
+
+#### documents-document-v0.0.1
 ```shell
 index_name=`poetry run invenio rero es index info -i documents`
 echo $index_name
 poetry run invenio rero es index move $index_name documents-document-v0.0.1-20230313
 ```
-    2. patrons-patron-v0.0.1
+
+#### patrons-patron-v0.0.1
 ```shell
 index_name=`poetry run invenio rero es index info -i patrons`
 echo $index_name
 poetry run invenio rero es index move $index_name patrons-patron-v0.0.1-20230313
 ``` 
-4. patron_transactions.library (update + reindexing)
+### patron_transactions.library (update + reindexing)
 ```shell
 poetry run invenio reroils index reindex -i patron_transactions`
 poetry run invenio reroils index runindex
 ``` 
-5. items  (python reindexing serial and with requests)
-6. reset password?
+
+### items  (python reindexing serial and with requests)
+
+### reset password?
 
