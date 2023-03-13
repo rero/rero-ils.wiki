@@ -13,7 +13,7 @@ poetry run invenio rero es index update-mapping
 ```
 ### run alembic migration scripts : 
 ```shell
-invenio alembic upgrade
+poetry run invenio alembic upgrade
 ```
 ### run command to assign permission to this new role using CLI command : 
 
