@@ -19,7 +19,6 @@ invenio alembic upgrade
     1. `invenio reroils fixtures import_role_policies data/role_policies.json`
     1. `invenio reroils fixtures import_system_role_policies data/system_role_policies.json`
 1. reindex all `Item` into a new index and switch new index with existing index.
-
 Easier with: https://github.com/rero/rero-invenio-base/pull/12 (`poetry run pip install git+https://github.com/rerowep/rero-invenio-base.git@wep-es-tasks`)
 ```shell
 index_name=`poetry run invenio rero es index info -i items`
