@@ -32,11 +32,11 @@ poetry run invenio rero es index move $index_name items-item-v0.0.1-20230313
 ```
 ### reindex the following indices in the new index (ES index side)
 
-#### acq_order_lines-acq_orders-acq_order-v0.0.1
+#### acq_orders-acq_order-v0.0.1
 ```shell
-index_name=`poetry run invenio rero es index info -i acq_order_lines`
+index_name=`poetry run invenio rero es index info -i acq_orders`
 echo $index_name
-poetry run invenio rero es index move $index_name acq_order_lines-acq_orders-acq_order-v0.0.1-20230313
+poetry run invenio rero es index move acq_orders $index_name acq_orders-acq_order-v0.0.1-20230313
 ```
 
 #### documents-document-v0.0.1
