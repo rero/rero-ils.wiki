@@ -8,7 +8,9 @@
 ## `v14.x` --> `v15.0`
 
 1. update ES mapping
-`poetry run invenio rero es index update-mapping`
+```shell
+poetry run invenio rero es index update-mapping
+```
 1. run alembic migration scripts : `invenio alembic upgrade`
 1. run command to assign permission to this new role using CLI command : 
     1. `invenio reroils fixtures import_role_policies data/role_policies.json`
