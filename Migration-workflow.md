@@ -43,14 +43,14 @@ poetry run invenio rero es index move $index_name acq_order_lines-acq_orders-acq
 ```shell
 index_name=`poetry run invenio rero es index info -i documents`
 echo $index_name
-poetry run invenio rero es index move $index_name documents-document-v0.0.1-20230313
+poetry run invenio rero es index move documents $index_name documents-document-v0.0.1-20230313
 ```
 
 #### patrons-patron-v0.0.1
 ```shell
 index_name=`poetry run invenio rero es index info -i patrons`
 echo $index_name
-poetry run invenio rero es index move $index_name patrons-patron-v0.0.1-20230313
+poetry run invenio rero es index move patrons $index_name patrons-patron-v0.0.1-20230313
 ``` 
 ### patron_transactions.library (update + reindexing)
 ```shell
