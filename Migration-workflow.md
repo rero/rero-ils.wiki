@@ -59,11 +59,44 @@ poetry run invenio reroils index runindex
 ``` 
 
 ### items  (python reindexing serial and with requests)
+
+
+#### Reindex Items with Requests
 ```python
 item_requested_pids = set([hit.item_pid.value for hit in LoansSearch().filter('terms', state=states).source('item_pid').scan()])
 for pid in item_requested_pids:
     rec = Item.get_record_by_pid(pid)
     rec.reindex()
+```
+
+#### Reindex Issues:
+
+```python
+from rero_invenio_base.modules.tasks import run_on_worker
+from rero_invenio_base.modules.utils import chunk
+from rero_ils.modules.items.api import ItemsSearch
+code = '''
+def reindex(_ids):
+    from rero_ils.modules.items.api import Item
+    n = 0
+    errors = []
+    for _id in _ids:
+        try:
+            doc = Item.get_record(_id)
+            doc.reindex()
+            n += 1
+        except Exception as e:
+            print('error', e)
+            errors.append(_id)
+    return (n, errors)
+'''
+def get_all_ids():
+    search = ItemsSearch().filter('term', type='issue').source().scan()
+    for hit in search:
+        yield hit.meta.id
+
+for c in chunk([str(val) for val in get_all_ids()], 500):
+    run_on_worker.delay(code, 'reindex', c)
 ```
 ### reset password?
 
