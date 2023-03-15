@@ -29,7 +29,7 @@ Easier with: https://github.com/rero/rero-invenio-base/pull/12 (`poetry run pip 
 index_name=`poetry run invenio rero es index info -i items`
 echo $index_name
 poetry run invenio rero es index move items $index_name items-item-v0.0.1-20230313
-poetry run invenio index delete items-item-v0.0.1-20230313
+poetry run invenio index delete $index_name
 ```
 ### reindex the following indices in the new index (ES index side)
 
@@ -38,7 +38,7 @@ poetry run invenio index delete items-item-v0.0.1-20230313
 index_name=`poetry run invenio rero es index info -i acq_orders`
 echo $index_name
 poetry run invenio rero es index move acq_orders $index_name acq_orders-acq_order-v0.0.1-20230313
-poetry run invenio index delete acq_orders-acq_order-v0.0.1-20230313
+poetry run invenio index delete $index_name
 ```
 
 #### documents-document-v0.0.1
@@ -46,7 +46,7 @@ poetry run invenio index delete acq_orders-acq_order-v0.0.1-20230313
 index_name=`poetry run invenio rero es index info -i documents`
 echo $index_name
 poetry run invenio rero es index move documents $index_name documents-document-v0.0.1-20230313
-poetry run invenio index delete documents-document-v0.0.1-20230313
+poetry run invenio index delete $index_name
 ```
 
 #### patrons-patron-v0.0.1
@@ -54,7 +54,7 @@ poetry run invenio index delete documents-document-v0.0.1-20230313
 index_name=`poetry run invenio rero es index info -i patrons`
 echo $index_name
 poetry run invenio rero es index move patrons $index_name patrons-patron-v0.0.1-20230313
-poetry run invenio index delete patrons-patron-v0.0.1-20230313
+poetry run invenio index delete $index_name
 ``` 
 ### patron_transactions.library (update + reindexing)
 ```shell
