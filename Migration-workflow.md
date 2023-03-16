@@ -15,6 +15,14 @@ poetry run invenio rero es index update-mapping
 ```shell
 poetry run invenio alembic upgrade
 ```
+In case of error try
+
+```shell
+poetry run invenio alembic upgrade 5f0b086e4b82
+poetry run invenio alembic upgrade 8145a7cdef99
+poetry run invenio alembic stamp 8145a7cdef99
+```
+
 ### run command to assign permission to this new role using CLI command : 
 
 ```shell
@@ -22,22 +30,23 @@ poetry run invenio reroils fixtures import_role_policies data/role_policies.json
 poetry run invenio reroils fixtures import_system_role_policies data/system_role_policies.json
 ```
 
-### reindex all `Item` into a new index and switch new index with existing index.
+### reindex the following indices in the new index (ES index side)
 
 Easier with: https://github.com/rero/rero-invenio-base/pull/12 (`poetry run pip install git+https://github.com/rerowep/rero-invenio-base.git@wep-es-tasks`)
-```shell
-index_name=`poetry run invenio rero es index info -i items`
-echo $index_name
-poetry run invenio rero es index move items $index_name items-item-v0.0.1-20230313
-poetry run invenio index delete $index_name
-```
-### reindex the following indices in the new index (ES index side)
 
 #### acq_orders-acq_order-v0.0.1
 ```shell
 index_name=`poetry run invenio rero es index info -i acq_orders`
 echo $index_name
 poetry run invenio rero es index move acq_orders $index_name acq_orders-acq_order-v0.0.1-20230313
+poetry run invenio index delete $index_name
+```
+
+#### items-item-v0.0.1
+```shell
+index_name=`poetry run invenio rero es index info -i items`
+echo $index_name
+poetry run invenio rero es index move items $index_name items-item-v0.0.1-20230313
 poetry run invenio index delete $index_name
 ```
 
