@@ -65,11 +65,6 @@ echo $index_name
 poetry run invenio rero es index move patrons $index_name patrons-patron-v0.0.1-20230313
 poetry run invenio index delete $index_name
 ``` 
-### patron_transactions.library (update + reindexing)
-```shell
-poetry run invenio reroils index reindex -t pttr
-poetry run invenio reroils index run
-``` 
 
 ### items  (python reindexing serial and with requests)
 
@@ -121,5 +116,5 @@ def get_all_ids():
 for c in chunk([str(val) for val in get_all_ids()], 500):
     run_on_worker.delay(code, 'reindex', c)
 ```
-### reset password?
+
 
