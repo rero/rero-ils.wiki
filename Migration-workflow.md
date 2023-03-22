@@ -67,7 +67,7 @@ poetry run invenio index delete $index_name
 ``` 
 ### patron_transactions.library (update + reindexing)
 ```shell
-poetry run invenio reroils index reindex -i patron_transactions`
+poetry run invenio reroils index reindex -t pttr
 poetry run invenio reroils index runindex
 ``` 
 
