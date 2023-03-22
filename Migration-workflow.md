@@ -76,6 +76,16 @@ poetry run invenio reroils index run
 
 #### Reindex Items with Requests
 ```python
+from rero_ils.modules.loans.api import LoansSearch
+from rero_ils.modules.items.api import Item
+from rero_ils.modules.loans.models import LoanState
+
+states = [
+    LoanState.PENDING,
+    LoanState.ITEM_AT_DESK,
+    LoanState.ITEM_IN_TRANSIT_FOR_PICKUP,
+    LoanState.ITEM_IN_TRANSIT_TO_HOUSE
+]
 item_requested_pids = set([hit.item_pid.value for hit in LoansSearch().filter('terms', state=states).source('item_pid').scan()])
 for pid in item_requested_pids:
     rec = Item.get_record_by_pid(pid)
