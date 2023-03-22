@@ -17,6 +17,8 @@ poetry run invenio alembic upgrade
 ```
 In case of error try
 
+On the database: `update alembic_version set version_num='eec683a446e5' where version_num='e655021de0de';` and `update alembic_version set version_num='eec683a446e5' where version_num='8145a7cdef99';`. This should be done first on a test server.
+
 ```shell
 poetry run invenio alembic upgrade 5f0b086e4b82
 poetry run invenio alembic upgrade 8145a7cdef99
