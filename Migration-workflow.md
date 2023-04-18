@@ -4,7 +4,7 @@
 1. add new 'pro_statistics_manager' role using CLI : 
      `invenio roles create -d 'Professional: Statistics manager' pro_statistics_manager`
 2. ill request: `is_ill_pickup` and `ill_pickup_name` (new fields) -> There is a script alembic.
-3. item operation history: change type of `trigger`to `keyword`. Reindex `operation_logs`.
+3. item operation history: change type of `trigger`to `keyword` (missing field definition). Reindex `operation_logs`.
 
 
 ## `v14.x` --> `v15.0`
