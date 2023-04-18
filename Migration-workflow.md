@@ -3,7 +3,7 @@
 ## `v15.x` --> `v16.0`
 1. add new 'pro_statistics_manager' role using CLI : 
      `invenio roles create -d 'Professional: Statistics manager' pro_statistics_manager`
-2. ill request: `is_ill_pickup` and `ill_pickup_name` (new fields) -> migration script.
+2. ill request: `is_ill_pickup` and `ill_pickup_name` (new fields) -> There is a script alembic.
 
 
 ## `v14.x` --> `v15.0`
