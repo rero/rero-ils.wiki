@@ -124,7 +124,10 @@ for idx, pid in enumerate(Entity.get_all_pids(), 1):
     print(idx, pid)
     ent = Entity.get_record_by_pid(pid)
     ent['$schema'] = 'https://bib.rero.ch/schemas/entities/entity-v0.0.1.json'
-    ent.update(data=ent, dbcommit=True, reindex=True)
+    ent.update(data=ent, dbcommit=False, reindex=True)
+    if idx % 1000 == 0:
+        db.session.commit()
+db.session.commit()
 ```
 
 ## `v14.x` --> `v15.0`
