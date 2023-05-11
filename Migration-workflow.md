@@ -2,10 +2,25 @@
 
 ## `v15.x` --> `v16.0`
 1. add new 'pro_statistics_manager' role using CLI : 
-     `invenio roles create -d 'Professional: Statistics manager' pro_statistics_manager`
+     `poetry run invenio roles create -d 'Professional: Statistics manager' pro_statistics_manager`
 2. ill request: `is_ill_pickup` and `ill_pickup_name` (new fields) -> There is a script alembic.
-3. item operation history: change type of `trigger`to `keyword` (missing field definition). Reindex `operation_logs`.
+3. item operation history: change type of `trigger` to `keyword` (missing field definition). Reindex `operation_logs`.
 
+### Draft
+
+## `v15.x` --> `v16.0`
+
+poetry run invenio rero es index update-mapping
+index_name=`poetry run invenio rero es index info -i contributions`
+echo $index_name
+poetry run invenio rero es index move entities $index_name entities-entity-v0.0.1-20230511 -v
+
+poetry run python  /network/nfs/data_ils/ils/scripts/entities.py reroils utils create-authorized-access-points -v
+
+# fixes contributions alias by hand using elastic chrome extensions
+poetry run invenio alembic upgrade a710021979fe
+poetry run invenio alembic upgrade add75cbcad66
+poetry run invenio alembic upgrade  e3eb396b39bb
 
 ## `v14.x` --> `v15.0`
 
