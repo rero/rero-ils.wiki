@@ -31,6 +31,14 @@ poetry run python  /network/nfs/data_ils/ils/scripts/entities.py reroils utils c
 poetry run invenio alembic upgrade  e3eb396b39bb
 ```
 
+```
+# Correct $schema for entities
+for idx, pid in enumerate(Entity.get_all_pids(), 1):
+    print(idx, pid)
+    ent = Entity.get_record_by_pid(pid)
+    ent['$schema'] = 'https://bib.rero.ch/schemas/entities/entity-v0.0.1.json'
+    ent.update(data=ent, dbcommit=True, reindex=True)
+```
 
 ## `v14.x` --> `v15.0`
 
