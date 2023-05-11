@@ -5,6 +5,93 @@
      `poetry run invenio roles create -d 'Professional: Statistics manager' pro_statistics_manager`
 2. ill request: `is_ill_pickup` and `ill_pickup_name` (new fields) -> There is a script alembic.
 3. item operation history: change type of `trigger` to `keyword` (missing field definition). Reindex `operation_logs`.
+```python
+from invenio_search import current_search_client
+def reindex(source, destination):
+    res = current_search_client.reindex(
+        body=dict(
+            source=dict(
+                index=source
+            ),
+            dest=dict(
+                index=destination,
+                version_type='external_gte'
+            )
+        ),
+        wait_for_completion=False
+    )
+    return res['task']
+
+def index_in_new(indices):
+    tasks = []
+    for index_name in indices:
+        print(index_name)
+        new_index_name = f'{index_name}-new'
+        current_search_client.indices.create(new_index_name)
+        tasks.append(reindex(index_name, new_index_name))
+    return tasks
+
+def remove_old(indices):
+    for index_name in indices:
+        current_search_client.indices.delete(index_name)
+        print(f'{index_name} has been deleted')
+
+def rename_to_old(indices):
+    tasks = []
+    body = {
+        "settings": {
+        "number_of_shards": "8",
+        "number_of_replicas": "1",
+        "max_result_window": "100000"
+    }}
+    for index_name in indices:
+        print(index_name)
+        new_index_name = f'{index_name}-new'
+        current_search_client.indices.create(index_name, body=body)
+        tasks.append(reindex(new_index_name, index_name))
+    return tasks
+# indices = ['operation_logs-2017',
+#  'operation_logs-1997',
+#  'operation_logs-2004',
+#  'operation_logs-1995',
+#  'operation_logs-2012',
+#  'operation_logs-2001',
+#  'operation_logs-2023',
+#  'operation_logs-2021',
+#  'operation_logs-2020',
+#  'operation_logs-2009',
+#  'operation_logs-2008',
+#  'operation_logs-2010',
+#  'operation_logs-2005',
+#  'operation_logs-1998',
+#  'operation_logs-2002',
+#  'operation_logs-2019',
+#  'operation_logs-1988',
+#  'operation_logs-2018',
+#  'operation_logs-2003',
+#  'operation_logs-1899',
+#  'operation_logs-1996',
+#  'operation_logs-2006',
+#  'operation_logs-2015',
+#  'operation_logs-2000',
+#  'operation_logs-1999',
+#  'operation_logs-1900',
+#  'operation_logs-2016',
+#  'operation_logs-2013',
+#  'operation_logs-2011',
+#  'operation_logs-2014',
+#  'operation_logs-2007',
+#  'operation_logs-2022']
+# Execute one line after the other
+# Get the list of the operation logs indices
+indices = list(current_search_client.indices.get_alias('operation_logs').keys())
+tasks = index_in_new(indices)
+# Check for completion
+[current_search_client.tasks.get(t).get('completed') for t in tasks]
+remove_old(indices)
+tasks = rename_to_old(indices)
+[current_search_client.tasks.get(t).get('completed') for t in tasks]
+```
 
 ### Draft
 
