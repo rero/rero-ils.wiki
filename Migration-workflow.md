@@ -8,19 +8,28 @@
 
 ### Draft
 
-## `v15.x` --> `v17.0`
+## `v16.x` --> `v17.0`
 
+```bash
 poetry run invenio rero es index update-mapping
 index_name=`poetry run invenio rero es index info -i contributions`
 echo $index_name
 poetry run invenio rero es index move entities $index_name entities-entity-v0.0.1-20230511 -v
 
+poetry run invenio alembic upgrade a710021979fe
+```
+
+```python
+PersistentIdentifier.query.filter_by(pid_type='cont').update({'pid_type': 'ent'})
+```
+
+```bash
 poetry run python  /network/nfs/data_ils/ils/scripts/entities.py reroils utils create-authorized-access-points -v
 
 # fixes contributions alias by hand using elastic chrome extensions
-poetry run invenio alembic upgrade a710021979fe
-poetry run invenio alembic upgrade add75cbcad66
+# Note: not necessary done in the previous script poetry run invenio alembic upgrade add75cbcad66
 poetry run invenio alembic upgrade  e3eb396b39bb
+```
 
 
 ## `v14.x` --> `v15.0`
@@ -41,9 +50,6 @@ On the database: `update alembic_version set version_num='eec683a446e5' where ve
 poetry run invenio alembic upgrade 5f0b086e4b82
 poetry run invenio alembic upgrade 8145a7cdef99
 poetry run invenio alembic stamp 8145a7cdef99
-```
-```
-PersistentIdentifier.query.filter_by(pid_type='cont').update({'pid_type': 'ent'})
 ```
 
 ### run command to assign permission to this new role using CLI command : 
