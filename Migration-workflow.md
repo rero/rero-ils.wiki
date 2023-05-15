@@ -113,38 +113,7 @@ def rename_to_old(indices):
         current_search_client.indices.create(index_name, body=body)
         tasks.append(reindex(new_index_name, index_name))
     return tasks
-# indices = ['operation_logs-2017',
-#  'operation_logs-1997',
-#  'operation_logs-2004',
-#  'operation_logs-1995',
-#  'operation_logs-2012',
-#  'operation_logs-2001',
-#  'operation_logs-2023',
-#  'operation_logs-2021',
-#  'operation_logs-2020',
-#  'operation_logs-2009',
-#  'operation_logs-2008',
-#  'operation_logs-2010',
-#  'operation_logs-2005',
-#  'operation_logs-1998',
-#  'operation_logs-2002',
-#  'operation_logs-2019',
-#  'operation_logs-1988',
-#  'operation_logs-2018',
-#  'operation_logs-2003',
-#  'operation_logs-1899',
-#  'operation_logs-1996',
-#  'operation_logs-2006',
-#  'operation_logs-2015',
-#  'operation_logs-2000',
-#  'operation_logs-1999',
-#  'operation_logs-1900',
-#  'operation_logs-2016',
-#  'operation_logs-2013',
-#  'operation_logs-2011',
-#  'operation_logs-2014',
-#  'operation_logs-2007',
-#  'operation_logs-2022']
+
 # Execute one line after the other
 # Get the list of the operation logs indices
 indices = list(current_search_client.indices.get_alias('operation_logs').keys())
@@ -154,6 +123,7 @@ tasks = index_in_new(indices)
 remove_old(indices)
 tasks = rename_to_old(indices)
 [current_search_client.tasks.get(t).get('completed') for t in tasks]
+remove_old([i+'-new' for i in indices])
 ```
 
 
