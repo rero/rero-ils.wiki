@@ -65,10 +65,16 @@ def reindex(source, destination):
 
 def index_in_new(indices):
     tasks = []
+    body = {
+        "settings": {
+        "number_of_shards": "8",
+        "number_of_replicas": "1",
+        "max_result_window": "100000"
+    }}
     for index_name in indices:
         print(index_name)
         new_index_name = f'{index_name}-new'
-        current_search_client.indices.create(new_index_name)
+        current_search_client.indices.create(new_index_name, body=body)
         tasks.append(reindex(index_name, new_index_name))
     return tasks
 
