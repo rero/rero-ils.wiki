@@ -51,7 +51,7 @@ for idx, _id in enumerate(Entity.get_all_ids(), 1):
 
 ### Document entity migration
 ```bash
-poetry run python  /network/nfs/data_ils/ils/scripts/entities.py reroils utils create-authorized-access-points -v
+poetry run python  /network/nfs/data_ils/ils/scripts/entities.py reroils utils create-authorized-access-points -c -l <change_this_log_directory>
 ```
 ### Clean up
 
