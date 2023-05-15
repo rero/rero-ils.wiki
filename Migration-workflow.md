@@ -34,9 +34,10 @@ db.session.commit()
 ```
 
 ## `v15.x` --> `v16.0`
+1. update the es mapping : `poetry run invenio rero es index update-mapping`
 1. add new 'pro_statistics_manager' role using CLI : 
      `poetry run invenio roles create -d 'Professional: Statistics manager' pro_statistics_manager`
-2. ill request: `is_ill_pickup` and `ill_pickup_name` (new fields) -> There is a script alembic.
+1. ill request: `is_ill_pickup` and `ill_pickup_name` (new fields) -> There is a script alembic.
 
 ```bash
 # fixes contributions alias by hand using elastic chrome extensions
