@@ -14,6 +14,7 @@ poetry run invenio alembic upgrade a710021979fe
 ```
 
 ```python
+from invenio_pidstore.models import PersistentIdentifier, PIDStatus
 PersistentIdentifier.query.filter_by(pid_type='cont').update({'pid_type': 'ent'})
 ```
 
@@ -21,13 +22,15 @@ PersistentIdentifier.query.filter_by(pid_type='cont').update({'pid_type': 'ent'}
 poetry run python  /network/nfs/data_ils/ils/scripts/entities.py reroils utils create-authorized-access-points -v
 ```
 
-```
+```python
+from rero_ils.modules.entities.api import Entity
+from invenio_db import db
 # Correct $schema for entities
 for idx, pid in enumerate(Entity.get_all_pids(), 1):
     print(idx, pid)
     ent = Entity.get_record_by_pid(pid)
     ent['$schema'] = 'https://bib.rero.ch/schemas/entities/entity-v0.0.1.json'
-    ent.update(data=ent, dbcommit=False, reindex=True)
+    ent.update(data=ent, commit=True, dbcommit=False, reindex=True)
     if idx % 1000 == 0:
         db.session.commit()
 db.session.commit()
