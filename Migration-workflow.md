@@ -19,10 +19,6 @@ PersistentIdentifier.query.filter_by(pid_type='cont').update({'pid_type': 'ent'}
 
 ```bash
 poetry run python  /network/nfs/data_ils/ils/scripts/entities.py reroils utils create-authorized-access-points -v
-
-# fixes contributions alias by hand using elastic chrome extensions
-# Note: not necessary done in the previous script poetry run invenio alembic upgrade add75cbcad66
-poetry run invenio alembic upgrade  e3eb396b39bb
 ```
 
 ```
@@ -41,6 +37,13 @@ db.session.commit()
 1. add new 'pro_statistics_manager' role using CLI : 
      `poetry run invenio roles create -d 'Professional: Statistics manager' pro_statistics_manager`
 2. ill request: `is_ill_pickup` and `ill_pickup_name` (new fields) -> There is a script alembic.
+
+```bash
+# fixes contributions alias by hand using elastic chrome extensions
+# Note: not necessary done in the previous script poetry run invenio alembic upgrade add75cbcad66
+poetry run invenio alembic upgrade  e3eb396b39bb
+```
+
 3. item operation history: change type of `trigger` to `keyword` (missing field definition). Reindex `operation_logs`.
 ```python
 from invenio_search import current_search_client
