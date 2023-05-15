@@ -53,10 +53,11 @@ for idx, _id in enumerate(Entity.get_all_ids(), 1):
 ```bash
 poetry run python  /network/nfs/data_ils/ils/scripts/entities.py reroils utils create-authorized-access-points -c -l <change_this_log_directory>
 ```
+#### Alternative approach on worker
 
 ```python
-# or alternativ
-
+from rero_invenio_base.modules.tasks import run_on_worker
+from rero_invenio_base.modules.utils import chunk
 with open('/network/nfs/data_ils/ils/scripts/entities.py') as f:
     src = f.read()
     for c in chunk([str(val) for val in Document.get_all_ids()], int(Document.count()/2.9)):
