@@ -20,8 +20,10 @@ poetry run invenio alembic upgrade a710021979fe
 #### Fixes PID doc_type for entity (cont->ent)
 
 ```python
+from invenio_db import db
 from invenio_pidstore.models import PersistentIdentifier, PIDStatus
 PersistentIdentifier.query.filter_by(pid_type='cont').update({'pid_type': 'ent'})
+db.session.commit()
 ```
 #### Fixes entities jsonschema
 ```python
