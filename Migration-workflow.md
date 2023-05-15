@@ -1,5 +1,42 @@
 # Migration workflow steps
 
+### Draft
+
+## `v16.x` --> `v17.0`
+
+```bash
+poetry run invenio rero es index update-mapping
+index_name=`poetry run invenio rero es index info -i contributions`
+echo $index_name
+poetry run invenio rero es index move entities $index_name entities-entity-v0.0.1-20230511 -v
+
+poetry run invenio alembic upgrade a710021979fe
+```
+
+```python
+PersistentIdentifier.query.filter_by(pid_type='cont').update({'pid_type': 'ent'})
+```
+
+```bash
+poetry run python  /network/nfs/data_ils/ils/scripts/entities.py reroils utils create-authorized-access-points -v
+
+# fixes contributions alias by hand using elastic chrome extensions
+# Note: not necessary done in the previous script poetry run invenio alembic upgrade add75cbcad66
+poetry run invenio alembic upgrade  e3eb396b39bb
+```
+
+```
+# Correct $schema for entities
+for idx, pid in enumerate(Entity.get_all_pids(), 1):
+    print(idx, pid)
+    ent = Entity.get_record_by_pid(pid)
+    ent['$schema'] = 'https://bib.rero.ch/schemas/entities/entity-v0.0.1.json'
+    ent.update(data=ent, dbcommit=False, reindex=True)
+    if idx % 1000 == 0:
+        db.session.commit()
+db.session.commit()
+```
+
 ## `v15.x` --> `v16.0`
 1. add new 'pro_statistics_manager' role using CLI : 
      `poetry run invenio roles create -d 'Professional: Statistics manager' pro_statistics_manager`
@@ -93,42 +130,7 @@ tasks = rename_to_old(indices)
 [current_search_client.tasks.get(t).get('completed') for t in tasks]
 ```
 
-### Draft
 
-## `v16.x` --> `v17.0`
-
-```bash
-poetry run invenio rero es index update-mapping
-index_name=`poetry run invenio rero es index info -i contributions`
-echo $index_name
-poetry run invenio rero es index move entities $index_name entities-entity-v0.0.1-20230511 -v
-
-poetry run invenio alembic upgrade a710021979fe
-```
-
-```python
-PersistentIdentifier.query.filter_by(pid_type='cont').update({'pid_type': 'ent'})
-```
-
-```bash
-poetry run python  /network/nfs/data_ils/ils/scripts/entities.py reroils utils create-authorized-access-points -v
-
-# fixes contributions alias by hand using elastic chrome extensions
-# Note: not necessary done in the previous script poetry run invenio alembic upgrade add75cbcad66
-poetry run invenio alembic upgrade  e3eb396b39bb
-```
-
-```
-# Correct $schema for entities
-for idx, pid in enumerate(Entity.get_all_pids(), 1):
-    print(idx, pid)
-    ent = Entity.get_record_by_pid(pid)
-    ent['$schema'] = 'https://bib.rero.ch/schemas/entities/entity-v0.0.1.json'
-    ent.update(data=ent, dbcommit=False, reindex=True)
-    if idx % 1000 == 0:
-        db.session.commit()
-db.session.commit()
-```
 
 ## `v14.x` --> `v15.0`
 
