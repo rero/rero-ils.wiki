@@ -17,6 +17,8 @@ poetry run invenio rero es index move entities $index_name entities-entity-v0.0.
 # rename contribution tables
 poetry run invenio alembic upgrade a710021979fe
 ```
+
+
 #### Fixes PID doc_type for entity (cont->ent)
 
 ```python
@@ -25,6 +27,9 @@ from invenio_pidstore.models import PersistentIdentifier, PIDStatus
 PersistentIdentifier.query.filter_by(pid_type='cont').update({'pid_type': 'ent'})
 db.session.commit()
 ```
+
+Note: __remove the contributions es alias__
+
 #### Fixes entities jsonschema
 ```python
 from rero_ils.modules.entities.api import Entity
@@ -47,6 +52,11 @@ for idx, _id in enumerate(Entity.get_all_ids(), 1):
 ### Document entity migration
 ```bash
 poetry run python  /network/nfs/data_ils/ils/scripts/entities.py reroils utils create-authorized-access-points -v
+```
+### Clean up
+
+```bash
+poetry run invenio index delete contributions-contribution-v0.0.1-20230116
 ```
 
 ## `v15.x` --> `v16.0`
