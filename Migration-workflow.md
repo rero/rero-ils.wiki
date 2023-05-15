@@ -1,27 +1,29 @@
 # Migration workflow steps
 
-### Draft
-
 ## `v16.x` --> `v17.0`
 
+
+### Update entities
+
 ```bash
+# update es mapping
 poetry run invenio rero es index update-mapping
+
+# move the contribution index into the entity index
 index_name=`poetry run invenio rero es index info -i contributions`
 echo $index_name
 poetry run invenio rero es index move entities $index_name entities-entity-v0.0.1-20230511 -v
 
+# rename contribution tables
 poetry run invenio alembic upgrade a710021979fe
 ```
+#### Fixes PID doc_type for entity (cont->ent)
 
 ```python
 from invenio_pidstore.models import PersistentIdentifier, PIDStatus
 PersistentIdentifier.query.filter_by(pid_type='cont').update({'pid_type': 'ent'})
 ```
-
-```bash
-poetry run python  /network/nfs/data_ils/ils/scripts/entities.py reroils utils create-authorized-access-points -v
-```
-
+#### Fixes entities jsonschema
 ```python
 from rero_ils.modules.entities.api import Entity
 from invenio_db import db
@@ -34,6 +36,11 @@ for idx, pid in enumerate(Entity.get_all_pids(), 1):
     if idx % 1000 == 0:
         db.session.commit()
 db.session.commit()
+```
+
+### Document entity migration
+```bash
+poetry run python  /network/nfs/data_ils/ils/scripts/entities.py reroils utils create-authorized-access-points -v
 ```
 
 ## `v15.x` --> `v16.0`
