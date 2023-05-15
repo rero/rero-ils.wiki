@@ -30,14 +30,21 @@ db.session.commit()
 from rero_ils.modules.entities.api import Entity
 from invenio_db import db
 # Correct $schema for entities
-for idx, pid in enumerate(Entity.get_all_pids(), 1):
+for idx, _id in enumerate(Entity.get_all_ids(), 1):
+    ent = Entity.get_record(_id)
+    pid = ent.pid
     print(idx, pid)
-    ent = Entity.get_record_by_pid(pid)
     ent['$schema'] = 'https://bib.rero.ch/schemas/entities/entity-v0.0.1.json'
-    ent.update(data=ent, commit=True, dbcommit=False, reindex=True)
+    ent.update(data=ent, commit=True, dbcommit=False, reindex=False)
     if idx % 1000 == 0:
         db.session.commit()
 db.session.commit()
+
+for idx, _id in enumerate(Entity.get_all_ids(), 1):
+    ent = Entity.get_record(_id)
+    pid = ent.pid
+    print(idx, pid)
+    ent.reindex()
 ```
 
 ### Document entity migration
