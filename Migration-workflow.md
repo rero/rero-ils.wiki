@@ -29,16 +29,13 @@ db.session.commit()
 ```python
 from rero_ils.modules.entities.api import Entity
 from invenio_db import db
-# Correct $schema for entities
-for idx, _id in enumerate(Entity.get_all_ids(), 1):
-    ent = Entity.get_record(_id)
-    pid = ent.pid
-    print(idx, pid)
-    ent['$schema'] = 'https://bib.rero.ch/schemas/entities/entity-v0.0.1.json'
-    ent.update(data=ent, commit=True, dbcommit=False, reindex=False)
-    if idx % 1000 == 0:
-        db.session.commit()
+# Correct $schema for entities in db
+old_schema = 'https://bib.rero.ch/schemas/contributions/contribution-v0.0.1.json'
+schema = 'https://bib.rero.ch/schemas/entities/entity-v0.0.1.json'
+count = Entity.model_cls.query.filter(Entity.model_cls.json['$schema'].as_string() == old_schema).update({"json": func.jsonb_set(Entity.model_cls.json, '{$schema}', f'"{schema}"')}, synchronize_session=False)
+
 db.session.commit()
+print(f"{count} updated entities")
 
 for idx, _id in enumerate(Entity.get_all_ids(), 1):
     ent = Entity.get_record(_id)
