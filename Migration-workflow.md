@@ -54,6 +54,7 @@ with open('/network/nfs/data_ils/ils/scripts/entities.py') as f:
 #### Fixes entities jsonschema
 
 ```python
+from sqlalchemy import func
 from rero_ils.modules.entities.api import Entity
 from invenio_db import db
 # Correct $schema for entities in db
