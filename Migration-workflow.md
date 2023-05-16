@@ -30,24 +30,7 @@ db.session.commit()
 
 Note: __remove the contributions es alias__
 
-#### Fixes entities jsonschema
-```python
-from rero_ils.modules.entities.api import Entity
-from invenio_db import db
-# Correct $schema for entities in db
-old_schema = 'https://bib.rero.ch/schemas/contributions/contribution-v0.0.1.json'
-schema = 'https://bib.rero.ch/schemas/entities/entity-v0.0.1.json'
-count = Entity.model_cls.query.filter(Entity.model_cls.json['$schema'].as_string() == old_schema).update({"json": func.jsonb_set(Entity.model_cls.json, '{$schema}', f'"{schema}"')}, synchronize_session=False)
 
-db.session.commit()
-print(f"{count} updated entities")
-
-for idx, _id in enumerate(Entity.get_all_ids(), 1):
-    ent = Entity.get_record(_id)
-    pid = ent.pid
-    print(idx, pid)
-    ent.reindex()
-```
 
 ### Document entity migration
 ```bash
@@ -65,6 +48,35 @@ with open('/network/nfs/data_ils/ils/scripts/entities.py') as f:
         n += 1
         print(f'start {n}')
 ```
+
+#### Fixes entities jsonschema
+
+```python
+from rero_ils.modules.entities.api import Entity
+from invenio_db import db
+# Correct $schema for entities in db
+old_schema = 'https://bib.rero.ch/schemas/contributions/contribution-v0.0.1.json'
+schema = 'https://bib.rero.ch/schemas/entities/entity-v0.0.1.json'
+count = Entity.model_cls.query.filter(Entity.model_cls.json['$schema'].as_string() == old_schema).update({"json": func.jsonb_set(Entity.model_cls.json, '{$schema}', f'"{schema}"')}, synchronize_session=False)
+
+db.session.commit()
+print(f"{count} updated entities")
+
+code = """
+from rero_invenio_base.modules.tasks import run_on_worker
+from rero_invenio_base.modules.utils import chunk
+def reindex_entities(ids):
+    from rero_ils.modules.entities.api import Entity
+    n = 0
+    for _id in ids:
+        Entity.get_record(_id).reindex()
+        n += 1
+    return n
+"""
+for c in chunk([str(val) for val in Entity.get_all_ids()], Entity.count()/6.9):
+    run_on_worker.delay(code, 'reindex', c)
+```
+
 ### Clean up
 
 ```bash
