@@ -12,11 +12,15 @@ poetry run invenio rero es index update-mapping
 # move the contribution index into the entity index
 index_name=`poetry run invenio rero es index info -i contributions`
 echo $index_name
+poetry run invenio index create  -b rero_ils/modules/entities/mappings/v7/entities/entity-v0.0.1.json 'entities-entity-v0.0.1-20230516
 poetry run invenio index delete $index_name
-poetry run invenio reroils index init
 
 # rename contribution tables
 poetry run invenio alembic upgrade a710021979fe
+```
+```python
+current_search_client.indices.put_alias('entities-entity-v0.0.1-20230516', 'entities')
+current_search_client.indices.put_alias('entities-entity-v0.0.1-20230516', 'entities-entity-v0.0.1')
 ```
 
 #### Fixes PID doc_type for entity (cont->ent)
