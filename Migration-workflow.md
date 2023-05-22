@@ -13,7 +13,7 @@ poetry run invenio rero es index update-mapping
 poetry run invenio alembic upgrade a710021979fe
 
 # move the contribution index into the entity index
-poetry run invenio index create  -b rero_ils/modules/entities/mappings/v7/entities/entity-v0.0.1.json 'entities-entity-v0.0.1-20230516
+poetry run invenio index create  -b rero_ils/modules/entities/mappings/v7/entities/entity-v0.0.1.json 'entities-entity-v0.0.1-20230516'
 ```
 #### Aliases
 
