@@ -54,9 +54,14 @@ poetry run invenio reroils index reindex -t ent
 poetry run invenio reroils index run -c 7 -d
 ```
 
+### Template entity migration
+```bash
+poetry run /network/nfs/data_ils/ils/scripts/entities.py reroils utils correct-templates -c -l <change_this_log_directory>
+```
+
 ### Document entity migration
 ```bash
-poetry run python  /network/nfs/data_ils/ils/scripts/entities.py reroils utils create-authorized-access-points -c -l <change_this_log_directory>
+poetry run python  /network/nfs/data_ils/ils/scripts/entities.py reroils utils correct-documents -c -l <change_this_log_directory>
 ```
 #### Alternative approach on worker
 
@@ -66,7 +71,7 @@ from rero_invenio_base.modules.utils import chunk
 with open('/network/nfs/data_ils/ils/scripts/entities.py') as f:
     src = f.read()
     for c in chunk([str(val) for val in Document.get_all_ids()], int(Document.count()/6.9)):
-        run_on_worker.delay(src, 'do_documents', ids=c, logfile=f'/network/nfs/data_ils/ils/brig/logs/create-authorized-access-points-2023-05-15-{n}', commit=True)
+        run_on_worker.delay(src, 'do_documents', ids=c, logfile=f'/network/nfs/data_ils/ils/brig/logs/create-authorized-access-points-2023-05-28-{n}.log', commit=True)
         n += 1
         print(f'start {n}')
 ```
