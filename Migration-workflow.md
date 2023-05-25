@@ -56,12 +56,12 @@ poetry run invenio reroils index run -c 7 -d
 
 ### Template entity migration
 ```bash
-poetry run /network/nfs/data_ils/ils/scripts/entities.py reroils utils correct-templates -c -l <change_this_log_directory>
+poetry run /network/nfs/data_ils/ils/scripts/entities.py reroils utils correct-templates -c -l <change_this_log_file>
 ```
 
 ### Document entity migration
 ```bash
-poetry run python  /network/nfs/data_ils/ils/scripts/entities.py reroils utils correct-documents -c -l <change_this_log_directory>
+poetry run python  /network/nfs/data_ils/ils/scripts/entities.py reroils utils correct-documents -c -l <change_this_log_file>
 ```
 #### Alternative approach on worker
 
