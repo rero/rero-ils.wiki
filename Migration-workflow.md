@@ -60,6 +60,14 @@ poetry run /network/nfs/data_ils/ils/scripts/entities.py reroils utils correct-t
 ```
 
 ### Document entity migration
+
+```bash
+index_name=`poetry run invenio rero es index info -i documents`
+echo $index_name
+poetry run invenio rero es index move -v documents $index_name documents-document-v0.0.1-20230531
+poetry run invenio index delete $index_name
+```
+
 ```bash
 poetry run python  /network/nfs/data_ils/ils/scripts/entities.py reroils utils correct-documents -c -l <change_this_log_file>
 ```
