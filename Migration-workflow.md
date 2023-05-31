@@ -84,6 +84,16 @@ with open('/network/nfs/data_ils/ils/scripts/entities.py') as f:
         print(f'start {n}')
 ```
 
+### delete old scheduler tasks ant time stamps.
+```python
+from rero_ils.schedulers import current_scheduler
+current_scheduler.remove('sync-agents')
+
+from invenio_cache import current_cache
+data = current_cache.get('timestamps')
+data.pop('sync_agents')
+current_cache.set(key='timestamps', value=data, timeout=0)
+```
 
 
 ### Clean up
