@@ -84,7 +84,7 @@ with open('/network/nfs/data_ils/ils/scripts/entities.py') as f:
         print(f'start {n}')
 ```
 
-### delete old scheduler tasks ant time stamps.
+#### Delete old scheduler tasks ant time stamps.
 ```python
 from rero_ils.schedulers import current_scheduler
 current_scheduler.remove('sync-agents')
