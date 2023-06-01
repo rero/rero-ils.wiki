@@ -58,6 +58,7 @@ poetry run invenio reroils index run -c 7 -d
 ```bash
 poetry run /network/nfs/data_ils/ils/scripts/entities.py reroils utils correct-templates -c -l <change_this_log_file>
 ```
+Verify template `2015` is correct. (No contribution with entities having only `type`!)
 
 ### Document entity migration
 
