@@ -77,10 +77,11 @@ poetry run python  /network/nfs/data_ils/ils/scripts/entities.py reroils utils c
 ```python
 from rero_invenio_base.modules.tasks import run_on_worker
 from rero_invenio_base.modules.utils import chunk
+n = 1
 with open('/network/nfs/data_ils/ils/scripts/entities.py') as f:
     src = f.read()
-    for c in chunk([str(val) for val in Document.get_all_ids()], int(Document.count()/6.9)):
-        run_on_worker.delay(src, 'do_documents', ids=c, logfile=f'/network/nfs/data_ils/ils/brig/logs/create-authorized-access-points-2023-05-28-{n}.log', commit=True)
+    for c in chunk([str(val) for val in Document.get_all_ids()], int(Document.count()/14.9)):
+        run_on_worker.delay(src, 'do_documents', ids=c, logfile=f'/network/nfs/data_ils/ils/logs/create-authorized-access-points-2023-05-28-{n}.log', commit=True)
         n += 1
         print(f'start {n}')
 ```
