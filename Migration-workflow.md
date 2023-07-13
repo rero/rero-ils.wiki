@@ -2,8 +2,17 @@
 
 ## `v17.x` --> `v18.0` (In progress)
 
-## Process stats
-Re-process statistics for number_of_validated_requests for the month of June so that the numbers are correct.
+### Process stats
+Re-process statistics for number_of_validated_requests for the month of June so that the numbers are correct
+
+### Libraries
+
+- reindexing in a new library index
+- copy configuration for serial acquisition settings from acquisition settings.
+
+### ILL Request
+
+Write a script to add a default value for `loan_status`.
 
 ## `v16.x` --> `v17.0`
 
