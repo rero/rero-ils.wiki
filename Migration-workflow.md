@@ -1,7 +1,11 @@
 # Migration workflow steps
 
-## `v16.x` --> `v17.0`
+## `v17.x` --> `v18.0` (In progress)
 
+## Process stats
+Re-process statistics for number_of_validated_requests for the month of June so that the numbers are correct.
+
+## `v16.x` --> `v17.0`
 
 ### Update entities
 
