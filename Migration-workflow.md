@@ -30,17 +30,18 @@ status_mapping = {
     }
 
 for ill in ill_without_loan_status.scan():
-    click.secho(f"Updating ill_request, pid: {ill.get('pid')}.")
     errors = []
     try:
         status = ill.get("status")
         ill['loan_status'] = status_mapping[status]
         ILLRequest().update(ill, True, True, True)
+        click.secho(f"Updating ill_request, pid: {ill.get('pid')}.")
     except Exception as err:
         click.secho(f"Error: {err} with ill_requests pid: {ill.get('pid')}")
         errors.append(f"Error {err} with ill_request {ill.get('pid')}")
 
 click.secho(f"Ill_requests updated with {errors.len()} errors.")
+
 ```
 
 ## `v16.x` --> `v17.0`
