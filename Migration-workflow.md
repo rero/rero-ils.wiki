@@ -10,6 +10,28 @@ Re-process statistics for number_of_validated_requests for the month of June so 
 - reindexing in a new library index
 - copy configuration for serial acquisition settings from acquisition settings.
 
+```python
+import click
+from rero_ils.modules.libraries.api import Library, LibrariesSearch
+
+click.secho('Updating libraries acquisition settings...')
+libraries = LibrariesSearch()
+click.secho(f'Found {libraries.count()}')
+
+for lib in libraries.scan():
+    errors = []
+    try:
+        settings = lib.get("acquisition_settings")
+        lib['serial_acquisition_settings'] = settings
+        Library().update(lib, True, True, True)
+        click.secho(f"Updating library, pid: {lib.get('pid')}.")
+    except Exception as err:
+        click.secho(f"Error: {err} with lib pid: {lib.get('pid')}")
+        errors.append(f"Error {err} with lib {lib.get('pid')}")
+
+click.secho(f"Libraries updated with {errors.len()} errors.")
+```
+
 ### ILL Request
 
 Write a script to add a default value for `loan_status`.
