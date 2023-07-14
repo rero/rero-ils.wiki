@@ -14,6 +14,35 @@ Re-process statistics for number_of_validated_requests for the month of June so 
 
 Write a script to add a default value for `loan_status`.
 
+```python
+import click
+from rero_ils.modules.ill_requests.api import ILLRequest, ILLRequestsSearch
+
+click.secho('Updating ill_requests loan_status...')
+ill_without_loan_status = ILLRequestsSearch().exclude('exists', field='loan_status')
+click.secho(f'Found {ill_without_loan_status.count()} ill_requests without loan status')
+
+status_mapping = {
+    "pending": "PENDING",
+    "validated": "ITEM_ON_LOAN",
+    "denied": "PENDING",
+    "closed": "ITEM_RETURNED"
+    }
+
+for ill in ill_without_loan_status.scan():
+    click.secho(f"Updating ill_request, pid: {ill.get('pid')}.")
+    errors = []
+    try:
+        status = ill.get("status")
+        ill['loan_status'] = status_mapping[status]
+        ILLRequest().update(ill, True, True, True)
+    except Exception as err:
+        click.secho(f"Error: {err} with ill_requests pid: {ill.get('pid')}")
+        errors.append(f"Error {err} with ill_request {ill.get('pid')}")
+
+click.secho(f"Ill_requests updated with {errors.len()} errors.")
+```
+
 ## `v16.x` --> `v17.0`
 
 ### Update entities
