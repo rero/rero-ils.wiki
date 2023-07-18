@@ -231,6 +231,14 @@ for pid in errors:
     print(pid)
 ```
 
+### remove old scheduler tasks
+```python
+from rero_ils.schedulers import current_scheduler
+current_scheduler.remove('replace-idby-subjects-imported')
+current_scheduler.remove('replace-idby-contribution')
+current_scheduler.remove('replace-idby-subjects')
+```
+
 ## `v16.x` --> `v17.0`
 
 ### Update entities
