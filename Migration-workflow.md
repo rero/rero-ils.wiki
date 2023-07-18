@@ -212,19 +212,23 @@ status_mapping = {
     "closed": "ITEM_RETURNED"
     }
 
-for ill in ill_without_loan_status.scan():
-    errors = []
+errors = []
+for hit in ill_without_loan_status.source().scan():
+    ill = ILLRequest.get_record(hit.meta.id)
     try:
         status = ill.get("status")
         ill['loan_status'] = status_mapping[status]
-        ILLRequest().update(ill, True, True, True)
+        ill.update(ill, True, True, True)
         click.secho(f"Updating ill_request, pid: {ill.get('pid')}.")
     except Exception as err:
         click.secho(f"Error: {err} with ill_requests pid: {ill.get('pid')}")
-        errors.append(f"Error {err} with ill_request {ill.get('pid')}")
+        errors.append(ill.pid)
 
-click.secho(f"Ill_requests updated with {errors.len()} errors.")
-
+click.secho(f"Ill_requests updated with {len(errors)} errors.")
+errors
+for pid in errors:
+    ILLRequest.get_record_by_pid(pid).delete(dbcommit=False, delindex=False)
+    print(pid)
 ```
 
 ## `v16.x` --> `v17.0`
