@@ -23,9 +23,18 @@ poetry run invenio index delete $index_name
 - `poetry run invenio alembic upgrade 8d97be2c8ad6`
 
 ### Process stats
-Re-process statistics for number_of_validated_requests for the month of June so that the numbers are correct
-
-Need to retrieve the June stats and recompute only the validated requests and update the given stats.
+```python
+from rero_ils.modules.stats.api import StatsForLibrarian, Stat
+stat = Stat.get_record_by_pid('786')
+compute = StatsForLibrarian()
+compute.date_range = stat['date_range']
+for val in stat.get('values', []):
+    lib_pid = val['library']['pid']
+    new_v_req = compute.validated_requests(lib_pid)
+    print(lib_pid, val['validated_requests'],  new_v_req)
+    val['validated_requests'] = new_v_req
+val.update(val, commit=True, dbcommit=True, reindex=True)
+```
 
 ### Libraries
 
