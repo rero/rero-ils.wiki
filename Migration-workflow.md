@@ -61,7 +61,7 @@ for hit in libraries.source().scan():
         print(f"Error: {err} with lib pid: {lib.get('pid')}")
         errors.append(lib.pid)
 
-print(f"Libraries updated with {errors.len()} errors.")
+print(f"Libraries updated with {len(errors)} errors.")
 print(errors)
 print(f'Default opening times for exception dates in libraries: {default_time_libs}')
 ```
