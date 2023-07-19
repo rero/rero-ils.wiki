@@ -6,6 +6,16 @@
 
 `poetry run invenio rero es index update-mapping`
 
+### Libraries
+
+```bash
+index_name=`poetry run invenio rero es index info -i libraries`
+echo $index_name
+poetry run invenio rero es index move libraries $index_name libraries-library-v0.0.1-20230719
+poetry run invenio rero es index update-mapping
+poetry run invenio index delete $index_name
+```
+
 ### Alembic
 
 - `poetry run invenio alembic upgrade e63e5dfa2416`
@@ -15,14 +25,8 @@ in case of errors
 
 from logging import getLogger
 
-# revision identifiers, used by Alembic.
 from rero_ils.modules.vendors.api import Vendor, VendorsIndexer, VendorsSearch
 from rero_ils.modules.vendors.models import VendorContactType
-
-revision = 'e63e5dfa2416'
-down_revision = 'e3eb396b39bb'
-branch_labels = ()
-depends_on = None
 
 LOGGER = getLogger('alembic')
 indexing_chunck_size = 1000
@@ -74,38 +78,12 @@ _indexing_records(uuids_to_reindex)
 in case of errors
 
 ```python
-# -*- coding: utf-8 -*-
-#
-# RERO ILS
-# Copyright (C) 2019-2023 RERO
-# Copyright (C) 2019-2023 UCLouvain
-#
-# This program is free software: you can redistribute it and/or modify
-# it under the terms of the GNU Affero General Public License as published by
-# the Free Software Foundation, version 3 of the License.
-#
-# This program is distributed in the hope that it will be useful,
-# but WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-# GNU Affero General Public License for more details.
-#
-# You should have received a copy of the GNU Affero General Public License
-# along with this program. If not, see <http://www.gnu.org/licenses/>.
-
-"""Update claimed issue status."""
-
 from logging import getLogger
 
 from invenio_db import db
 
 from rero_ils.modules.items.api import Item, ItemsIndexer, ItemsSearch
 from rero_ils.modules.items.models import ItemIssueStatus
-
-# revision identifiers, used by Alembic.
-revision = '64a5cc96f96e'
-down_revision = '8d97be2c8ad6'
-branch_labels = ()
-depends_on = None
 
 LOGGER = getLogger('alembic')
 chunck_size = 1000
@@ -131,14 +109,6 @@ def upgrade():
             db.session.commit()
     db.session.commit()
     _indexing_records(uuids)
-
-
-def downgrade():
-    """Downgrade item data model."""
-    # Cannot reverse the upgrade process because we cannot determine the
-    # candidates for downgrade as some issues has already states RECEIVED or
-    # LATE.
-
 
 def _indexing_records(record_ids):
     """Indexing some record based on record uuid."""
@@ -168,8 +138,7 @@ Re-process statistics for number_of_validated_requests for the month of June so 
 
 ### Libraries
 
-- reindexing in a new library index
-- copy configuration for serial acquisition settings from acquisition settings.
+- copy configuration for serial acquisition settings from acquisition settings: the script below
 
 ```python
 from rero_ils.modules.libraries.api import Library, LibrariesSearch
