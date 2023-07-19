@@ -138,7 +138,7 @@ Re-process statistics for number_of_validated_requests for the month of June so 
 
 ### Libraries
 
-- copy configuration for serial acquisition settings from acquisition settings: the script below
+- copy configuration for serial acquisition settings from acquisition settings and set default times for exception dates that are open and don't have times: the script below
 
 ```python
 from rero_ils.modules.libraries.api import Library, LibrariesSearch
