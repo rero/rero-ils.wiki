@@ -183,14 +183,15 @@ for hit in libraries.source().scan():
     lib = Library.get_record(hit.meta.id)
     try:
         settings = lib.get('acquisition_settings')
-        lib['serial_acquisition_settings'] = settings
-        Library().update(lib, True, True, True)
-        print(f"Updating library, pid: {lib.get('pid')}.")
+        if settings:
+            lib['serial_acquisition_settings'] = settings
+            lib.update(lib, True, True, True)
+            print(f"Updating library, pid: {lib.get('pid')}.")
     except Exception as err:
         print(f"Error: {err} with lib pid: {lib.get('pid')}")
         errors.append(lib.pid)
 
-print(f"Libraries updated with {errors.len()} errors.")
+print(f"Libraries updated with {len(errors)} errors.")
 print(errors)
 ```
 
