@@ -56,7 +56,7 @@ for hit in libraries.source().scan():
         if settings:
             lib['serial_acquisition_settings'] = settings
         lib.update(lib, True, True, True)
-            print(f"Updating library, pid: {lib.get('pid')}.")
+        print(f"Updating library, pid: {lib.get('pid')}.")
     except Exception as err:
         print(f"Error: {err} with lib pid: {lib.get('pid')}")
         errors.append(lib.pid)
