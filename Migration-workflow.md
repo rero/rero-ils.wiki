@@ -148,20 +148,30 @@ libraries = LibrariesSearch()
 print(f'Found {libraries.count()}')
 
 errors = []
+default_time_libs = []
 for hit in libraries.source().scan():
     lib = Library.get_record(hit.meta.id)
+    default_time = False
+    for date in lib.get('exception_dates', []):
+        if date.get('is_open', False) and not date.get('start_time', ''):
+            default_time = True
+            date['start_time'] = '08:00'
+            date['end_time'] = '08:10'
+    if default_time:
+        default_time_libs.append(lib.pid)
+
     try:
         settings = lib.get('acquisition_settings')
-        if settings:
-            lib['serial_acquisition_settings'] = settings
-            lib.update(lib, True, True, True)
-            print(f"Updating library, pid: {lib.get('pid')}.")
+        lib['serial_acquisition_settings'] = settings
+        Library().update(lib, True, True, True)
+        print(f"Updating library, pid: {lib.get('pid')}.")
     except Exception as err:
         print(f"Error: {err} with lib pid: {lib.get('pid')}")
         errors.append(lib.pid)
 
-print(f"Libraries updated with {len(errors)} errors.")
+print(f"Libraries updated with {errors.len()} errors.")
 print(errors)
+print(f'Default opening times for exception dates in libraries: {default_time_libs}')
 ```
 
 ### ILL Request
