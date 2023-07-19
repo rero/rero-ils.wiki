@@ -172,25 +172,26 @@ Re-process statistics for number_of_validated_requests for the month of June so 
 - copy configuration for serial acquisition settings from acquisition settings.
 
 ```python
-import click
 from rero_ils.modules.libraries.api import Library, LibrariesSearch
 
-click.secho('Updating libraries acquisition settings...')
+print('Updating libraries acquisition settings...')
 libraries = LibrariesSearch()
-click.secho(f'Found {libraries.count()}')
+print(f'Found {libraries.count()}')
 
-for lib in libraries.scan():
-    errors = []
+errors = []
+for hit in libraries.source().scan():
+    lib = Library.get_record(hit.meta.id)
     try:
-        settings = lib.get("acquisition_settings")
+        settings = lib.get('acquisition_settings')
         lib['serial_acquisition_settings'] = settings
         Library().update(lib, True, True, True)
-        click.secho(f"Updating library, pid: {lib.get('pid')}.")
+        print(f"Updating library, pid: {lib.get('pid')}.")
     except Exception as err:
-        click.secho(f"Error: {err} with lib pid: {lib.get('pid')}")
-        errors.append(f"Error {err} with lib {lib.get('pid')}")
+        print(f"Error: {err} with lib pid: {lib.get('pid')}")
+        errors.append(lib.pid)
 
-click.secho(f"Libraries updated with {errors.len()} errors.")
+print(f"Libraries updated with {errors.len()} errors.")
+print(errors)
 ```
 
 ### ILL Request
