@@ -19,122 +19,13 @@ poetry run invenio index delete $index_name
 ### Alembic
 
 - `poetry run invenio alembic upgrade e63e5dfa2416`
-
-in case of errors
-```python
-
-from logging import getLogger
-
-from rero_ils.modules.vendors.api import Vendor, VendorsIndexer, VendorsSearch
-from rero_ils.modules.vendors.models import VendorContactType
-
-LOGGER = getLogger('alembic')
-indexing_chunck_size = 1000
-
-def _indexing_records(record_ids):
-    """Indexing some record based on record uuid."""
-    if not record_ids:
-        return
-
-    LOGGER.info(f'Indexing {len(record_ids)} records ....')
-    indexer = VendorsIndexer()
-    chunks = [
-        record_ids[x:x + indexing_chunck_size]
-        for x in range(0, len(record_ids), indexing_chunck_size)
-    ]
-    total_indexed = 0
-    for chuncked_ids in chunks:
-        indexer.bulk_index(chuncked_ids)
-        _, count = indexer.process_bulk_queue()
-        total_indexed += count[0]
-        LOGGER.info(f'{total_indexed}/{len(record_ids)} records indexed.')
-
-uuids = [hit.meta.id for hit in VendorsSearch().source(False).scan()]
-uuids_to_reindex = []
-for uuid in uuids:
-    record = Vendor.get_record(uuid)
-    changes = False
-    if contact_info := record.pop('default_contact', None):
-        contact_info['type'] = VendorContactType.DEFAULT
-        record.setdefault('contacts', []).append(contact_info)
-        changes = True
-    if contact_info := record.pop('order_contact', None):
-        contact_info['type'] = VendorContactType.ORDER
-        if record.get('contacts', [{}])[0].get('city'):
-            contact_info.setdefault('city', record['contacts'][0]['city'])
-        record.setdefault('contacts', []).append(contact_info)
-        changes = True
-    if changes:
-        LOGGER.info(f'* Updating vendor#{record.pid} [{uuid}]...')
-        try:
-            record.update(record, dbcommit=True, reindex=False)
-            uuids_to_reindex.append(uuid)
-        except Exception as e:
-            LOGGER.error(f'Error for pid {record.pid}')
-_indexing_records(uuids_to_reindex)
-```
 - `poetry run invenio alembic upgrade 64a5cc96f96e`
-
-in case of errors
-
-```python
-from logging import getLogger
-
-from invenio_db import db
-
-from rero_ils.modules.items.api import Item, ItemsIndexer, ItemsSearch
-from rero_ils.modules.items.models import ItemIssueStatus
-
-LOGGER = getLogger('alembic')
-chunck_size = 1000
-
-
-def upgrade():
-    """Update item issue obsolete 'claimed' status."""
-    query = ItemsSearch() \
-        .filter('term', issue__status='claimed') \
-        .source(False)
-    uuids = [hit.meta.id for hit in query.scan()]
-    for idx, uuid in enumerate(uuids, 1):
-        record = Item.get_record(uuid)
-        LOGGER.info(f'[{idx}/{len(uuids)}] Processing Item#{record.pid} '
-                    f'[{record.id}]...')
-        status = ItemIssueStatus.LATE
-        if record['issue'].get('received_date'):
-            status = ItemIssueStatus.RECEIVED
-        record['issue']['status'] = status
-        record.get('issue', {}).pop('claims_count', None)
-        record.update(record, commit=True)
-        if idx % chunck_size == 0:  # commit DB changes every 1000 changes.
-            db.session.commit()
-    db.session.commit()
-    _indexing_records(uuids)
-
-def _indexing_records(record_ids):
-    """Indexing some record based on record uuid."""
-    if not record_ids:
-        return
-
-    LOGGER.info(f'Indexing {len(record_ids)} records ....')
-    indexer = ItemsIndexer()
-    chunks = [
-        record_ids[x:x + chunck_size]
-        for x in range(0, len(record_ids), chunck_size)
-    ]
-    total_indexed = 0
-    for chuncked_ids in chunks:
-        indexer.bulk_index(chuncked_ids)
-        _, count = indexer.process_bulk_queue()
-        total_indexed += count[0]
-        LOGGER.info(f'{total_indexed}/{len(record_ids)} records indexed.')
-
-upgrade()
-```
-
-- `poetry run invenio alembic upgrade 64a5cc96f96e` (2x)
+- `poetry run invenio alembic upgrade 8d97be2c8ad6`
 
 ### Process stats
 Re-process statistics for number_of_validated_requests for the month of June so that the numbers are correct
+
+Need to retrieve the June stats and recompute only the validated requests and update the given stats.
 
 ### Libraries
 
@@ -162,9 +53,10 @@ for hit in libraries.source().scan():
 
     try:
         settings = lib.get('acquisition_settings')
-        lib['serial_acquisition_settings'] = settings
-        Library().update(lib, True, True, True)
-        print(f"Updating library, pid: {lib.get('pid')}.")
+        if settings:
+            lib['serial_acquisition_settings'] = settings
+            lib.update(lib, True, True, True)
+            print(f"Updating library, pid: {lib.get('pid')}.")
     except Exception as err:
         print(f"Error: {err} with lib pid: {lib.get('pid')}")
         errors.append(lib.pid)
