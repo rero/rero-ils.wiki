@@ -111,7 +111,7 @@ for hit in ill_without_loan_status.source().scan():
         errors.append(ill.pid)
 
 click.secho(f"Ill_requests updated with {len(errors)} errors.")
-errors
+
 for pid in errors:
     ILLRequest.get_record_by_pid(pid).delete(dbcommit=True, delindex=True)
     print(pid)
