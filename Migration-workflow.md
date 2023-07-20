@@ -43,36 +43,40 @@ val.update(val, commit=True, dbcommit=True, reindex=True)
 ```python
 from rero_ils.modules.libraries.api import Library, LibrariesSearch
 
-print('Updating libraries acquisition settings...')
+print('Updating libraries acquisition settings and exception dates...')
 libraries = LibrariesSearch()
 print(f'Found {libraries.count()}')
 
 errors = []
 default_time_libs = []
+
 for hit in libraries.source().scan():
     lib = Library.get_record(hit.meta.id)
     default_time = False
     for date in lib.get('exception_dates', []):
-        if date.get('is_open', False) and not date.get('start_time', ''):
+        if date.get('is_open', False) and not date.get('times', []):
             default_time = True
-            date['start_time'] = '08:00'
-            date['end_time'] = '08:10'
+            time = {
+                'start_time': '08:00',
+                'end_time': '08:10'
+                }
+            date['times'].append(time)
     if default_time:
         default_time_libs.append(lib.pid)
 
     try:
         settings = lib.get('acquisition_settings')
-        if settings:
-            lib['serial_acquisition_settings'] = settings
-        lib.update(lib, True, True, True)
+        lib['serial_acquisition_settings'] = settings
+        Library().update(lib, True, True, True)
         print(f"Updating library, pid: {lib.get('pid')}.")
     except Exception as err:
         print(f"Error: {err} with lib pid: {lib.get('pid')}")
         errors.append(lib.pid)
 
-print(f"Libraries updated with {len(errors)} errors.")
+print(f"Libraries updated with {errors.len()} errors.")
 print(errors)
-print(f'Default opening times for exception dates in libraries: {default_time_libs}')
+
+print(f'Default times set for exception open days in libraries: {default_time_libs}')
 ```
 
 ### ILL Request
