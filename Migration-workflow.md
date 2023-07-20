@@ -65,8 +65,8 @@ for hit in libraries.source().scan():
         default_time_libs.append(lib.pid)
 
     try:
-        settings = lib.get('acquisition_settings')
-        lib['serial_acquisition_settings'] = settings
+        if settings := lib.get('acquisition_settings'):
+            lib['serial_acquisition_settings'] = settings
         lib.update(lib, True, True, True)
         print(f"Updating library, pid: {lib.get('pid')}.")
     except Exception as err:
