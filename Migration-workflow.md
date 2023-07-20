@@ -49,6 +49,10 @@ print(f'Found {libraries.count()}')
 
 errors = []
 default_time_libs = []
+time = {
+            'start_time': '08:00',
+            'end_time': '08:10'
+        }
 
 for hit in libraries.source().scan():
     lib = Library.get_record(hit.meta.id)
@@ -56,10 +60,6 @@ for hit in libraries.source().scan():
     for date in lib.get('exception_dates', []):
         if date.get('is_open', False) and not date.get('times', []):
             default_time = True
-            time = {
-                'start_time': '08:00',
-                'end_time': '08:10'
-                }
             date['times'].append(time)
     if default_time:
         default_time_libs.append(lib.pid)
