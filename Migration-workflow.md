@@ -67,13 +67,13 @@ for hit in libraries.source().scan():
     try:
         settings = lib.get('acquisition_settings')
         lib['serial_acquisition_settings'] = settings
-        Library().update(lib, True, True, True)
+        lib.update(lib, True, True, True)
         print(f"Updating library, pid: {lib.get('pid')}.")
     except Exception as err:
         print(f"Error: {err} with lib pid: {lib.get('pid')}")
         errors.append(lib.pid)
 
-print(f"Libraries updated with {errors.len()} errors.")
+print(f"Libraries updated with {len(errors)} errors.")
 print(errors)
 
 print(f'Default times set for exception open days in libraries: {default_time_libs}')
