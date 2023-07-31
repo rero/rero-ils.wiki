@@ -33,7 +33,7 @@ for val in stat.get('values', []):
     new_v_req = compute.validated_requests(lib_pid)
     print(lib_pid, val['validated_requests'],  new_v_req)
     val['validated_requests'] = new_v_req
-val.update(val, commit=True, dbcommit=True, reindex=True)
+    val.update(val, commit=True, dbcommit=True, reindex=True)
 ```
 
 ### Libraries
