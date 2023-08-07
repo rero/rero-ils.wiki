@@ -1,6 +1,12 @@
 # Migration workflow steps
 
-## `v17.x` --> `v18.0` (In progress)
+## `v18.x` --> `v19.0` (In progress)
+
+### Mappings
+Entities: delete old index (new: local and remote with alias)
+
+
+## `v17.x` --> `v18.0`
 
 ### Update Mappings
 
