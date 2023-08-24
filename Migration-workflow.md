@@ -5,6 +5,9 @@
 ### Mappings
 Entities: delete old index (new: local and remote with alias)
 
+### Permissions
+
+RERO+ instance, all_permissions users should not have any rights for local entities. They are not used yet in our instance.
 
 ## `v17.x` --> `v18.0`
 
