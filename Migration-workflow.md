@@ -2,6 +2,76 @@
 
 ## `v18.x` --> `v19.0` (In progress)
 
+### Stats
+Re-generate incorrect circulation stats
+
+```python
+from rero_ils.modules.stats.api import StatsForLibrarian, StatsForPricing, Stat, StatsSearch
+
+search = StatsSearch()\
+    .filter('range', _created={'gte': '2023-07-30'})
+
+libraries = self.get_all_libraries()
+libraries_map = {lib.pid: lib.name for lib in libraries}
+
+for hit in search.source().scan():
+    stat = Stat.get_record(hit.meta.id)
+    libraries = stat.get_all_libraries()
+    libraries_map = {lib.pid: lib.name for lib in libraries}
+    if stat['type'] == 'billing':
+        compute = StatsForPricing()
+        compute.date_range = stat['date_range']
+        for val in stat.get('values', []):
+            lib_pid = val['library']['pid']
+            # number_of_checkouts
+            new_number_of_checkouts = compute.number_of_circ_operations(lib_pid, 'checkout')
+            print(lib_pid, val['number_of_checkouts'], new_number_of_checkouts)
+            val['number_of_checkouts'] = new_number_of_checkouts
+            # number_of_renewals
+            new_number_of_renewals = compute.number_of_circ_operations(lib_pid, 'extend')
+            print(lib_pid, val['number_of_renewals'], new_number_of_renewals)
+            val['number_of_renewals'] = new_number_of_renewals
+            # number_of_checkins
+            new_number_of_checkins = compute.number_of_circ_operations(lib_pid, 'checkin')
+            print(lib_pid, val['number_of_checkins'], new_number_of_checkins)
+            val['number_of_checkins'] = new_number_of_checkins
+            # number_of_requests
+            new_number_of_requests = compute.number_of_circ_operations(lib_pid, 'request')
+            print(lib_pid, val['number_of_requests'], new_number_of_requests)
+            val['number_of_requests'] = new_number_of_requests
+    elif stat['type'] == 'librarian':
+        compute = StatsForLibrarian()
+        compute.date_range = stat['date_range']
+        for val in stat.get('values', []):
+            lib_pid = val['library']['pid']
+            # checkouts_for_transaction_library
+            new_checkouts_for_transaction_library = compute.checkouts_for_transaction_library(lib_pid)
+            print(lib_pid, val['checkouts_for_transaction_library'], new_checkouts_for_transaction_library)
+            val['checkouts_for_transaction_library'] = new_checkouts_for_transaction_library
+            # checkouts_for_owning_library
+            new_checkouts_for_owning_library = compute.circ_operations_for_owning_library(lib_pid, 'checkout')
+            print(lib_pid, val['checkouts_for_owning_library'], new_checkouts_for_owning_library)
+            val['checkouts_for_owning_library'] = new_checkouts_for_owning_library
+            # active_patrons_by_postal_code
+            new_active_patrons_by_postal_code = compute.active_patrons_by_postal_code(lib_pid)
+            print(lib_pid, val['active_patrons_by_postal_code'], new_active_patrons_by_postal_code)
+            val['active_patrons_by_postal_code'] = new_active_patrons_by_postal_code
+            # new_active_patrons_by_postal_code
+            new_new_active_patrons_by_postal_code = compute.new_active_patrons_by_postal_code(lib_pid)
+            print(lib_pid, val['new_active_patrons_by_postal_code'], new_new_active_patrons_by_postal_code)
+            val['new_active_patrons_by_postal_code'] = new_new_active_patrons_by_postal_code
+            # renewals
+            new_renewals = compute.circ_operations_for_owning_library(lib_pid, 'extend')
+            print(lib_pid, val['renewals'], new_renewals)
+            val['renewals'] = new_renewals
+            # loans_of_transaction_library_by_item_location
+            new_loans_of_transaction_library_by_item_location = compute.loans_of_transaction_library_by_item_location(lib_pid, libraries_map)
+            print(lib_pid, val['loans_of_transaction_library_by_item_location'], new_loans_of_transaction_library_by_item_location)
+            val['loans_of_transaction_library_by_item_location'] = new_loans_of_transaction_library_by_item_location
+
+    stat.update(stat, commit=True, dbcommit=True, reindex=True)
+```
+
 ### Mappings
 Entities: delete old index (new: local and remote with alias)
 
