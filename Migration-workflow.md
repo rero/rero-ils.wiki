@@ -2,10 +2,6 @@
 
 ## `v18.x` --> `v19.0` (In progress)
 
-### Entities
-
-- RERO+: disable permissions on local entities for `all_permissions` and disable the role `pro_entity_manager` as we don't use this feature.
-
 ### Stats
 Re-generate incorrect circulation stats
 
@@ -81,7 +77,7 @@ Entities: delete old index (new: local and remote with alias)
 
 ### Permissions
 
-RERO+ instance, all_permissions users should not have any rights for local entities. They are not used yet in our instance.
+RERO+ instance: disable permissions on local entities for `all_permissions` role AND (if possible) completely disable the role `pro_entity_manager` so no user can be given this role. We don't use this feature.
 
 ## `v17.x` --> `v18.0`
 
