@@ -2,6 +2,10 @@
 
 ## `v18.x` --> `v19.0` (In progress)
 
+### Entities
+
+- RERO+: disable permissions on local entities for `all_permissions` and disable the role `pro_entity_manager` as we don't use this feature.
+
 ### Stats
 Re-generate incorrect circulation stats
 
