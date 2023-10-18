@@ -90,6 +90,11 @@ Correct aliases in elaticvue
 poetry run invenio rero es index update-mapping
 ```
 
+### Alembic
+
+- `poetry run invenio alembic upgrade ???`
+- `poetry run invenio alembic upgrade ???`
+
 ### Permissions
 
 RERO+ instance: disable permissions on local entities for `all_permissions` role AND (if possible) completely disable the role `pro_entity_manager` so no user can be given this role. We don't use this feature.
