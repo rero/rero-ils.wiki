@@ -83,7 +83,9 @@ poetry run invenio index delete $index_name
 
 poetry run invenio index create  -b rero_ils/modules/entities/local_entities/mappings/v7/local_entities/local_entity-v0.0.1.json local_entities-local_entity-v0.0.1-20231019
 ```
+
 Correct aliases in elaticvue
+
 ```bash
 poetry run invenio rero es index update-mapping
 ```
