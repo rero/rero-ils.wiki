@@ -75,7 +75,9 @@ for hit in search.source().scan():
 ### Mappings
 Entities: delete old index (new: local and remote with alias)
 ```bash
-poetry run invenio rero es index move remote_entities entities-entity-v0.0.1-1697640031 remote_entities-remote_entity-v0.0.1-20231019
+index_name=entities-entity-v0.0.1-1697640031
+poetry run invenio rero es index move remote_entities $index_name remote_entities-remote_entity-v0.0.1-20231019
+poetry run invenio index delete $index_name
 ```
 
 ### Permissions
