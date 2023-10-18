@@ -75,9 +75,17 @@ for hit in search.source().scan():
 ### Mappings
 Entities: delete old index (new: local and remote with alias)
 ```bash
+poetry run invenio rero es index update-mapping
+
 index_name=entities-entity-v0.0.1-1697640031
 poetry run invenio rero es index move remote_entities $index_name remote_entities-remote_entity-v0.0.1-20231019
 poetry run invenio index delete $index_name
+
+poetry run invenio index create  -b rero_ils/modules/entities/local_entities/mappings/v7/local_entities/local_entity-v0.0.1.json local_entities-local_entity-v0.0.1-20231019
+```
+Correct aliases in elaticvue
+```bash
+poetry run invenio rero es index update-mapping
 ```
 
 ### Permissions
