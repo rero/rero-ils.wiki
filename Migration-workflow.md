@@ -99,7 +99,7 @@ poetry run invenio rero es index update-mapping
 ```bash
 from rero_invenio_base.modules.tasks import run_on_worker
 from rero_invenio_base.modules.utils import chunk
-from rero_ils.modules.documents.api import DocumentsSearch
+from rero_ils.modules.documents.api import Document
 code = '''
 def reindex(_ids):
     from rero_ils.modules.documents.api import Document
