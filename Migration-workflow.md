@@ -30,11 +30,12 @@ poetry run invenio rero es index update-mapping
 ### DB
 #### rename entity remote_entity
 
-entity_id --> remote_entity_id
-
-entity_metadata --> remote_entity_metadata
-
-TODO:
+```
+su - postgres
+psql reroils
+ALTER TABLE entity_id RENAME TO remote_entity_id;
+ALTER TABLE entity_metadata RENAME TO remote_entity_metadata;
+```
 
 #### id table rename `ent` -> `rement`
 
