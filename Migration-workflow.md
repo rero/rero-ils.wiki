@@ -62,8 +62,9 @@ print(f"{count} updated entities")
 
 #### create tables for local_entity
 
-TODO:
-
+```bash
+poetry run invenio db create
+```
 
 ### Reindex documents
 
