@@ -89,7 +89,7 @@ Correct aliases in elaticvue
 ```bash
 poetry run invenio rero es index update-mapping
 ```
-### Reindex documents
+### Reindex documents and items
 
 TODO:
 
