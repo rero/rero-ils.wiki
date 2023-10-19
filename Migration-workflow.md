@@ -62,14 +62,6 @@ print(f"{count} updated entities")
 
 #### reindex remote_entity
 
-```bash
-poetry run invenio reroils index reindex -t rement
-poetry run invenio reroils index run -c 7 -d
-poetry run invenio reroils index run
-```
-
-alternartive:
-
 ```python
 errors = []
 for idx, pid in enumerate(RemoteEntity.get_all_pids(), 1):
