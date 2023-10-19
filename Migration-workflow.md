@@ -6,7 +6,9 @@
 Re-generate incorrect circulation stats **(script to be verified)**
 
 ```python
-from rero_ils.modules.stats.api import StatsForLibrarian, StatsForPricing, Stat, StatsSearch
+from rero_ils.modules.stats.api.librarian import StatsForLibrarian
+from rero_ils.modules.stats.api.pricing import StatsForPricing
+from rero_ils.modules.stats.api.api import Stat, StatsSearch
 
 search = StatsSearch()\
     .filter('range', _created={'gte': '2023-07-30'})
