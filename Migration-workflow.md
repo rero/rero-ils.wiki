@@ -60,6 +60,33 @@ db.session.commit()
 print(f"{count} updated entities")
 ```
 
+#### reindex remote_entity
+
+```bash
+poetry run invenio reroils index reindex -t rement
+poetry run invenio reroils index run -c 7 -d
+poetry run invenio reroils index run
+```
+
+alternartive:
+
+```python
+errors = []
+for idx, pid in enumerate(RemoteEntity.get_all_pids(), 1):
+    print(idx, pid, end='\r')
+    ent = RemoteEntity.get_record_by_pid(pid)
+    try:
+        ent.reindex(forceindex=True)
+    except Exception as err:
+        errors.append(pid)
+        res = EntitiesSearch().filter('term', pid=pid).delete()
+        print(idx, pid, err, res)
+for idx, pid in enumerate(RemoteEntity.get_all_pids(), 1):
+    print(idx, pid, end='\r')
+    ent = RemoteEntity.get_record_by_pid(pid)
+    ent.reindex()
+```
+
 #### create tables for local_entity
 
 ```bash
