@@ -31,6 +31,7 @@ poetry run invenio rero es index update-mapping
 #### rename entity remote_entity
 
 entity_id --> remote_entity_id
+
 entity_metadata --> remote_entity_metadata
 
 TODO:
