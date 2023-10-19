@@ -96,7 +96,33 @@ poetry run invenio rero es index update-mapping
 ```
 ### Reindex documents
 
-TODO:
+```bash
+from rero_invenio_base.modules.tasks import run_on_worker
+from rero_invenio_base.modules.utils import chunk
+from rero_ils.modules.documents.api import DocumentsSearch
+code = '''
+def reindex(_ids):
+    from rero_ils.modules.documents.api import Document
+    n = 0
+    errors = []
+    for _id in _ids:
+        try:
+            doc = Document.get_record(_id)
+            doc.reindex()
+            n += 1
+        except Exception as e:
+            print('error', e)
+            errors.append(_id)
+    return (n, errors)
+'''
+def get_all_ids():
+    search = DocumentsSearch().source().scan()
+    for hit in search:
+        yield hit.meta.id
+
+for c in chunk([str(val) for val in get_all_ids()], 2000000 // 7):
+    run_on_worker.delay(code, 'reindex', c)
+```
 
 
 ### Alembic
