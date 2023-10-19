@@ -49,7 +49,7 @@ for hit in search.source().scan():
             print(lib_pid, val['checkouts_for_transaction_library'], new_checkouts_for_transaction_library)
             val['checkouts_for_transaction_library'] = new_checkouts_for_transaction_library
             # checkouts_for_owning_library
-            new_checkouts_for_owning_library = compute.circ_operations_for_owning_library(lib_pid, 'checkout')
+            new_checkouts_for_owning_library = compute.checkouts_for_owning_library(lib_pid)
             print(lib_pid, val['checkouts_for_owning_library'], new_checkouts_for_owning_library)
             val['checkouts_for_owning_library'] = new_checkouts_for_owning_library
             # active_patrons_by_postal_code
@@ -57,11 +57,11 @@ for hit in search.source().scan():
             print(lib_pid, val['active_patrons_by_postal_code'], new_active_patrons_by_postal_code)
             val['active_patrons_by_postal_code'] = new_active_patrons_by_postal_code
             # new_active_patrons_by_postal_code
-            new_new_active_patrons_by_postal_code = compute.new_active_patrons_by_postal_code(lib_pid)
+            new_new_active_patrons_by_postal_code = compute.active_patrons_by_postal_code(lib_pid, new_patrons=True)
             print(lib_pid, val['new_active_patrons_by_postal_code'], new_new_active_patrons_by_postal_code)
             val['new_active_patrons_by_postal_code'] = new_new_active_patrons_by_postal_code
             # renewals
-            new_renewals = compute.circ_operations_for_owning_library(lib_pid, 'extend')
+            new_renewals = compute.renewals(lib_pid)
             print(lib_pid, val['renewals'], new_renewals)
             val['renewals'] = new_renewals
             # loans_of_transaction_library_by_item_location
@@ -132,7 +132,7 @@ for c in chunk([str(val) for val in get_all_ids()], 2000000 // 7):
 
 ### Permissions
 
-RERO+ instance: disable permissions on local entities for `all_permissions` role AND (if possible) completely disable the role `pro_entity_manager` so no user can be given this role. We don't use this feature.
+RERO+ instance: disable all local entities permissions for `all_permissions` role AND `pro_entity_manager`. We don't use this feature.
 
 ## `v17.x` --> `v18.0`
 
