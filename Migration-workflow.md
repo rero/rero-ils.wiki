@@ -41,7 +41,7 @@ TODO:
 ```python
 from invenio_db import db
 from invenio_pidstore.models import PersistentIdentifier, PIDStatus
-PersistentIdentifier.query.filter_by(pid_type='cont').update({'pid_type': 'ent'})
+PersistentIdentifier.query.filter_by(pid_type='ent').update({'pid_type': 'rement'})
 db.session.commit()
 ```
 
