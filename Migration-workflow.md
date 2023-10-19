@@ -9,17 +9,15 @@ Re-generate incorrect circulation stats **(script to be verified)**
 from rero_ils.modules.stats.api.librarian import StatsForLibrarian
 from rero_ils.modules.stats.api.pricing import StatsForPricing
 from rero_ils.modules.stats.api.api import Stat, StatsSearch
+from rero_ils.modules.libraries.api import LibrariesSearch
 
 search = StatsSearch()\
     .filter('range', _created={'gte': '2023-07-30'})
 
-libraries = self.get_all_libraries()
-libraries_map = {lib.pid: lib.name for lib in libraries}
+libraries_map = {lib.pid: lib.name for lib in LibrariesSearch().source(['pid', 'name']).scan()}
 
 for hit in search.source().scan():
     stat = Stat.get_record(hit.meta.id)
-    libraries = stat.get_all_libraries()
-    libraries_map = {lib.pid: lib.name for lib in libraries}
     if stat['type'] == 'billing':
         compute = StatsForPricing()
         compute.date_range = stat['date_range']
