@@ -3,7 +3,7 @@
 ## `v18.x` --> `v19.0` (In progress)
 
 ### Stats
-Re-generate incorrect circulation stats (to be verified)
+Re-generate incorrect circulation stats **(script to be verified)**
 
 ```python
 from rero_ils.modules.stats.api import StatsForLibrarian, StatsForPricing, Stat, StatsSearch
