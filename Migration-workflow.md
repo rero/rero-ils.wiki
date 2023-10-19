@@ -38,7 +38,12 @@ TODO:
 
 #### id table rename `ent` -> `rement`
 
-TODO:
+```python
+from invenio_db import db
+from invenio_pidstore.models import PersistentIdentifier, PIDStatus
+PersistentIdentifier.query.filter_by(pid_type='cont').update({'pid_type': 'ent'})
+db.session.commit()
+```
 
 #### create tables for local_entity
 
