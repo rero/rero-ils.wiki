@@ -2,6 +2,77 @@
 
 ## `v18.x` --> `v19.0` (In progress)
 
+
+
+### Mappings
+Entities: delete old index (new: local and remote with alias)
+```bash
+poetry run invenio rero es index update-mapping
+
+index_name=entities-entity-v0.0.1-20230516
+poetry run invenio rero es index move remote_entities $index_name remote_entities-remote_entity-v0.0.1-20231019
+poetry run invenio index delete $index_name
+
+poetry run invenio index create  -b rero_ils/modules/entities/local_entities/mappings/v7/local_entities/local_entity-v0.0.1.json local_entities-local_entity-v0.0.1-20231019
+```
+
+Correct aliases in elaticvue
+
+```bash
+index_name=`poetry run invenio rero es index info -i items`
+echo $index_name
+poetry run invenio rero es index move items $index_name items-item-v0.0.1-20231019
+poetry run invenio index delete $index_name
+
+poetry run invenio rero es index update-mapping
+```
+
+### DB
+#### rename entities remote_entities
+
+entity_id --> remote_entity_id
+entity_metadata --> remote_entity_metadata
+
+TODO:
+
+#### id table rename `ent` -> `rement`
+
+TODO:
+
+#### create tables for local_entity
+
+TODO:
+
+
+### Reindex documents
+
+```bash
+from rero_invenio_base.modules.tasks import run_on_worker
+from rero_invenio_base.modules.utils import chunk
+from rero_ils.modules.documents.api import Document
+code = '''
+def reindex(_ids):
+    from rero_ils.modules.documents.api import Document
+    n = 0
+    errors = []
+    for _id in _ids:
+        try:
+            doc = Document.get_record(_id)
+            doc.reindex()
+            n += 1
+        except Exception as e:
+            print('error', e)
+            errors.append(_id)
+    return (n, errors)
+'''
+
+count = 0
+for c in chunk([str(val) for val in Document.get_all_ids()], int(Document.count()/7)):
+    count += 1
+    res = run_on_worker.delay(code, 'reindex', c)
+    print(count, res)
+```
+
 ### Stats
 Re-generate incorrect circulation stats **(script to be verified)**
 
@@ -71,63 +142,6 @@ for hit in search.source().scan():
 
     stat.update(stat, commit=True, dbcommit=True, reindex=True)
 ```
-
-### Mappings
-Entities: delete old index (new: local and remote with alias)
-```bash
-poetry run invenio rero es index update-mapping
-
-index_name=entities-entity-v0.0.1-20230516
-poetry run invenio rero es index move remote_entities $index_name remote_entities-remote_entity-v0.0.1-20231019
-poetry run invenio index delete $index_name
-
-poetry run invenio index create  -b rero_ils/modules/entities/local_entities/mappings/v7/local_entities/local_entity-v0.0.1.json local_entities-local_entity-v0.0.1-20231019
-```
-
-Correct aliases in elaticvue
-
-```bash
-index_name=`poetry run invenio rero es index info -i items`
-echo $index_name
-poetry run invenio rero es index move items $index_name items-item-v0.0.1-20231019
-poetry run invenio index delete $index_name
-
-poetry run invenio rero es index update-mapping
-```
-### Reindex documents
-
-```bash
-from rero_invenio_base.modules.tasks import run_on_worker
-from rero_invenio_base.modules.utils import chunk
-from rero_ils.modules.documents.api import Document
-code = '''
-def reindex(_ids):
-    from rero_ils.modules.documents.api import Document
-    n = 0
-    errors = []
-    for _id in _ids:
-        try:
-            doc = Document.get_record(_id)
-            doc.reindex()
-            n += 1
-        except Exception as e:
-            print('error', e)
-            errors.append(_id)
-    return (n, errors)
-'''
-
-count = 0
-for c in chunk([str(val) for val in Document.get_all_ids()], int(Document.count()/7)):
-    count += 1
-    res = run_on_worker.delay(code, 'reindex', c)
-    print(count, res)
-```
-
-
-### Alembic
-
-- `poetry run invenio alembic upgrade ???`
-- `poetry run invenio alembic upgrade ???`
 
 ### Permissions
 
