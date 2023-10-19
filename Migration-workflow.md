@@ -44,6 +44,20 @@ from invenio_pidstore.models import PersistentIdentifier, PIDStatus
 PersistentIdentifier.query.filter_by(pid_type='ent').update({'pid_type': 'rement'})
 db.session.commit()
 ```
+#### Fixes entities jsonschema
+
+```python
+from sqlalchemy import func
+from rero_ils.modules.entities.remote_entities.api import RemoteEntity
+from invenio_db import db
+# Correct $schema for entities in db
+old_schema = 'https://bib.rero.ch/schemas/entities/entity-v0.0.1.json'
+schema = 'https://bib.rero.ch/schemas/remote_entities/remote_entity-v0.0.1.json'
+count = RemoteEntity.model_cls.query.filter(RemoteEntity.model_cls.json['$schema'].as_string() == old_schema).update({"json": func.jsonb_set(RemoteEntity.model_cls.json, '{$schema}', f'"{schema}"')}, synchronize_session=False)
+
+db.session.commit()
+print(f"{count} updated entities")
+```
 
 #### create tables for local_entity
 
