@@ -87,9 +87,14 @@ poetry run invenio index create  -b rero_ils/modules/entities/local_entities/map
 Correct aliases in elaticvue
 
 ```bash
+index_name=`poetry run invenio rero es index info -i items`
+echo $index_name
+poetry run invenio rero es index move items $index_name items-item-v0.0.1-20231019
+poetry run invenio index delete $index_name
+
 poetry run invenio rero es index update-mapping
 ```
-### Reindex documents and items
+### Reindex documents
 
 TODO:
 
