@@ -89,6 +89,10 @@ Correct aliases in elaticvue
 ```bash
 poetry run invenio rero es index update-mapping
 ```
+### Reindex documents
+
+TODO:
+
 
 ### Alembic
 
