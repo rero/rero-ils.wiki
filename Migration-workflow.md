@@ -115,13 +115,12 @@ def reindex(_ids):
             errors.append(_id)
     return (n, errors)
 '''
-def get_all_ids():
-    search = DocumentsSearch().source().scan()
-    for hit in search:
-        yield hit.meta.id
 
-for c in chunk([str(val) for val in get_all_ids()], 2000000 // 7):
-    run_on_worker.delay(code, 'reindex', c)
+count = 0
+for c in chunk([str(val) for val in Document.get_all_ids()], int(Document.count()/7)):
+    count += 1
+    res = run_on_worker.delay(code, 'reindex', c)
+    print(count, res)
 ```
 
 
