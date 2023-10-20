@@ -115,7 +115,7 @@ count = 0
 for c in chunk([str(val) for val in RemoteEntity.get_all_ids()], RemoteEntity.count() // parallel):
     count += 1
     res = run_on_worker.delay(code, 'reindex', c)
-    print(count, res)
+    print(count, len(c), res)
 ```
 
 #### create tables for local_entity
@@ -151,7 +151,7 @@ count = 0
 for c in chunk([str(val) for val in Document.get_all_ids()], Document.count() // parallel)):
     count += 1
     res = run_on_worker.delay(code, 'reindex', c)
-    print(count, res)
+    print(count, len(c), res)
 ```
 
 ### Stats
