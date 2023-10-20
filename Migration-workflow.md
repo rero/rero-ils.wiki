@@ -63,20 +63,59 @@ print(f"{count} updated entities")
 #### reindex remote_entity
 
 ```python
+from rero_ils.modules.entities.remote_entities.api import RemoteEntity, RemoteEntitiesSearch
+
 errors = []
-for idx, pid in enumerate(RemoteEntity.get_all_pids(), 1):
-    print(idx, pid, end='\r')
-    ent = RemoteEntity.get_record_by_pid(pid)
+for idx, _id in enumerate(RemoteEntity.get_all_ids(), 1):
+    ent = RemoteEntity.get_record_by_pid(_id)
+    print(idx, ent.pid, end='\r')
     try:
         ent.reindex(forceindex=True)
     except Exception as err:
-        errors.append(pid)
-        res = EntitiesSearch().filter('term', pid=pid).delete()
-        print(idx, pid, err, res)
-for idx, pid in enumerate(RemoteEntity.get_all_pids(), 1):
-    print(idx, pid, end='\r')
-    ent = RemoteEntity.get_record_by_pid(pid)
-    ent.reindex()
+        if ent:
+            errors.append(_id)
+            res = RemoteEntitiesSearch().filter('term', pid=ent.pid).delete()
+            print(idx, ent.pid, err, res)
+        else:
+            print(idx, _id, 'NO REC FOUND')
+for idx, _id in enumerate(RemoteEntity.get_all_ids(), 1):
+    if ent := RemoteEntity.get_record_by_pid(_id):
+        print(idx, ent.pid, end='\r')
+        ent.reindex()
+```
+
+alternativ parallel
+
+```python
+from rero_invenio_base.modules.tasks import run_on_worker
+from rero_invenio_base.modules.utils import chunk
+from rero_ils.modules.entities.remote_entities.api import RemoteEntity
+code = '''
+def reindex(_ids):
+    from rero_ils.modules.entities.remote_entities.api import RemoteEntity, RemoteEntitiesSearch
+    n = 0
+    errors = []
+    for _id in _ids:
+        n += 1
+        ent = RemoteEntity.get_record(_id)
+        try:
+            ent.reindex(forceindex=True)
+        except Exception as err:
+            if ent:
+                errors.append(_id)
+                res = RemoteEntitiesSearch().filter('term', pid=ent.pid).delete()
+    for _id in errors:
+        if ent := RemoteEntity.get_record(_id):
+            ent.reindex()
+    return (n, len(errors))
+'''
+
+parallel = 7
+count = 0
+for c in chunk([str(val) for val in RemoteEntity.get_all_ids()], RemoteEntity.count() // parallel):
+    count += 1
+    res = run_on_worker.delay(code, 'reindex', c)
+    print(count, res)
 ```
 
 #### create tables for local_entity
@@ -107,8 +146,9 @@ def reindex(_ids):
     return (n, errors)
 '''
 
+parallel = 7
 count = 0
-for c in chunk([str(val) for val in Document.get_all_ids()], int(Document.count()/7)):
+for c in chunk([str(val) for val in Document.get_all_ids()], Document.count() // parallel)):
     count += 1
     res = run_on_worker.delay(code, 'reindex', c)
     print(count, res)
