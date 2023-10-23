@@ -217,7 +217,7 @@ for hit in search.source().scan():
             print(lib_pid, val['renewals'], new_renewals)
             val['renewals'] = new_renewals
             # loans_of_transaction_library_by_item_location
-            new_loans_of_transaction_library_by_item_location = compute.loans_of_transaction_library_by_item_location(lib_pid, libraries_map)
+            new_loans_of_transaction_library_by_item_location = compute.loans_of_transaction_library_by_item_location(lib_pid)
             print(lib_pid, val['loans_of_transaction_library_by_item_location'], new_loans_of_transaction_library_by_item_location)
             val['loans_of_transaction_library_by_item_location'] = new_loans_of_transaction_library_by_item_location
 
