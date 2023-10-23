@@ -155,7 +155,9 @@ for c in chunk([str(val) for val in Document.get_all_ids()], Document.count() //
 ```
 
 ### Stats
-Re-generate incorrect circulation stats **(script to be verified)**
+Re-generate incorrect circulation stats
+
+**TO-DO: FIX script for pricing stats, the incorrect numbers are computed since those stats seem to have no date_range!!!**
 
 ```python
 from rero_ils.modules.stats.api.librarian import StatsForLibrarian
