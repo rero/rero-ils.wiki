@@ -179,9 +179,7 @@ for hit in search.source('pid').scan():
         if stat['type'] == 'billing':
             to_date_string = stat.get('_created')
             to_date_strp = datetime.strptime(to_date_string, 'YYYY-MM-DDT%H:%M:%S') - relativedelta(days=1)
-            compute = StatsForPricing(to_date=to_date)
-            if date_range := stat.get('date_range'):
-                compute.date_range = date_range
+            compute = StatsForPricing(to_date=to_date_strp)
             for val in stat.get('values', []):
                 lib_pid = val['library']['pid']
                 # number_of_checkouts
@@ -196,6 +194,11 @@ for hit in search.source('pid').scan():
                 new_number_of_checkins = compute.number_of_circ_operations(lib_pid, 'checkin')
                 print(lib_pid, val['number_of_checkins'], new_number_of_checkins)
                 val['number_of_checkins'] = new_number_of_checkins
+                # number_of_ill_requests
+                new_number_of_ill_requests = compute.number_of_ill_requests(lib_pid, 'denied')
+                print(lib_pid, val['number_of_validated_ill_requests'], new_number_of_ill_requests)
+                val.pop('number_of_validated_ill_requests')
+                val['number_of_ill_requests'] = new_number_of_ill_requests
                 # number_of_requests
                 new_number_of_requests = compute.number_of_circ_operations(lib_pid, 'request')
                 print(lib_pid, val['number_of_requests'], new_number_of_requests)
