@@ -160,6 +160,9 @@ Re-generate incorrect circulation stats
 **TO-DO: FIX script for pricing stats, the incorrect numbers are computed since those stats seem to have no date_range!!!**
 
 ```python
+from dateutil.relativedelta import relativedelta
+from datetime import datetime
+
 from rero_ils.modules.stats.api.librarian import StatsForLibrarian
 from rero_ils.modules.stats.api.pricing import StatsForPricing
 from rero_ils.modules.stats.api.api import Stat, StatsSearch
@@ -174,7 +177,9 @@ for hit in search.source('pid').scan():
     try:
         stat = Stat.get_record(hit.meta.id)
         if stat['type'] == 'billing':
-            compute = StatsForPricing()
+            to_date_string = stat.get('_created')
+            to_date_strp = datetime.strptime(to_date_string, 'YYYY-MM-DDT%H:%M:%S') - relativedelta(days=1)
+            compute = StatsForPricing(to_date=to_date)
             if date_range := stat.get('date_range'):
                 compute.date_range = date_range
             for val in stat.get('values', []):
