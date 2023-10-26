@@ -172,9 +172,7 @@ from rero_ils.modules.libraries.api import LibrariesSearch
 search = StatsSearch()\
     .filter('range', _created={'gte': '2023-07-30'})
 
-libraries_map = {lib.pid: lib.name for lib in LibrariesSearch().source(['pid', 'name']).scan()}
-
-for hit in search.source('pid').scan():
+for hit in list(search.source('pid').scan()):
     try:
         stat = Stat.get_record(hit.meta.id)
         if stat['type'] == 'billing':
