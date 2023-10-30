@@ -148,7 +148,7 @@ def reindex(_ids):
 
 parallel = 7
 count = 0
-for c in chunk([str(val) for val in Document.get_all_ids()], Document.count() // parallel)):
+for c in chunk([str(val) for val in Document.get_all_ids()], Document.count() // parallel):
     count += 1
     res = run_on_worker.delay(code, 'reindex', c)
     print(count, len(c), res)
