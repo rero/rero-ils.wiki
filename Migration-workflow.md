@@ -240,6 +240,9 @@ for hit in list(search.source('pid').scan()):
 
 RERO+ instance: disable all local entities permissions for `all_permissions` role AND `pro_entity_manager`. We don't use this feature.
 
+### Change SLM
+
+
 ## `v17.x` --> `v18.0`
 
 ### Update Mappings
