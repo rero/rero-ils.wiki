@@ -13,7 +13,17 @@ index_name=entities-entity-v0.0.1-20230516
 poetry run invenio rero es index move remote_entities $index_name remote_entities-remote_entity-v0.0.1-20231019
 poetry run invenio index delete $index_name
 
+poetry run invenio rero es alias put remote_entities-remote_entity-v0.0.1-20231019 remote_entities
+poetry run invenio rero es alias put remote_entities-remote_entity-v0.0.1-20231019 remote_entities-remote_entity-v0.0.1
+poetry run invenio rero es alias put remote_entities-remote_entity-v0.0.1-20231019 entities
+poetry run invenio rero es alias put remote_entities-remote_entity-v0.0.1-20231019 entities-entity-v0.0.1
+
 poetry run invenio index create  -b rero_ils/modules/entities/local_entities/mappings/v7/local_entities/local_entity-v0.0.1.json local_entities-local_entity-v0.0.1-20231019
+poetry run invenio rero es alias put remote_entities-remote_entity-v0.0.1-20231019 local_entities
+poetry run invenio rero es alias put remote_entities-remote_entity-v0.0.1-20231019 local_entities-local_entity-v0.0.1
+poetry run invenio rero es alias put remote_entities-remote_entity-v0.0.1-20231019 entities
+poetry run invenio rero es alias put remote_entities-remote_entity-v0.0.1-20231019 entities-entity-v0.0.1
+
 ```
 
 Correct aliases in elaticvue
