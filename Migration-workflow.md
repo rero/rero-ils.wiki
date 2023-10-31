@@ -6,6 +6,10 @@
 
 ### Mappings
 Entities: delete old index (new: local and remote with alias)
+```bash
+poetry run invenio index create  -b rero_ils/modules/entities/remote_entities/mappings/v7/remote_entities/remote_entity-v0.0.1.json remote_entities-remote_entity-v0.0.1-20231031
+```
+
 ```
 /_reindex
 {
