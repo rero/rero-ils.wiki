@@ -6,12 +6,27 @@
 
 ### Mappings
 Entities: delete old index (new: local and remote with alias)
+```
+/_reindex
+{
+	"source": {
+		"index": "entities-entity-v0.0.1-20230516"
+	},
+	"dest": {
+		"index": "remote_entities-remote_entity-v0.0.1-20231031"
+	},
+	"script": {
+		"source": "ctx._source['$schema'] = \"https://bib.rero.ch/schemas/remote_entities/remote_entity-v0.0.1.json\""
+	}
+}
+```
+
 ```bash
 poetry run invenio rero es index update-mapping
 
-index_name=entities-entity-v0.0.1-20230516
-poetry run invenio rero es index move remote_entities $index_name remote_entities-remote_entity-v0.0.1-20231019
-poetry run invenio index delete $index_name
+#index_name=entities-entity-v0.0.1-20230516
+#poetry run invenio rero es index move remote_entities $index_name remote_entities-remote_entity-v0.0.1-20231019
+#poetry run invenio index delete $index_name
 
 poetry run invenio rero es alias put remote_entities-remote_entity-v0.0.1-20231019 remote_entities
 poetry run invenio rero es alias put remote_entities-remote_entity-v0.0.1-20231019 remote_entities-remote_entity-v0.0.1
