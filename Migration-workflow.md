@@ -26,6 +26,11 @@ poetry run invenio index create  -b rero_ils/modules/entities/remote_entities/ma
 	}
 }
 ```
+After iz is finisched:
+```bash
+poetry run /network/nfs/data_ils/ils/scripts/correct_wrong_pids.py reroils utils correct-wrong-pids -t rement -v -c
+```
+
 
 ```bash
 poetry run invenio rero es index update-mapping
