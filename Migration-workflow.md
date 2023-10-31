@@ -13,7 +13,8 @@ Entities: delete old index (new: local and remote with alias)
 		"index": "entities-entity-v0.0.1-20230516"
 	},
 	"dest": {
-		"index": "remote_entities-remote_entity-v0.0.1-20231031"
+		"index": "remote_entities-remote_entity-v0.0.1-20231031",
+                "version_type": "external_gte"
 	},
 	"script": {
 		"source": "ctx._source['$schema'] = \"https://bib.rero.ch/schemas/remote_entities/remote_entity-v0.0.1.json\""
