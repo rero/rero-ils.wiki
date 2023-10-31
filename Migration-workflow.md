@@ -35,10 +35,10 @@ poetry run invenio rero es alias put remote_entities-remote_entity-v0.0.1-202310
 poetry run invenio rero es alias put remote_entities-remote_entity-v0.0.1-20231031 entities-entity-v0.0.1
 
 poetry run invenio index create  -b rero_ils/modules/entities/local_entities/mappings/v7/local_entities/local_entity-v0.0.1.json local_entities-local_entity-v0.0.1-20231031
-poetry run invenio rero es alias put remote_entities-remote_entity-v0.0.1-20231031 local_entities
-poetry run invenio rero es alias put remote_entities-remote_entity-v0.0.1-20231031 local_entities-local_entity-v0.0.1
-poetry run invenio rero es alias put remote_entities-remote_entity-v0.0.1-20231031 entities
-poetry run invenio rero es alias put remote_entities-remote_entity-v0.0.1-20231031 entities-entity-v0.0.1
+poetry run invenio rero es alias put local_entities-local_entity-v0.0.1-20231031 local_entities
+poetry run invenio rero es alias put local_entities-local_entity-v0.0.1-20231031 local_entities-local_entity-v0.0.1
+poetry run invenio rero es alias put local_entities-local_entity-v0.0.1-20231031 entities
+poetry run invenio rero es alias put local_entities-local_entity-v0.0.1-20231031 entities-entity-v0.0.1
 
 ```
 
