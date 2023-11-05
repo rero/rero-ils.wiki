@@ -22,7 +22,7 @@ poetry run invenio index create  -b rero_ils/modules/entities/remote_entities/ma
                 "version_type": "external_gte"
 	},
 	"script": {
-		"source": "ctx._source['$schema'] = \"https://bib.rero.ch/schemas/remote_entities/remote_entity-v0.0.1.json\""
+		"source": "ctx._source['$schema'] = \"https://bib.rero.ch/schemas/remote_entities/remote_entity-v0.0.1.json\", "ctx._source['resource_type'] = \"remote\"]"
 	}
 }
 ```
