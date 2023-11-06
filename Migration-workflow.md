@@ -1,6 +1,6 @@
 # Migration workflow steps
 
-## `v19.x` --> `v ?` (In progress)
+## `v19.0` --> `v ?` (In progress)
 
 ### Mapping
 
