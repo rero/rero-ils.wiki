@@ -174,6 +174,11 @@ ar = ActionRoles.query.filter_by(action='stat-read').filter_by(role_id=role_id).
 db.session.delete(ar)
 db.session.commit()
 ```
+
+### Enable tasks
+
+TODO
+
 ## `v18.x` --> `v19.0` (In progress)
 
 ### Mappings
