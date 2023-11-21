@@ -108,6 +108,72 @@ tasks = rename_to_old(indices)
 remove_old([i+'-new' for i in indices])
 ```
 
+
+### Roles
+
+```python
+from invenio_access.models import Role
+from invenio_db import db
+from rero_ils.modules.cli.fixtures import load_role_policies
+
+r1 = [r for r in Role.query.all()][-1]
+r1.name
+r1.name = 'pro_statistic_manager'
+db.session.merge(r1)
+db.session.commit()
+
+cfg = {
+  "stat-access": [
+    "pro_statistic_manager",
+  ],
+  "stat-search": [
+    "pro_statistic_manager",
+    "pro_library_administrator"
+  ],
+  "stat-read": [
+    "pro_statistic_manager",
+    "pro_library_administrator"
+  ],
+  "stat_cfg-access": [
+    "pro_full_permissions",
+    "pro_statistic_manager",
+    "pro_library_administrator"
+  ],
+  "stat_cfg-search": [
+    "pro_full_permissions",
+    "pro_statistic_manager",
+    "pro_library_administrator"
+  ],
+  "stat_cfg-read": [
+    "pro_full_permissions",
+    "pro_statistic_manager",
+    "pro_library_administrator"
+  ],
+  "stat_cfg-create": [
+    "pro_full_permissions",
+    "pro_statistic_manager",
+    "pro_library_administrator"
+  ],
+  "stat_cfg-update": [
+    "pro_full_permissions",
+    "pro_statistic_manager",
+    "pro_library_administrator"
+  ],
+  "stat_cfg-delete": [
+    "pro_full_permissions",
+    "pro_statistic_manager",
+    "pro_library_administrator"
+  ]}
+load_role_policies(cfg)
+
+# removes some roles
+role_id = Role.query.filter_by(name='pro_read_only').first().id
+ar = ActionRoles.query.filter_by(action='stat-search').filter_by(role_id=role_id).first()
+db.session.delete(ar)
+ar = ActionRoles.query.filter_by(action='stat-read').filter_by(role_id=role_id).first()
+db.session.delete(ar)
+db.session.commit()
+```
 ## `v18.x` --> `v19.0` (In progress)
 
 ### Mappings
