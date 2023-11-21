@@ -1,6 +1,6 @@
 # Migration workflow steps
 
-## `v19.0` --> `v ?` (In progress)
+## `v1.20.0` --> `v1.21.0 ?` (In progress)
 
 ### Mapping
 
@@ -26,9 +26,58 @@ poetry run invenio rero es index update-mapping
 poetry run invenio index delete $index_name
 ```
 
+## `v1.19.0` --> `v1.20.0` (In progress)
+```python
+from invenio_search import current_search_client
+
+def index_in_new(indices):
+    tasks = []
+    body = {
+        "settings": {
+        "number_of_shards": "8",
+        "number_of_replicas": "1",
+        "max_result_window": "100000"
+    }}
+    for index_name in indices:
+        print(index_name)
+        new_index_name = f'{index_name}-new'
+        current_search_client.indices.create(new_index_name, body=body)
+        tasks.append(reindex(index_name, new_index_name))
+    return tasks
+
+def remove_old(indices):
+    for index_name in indices:
+        current_search_client.indices.delete(index_name)
+        print(f'{index_name} has been deleted')
+
+def rename_to_old(indices):
+    tasks = []
+    body = {
+        "settings": {
+        "number_of_shards": "8",
+        "number_of_replicas": "1",
+        "max_result_window": "100000"
+    }}
+    for index_name in indices:
+        print(index_name)
+        new_index_name = f'{index_name}-new'
+        current_search_client.indices.create(index_name, body=body)
+        tasks.append(reindex(new_index_name, index_name))
+    return tasks
+
+# Execute one line after the other
+# Get the list of the operation logs indices
+indices = list(current_search_client.indices.get_alias('operation_logs').keys())
+tasks = index_in_new(indices)
+# Check for completion
+[current_search_client.tasks.get(t).get('completed') for t in tasks]
+remove_old(indices)
+tasks = rename_to_old(indices)
+[current_search_client.tasks.get(t).get('completed') for t in tasks]
+remove_old([i+'-new' for i in indices])
+```
+
 ## `v18.x` --> `v19.0` (In progress)
-
-
 
 ### Mappings
 Entities: delete old index (new: local and remote with alias)
