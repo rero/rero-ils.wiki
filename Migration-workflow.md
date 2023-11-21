@@ -27,6 +27,37 @@ poetry run invenio index delete $index_name
 ```
 
 ## `v1.19.0` --> `v1.20.0` (In progress)
+
+### Stats Cfg
+
+```bash
+# create stat cfg table
+poetry run invenio db create
+```
+
+```bash
+# create the index
+poetry run invenio index create  -b rero_ils/modules/stats_cfg/mappings/v7/stats_cfg/stat_cfg-v0.0.1.json 'stats_cfg-stat_cfg-v0.0.1-20231121'
+```
+
+```python
+from invenio_search import current_search, current_search_client
+# create the aliases
+current_search_client.indices.put_alias('stats_cfg-stat_cfg-v0.0.1-20231121', 'stats_cfg')
+current_search_client.indices.put_alias('stats_cfg-stat_cfg-v0.0.1-20231121', 'stats_cfg-stat_cfg-v0.0.1')
+```
+
+
+### Operation Logs
+```python
+# update operation logs templates
+[p for p in current_search.put_templates()]
+```
+
+```bash
+poetry run invenio rero es index update-mapping
+```
+
 ```python
 from invenio_search import current_search_client
 
