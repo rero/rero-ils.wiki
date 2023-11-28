@@ -60,6 +60,20 @@ poetry run invenio rero es index update-mapping
 
 ```python
 from invenio_search import current_search_client
+def reindex(source, destination):
+    res = current_search_client.reindex(
+        body=dict(
+            source=dict(
+                index=source
+            ),
+            dest=dict(
+                index=destination,
+                version_type='external_gte'
+            )
+        ),
+        wait_for_completion=False
+    )
+    return res['task']
 
 def index_in_new(indices):
     tasks = []
