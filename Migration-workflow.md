@@ -112,7 +112,7 @@ remove_old([i+'-new' for i in indices])
 ### Roles
 
 ```python
-from invenio_access.models import Role
+from invenio_access.models import Role, ActionRoles
 from invenio_db import db
 from rero_ils.modules.cli.fixtures import load_role_policies
 
