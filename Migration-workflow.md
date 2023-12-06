@@ -2,6 +2,45 @@
 
 ## `v1.20.0` --> `v1.21.0 ?` (In progress)
 
+### Flask2
+
+```python
+from invenio_db import db
+from rero_ils.modules.patrons.api import Patron
+db.session.execute("DELETE from alembic_version where version_num = 'c25ef2c50ffa'")
+db.session.commit()
+# run poetry run invenio alembic upgrade
+# INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+# INFO  [alembic.runtime.migration] Will assume transactional DDL.
+# INFO  [alembic.runtime.migration] Running upgrade 04480be1593e -> 842a62b56e60, Change FK AccountsRole to string (downgrade recipe).
+# INFO  [alembic.runtime.migration] Running upgrade e12419831262 -> 999dcbd19ace, Add versioning information to models.
+# INFO  [alembic.runtime.migration] Running upgrade 999dcbd19ace -> dfbdf43a3e96, Separate login info from user table.
+# INFO  [alembic.runtime.migration] Running upgrade dfbdf43a3e96 -> 62efc52773d4, Create UserIdentity table.
+# INFO  [alembic.runtime.migration] Running upgrade 62efc52773d4 -> eb9743315a9d, Add user profile and preferences as JSON fields to the User table.
+# INFO  [alembic.runtime.migration] Running upgrade eb9743315a9d -> f2522cdd5fcd, Change AccountsRole primary key to string.
+# INFO  [alembic.runtime.migration] Running upgrade f2522cdd5fcd, 842a62b56e60 -> f9843093f686, Change FK AccountsRole to string (upgrade recipe).
+# INFO  [alembic.runtime.migration] Running upgrade f9843093f686 -> 037afe10e9ff, Add user moderation fields.
+# INFO  [alembic.runtime.migration] Running upgrade bff1f190b9bd -> aaa265b0afa6, Move UserIdentity to accounts.
+# INFO  [alembic.runtime.migration] Running upgrade  -> 759d47cbdba7, Create oaiserver branch.
+# INFO  [alembic.runtime.migration] Running upgrade 759d47cbdba7 -> e655021de0de, Create oiaserver tables.
+# INFO  [alembic.runtime.migration] Running upgrade e655021de0de -> 5d25c1981985, Add system_created field.
+for prof in db.session.execute('SELECT * from userprofiles_userprofile').all():
+    prof = {k: v for k, v in dict(prof).items() if v}
+    user_id = prof.pop('user_id')
+    prof.pop('displayname', None)
+    if birth_date := prof.get('birth_date'):
+        prof['birth_date'] = birth_date.strftime('%Y-%m-%d')
+    user = Patron._get_user_by_user_id(user_id)
+    if username := prof.pop('username', None):
+        user.username = username
+    user.user_profile = prof
+    db.session.merge(user)
+    db.session.commit()
+
+db.session.execute('DROP TABLE userprofiles_userprofile')
+db.session.commit()
+```
+
 ### Mapping
 
 #### Elasticsearch
