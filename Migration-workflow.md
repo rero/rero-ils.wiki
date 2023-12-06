@@ -4,6 +4,8 @@
 
 ### Flask2
 
+#### migrate invenio-userprofle to user.user_profile
+
 ```python
 from invenio_db import db
 from rero_ils.modules.patrons.api import Patron
