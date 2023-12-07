@@ -2,6 +2,9 @@
 
 ## `v1.20.0` --> `v1.21.0 ?` (In progress)
 
+### Reindexing
+- documents ressource -> https://github.com/rero/rero-ils/commit/4f2374b5fb3fc331bd7ab5faeefba2d039bbebaa
+
 ### Flask2
 
 #### migrate invenio-userprofle to user.user_profile
