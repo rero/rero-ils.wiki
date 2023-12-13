@@ -5,7 +5,13 @@
 ### Reindexing
 - documents ressource -> https://github.com/rero/rero-ils/commit/4f2374b5fb3fc331bd7ab5faeefba2d039bbebaa
 
+
 ### Flask2
+
+#### Flask-Wiki
+
+- add a INVENIO_WIKI_INDEX_DIR in the configmap of you producution environment.
+
 
 #### migrate invenio-userprofle to user.user_profile
 
