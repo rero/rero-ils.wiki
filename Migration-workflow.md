@@ -35,21 +35,33 @@ db.session.commit()
 # INFO  [alembic.runtime.migration] Running upgrade  -> 759d47cbdba7, Create oaiserver branch.
 # INFO  [alembic.runtime.migration] Running upgrade 759d47cbdba7 -> e655021de0de, Create oiaserver tables.
 # INFO  [alembic.runtime.migration] Running upgrade e655021de0de -> 5d25c1981985, Add system_created field.
-for prof in db.session.execute('SELECT * from userprofiles_userprofile').all():
+total = db.session.execute('SELECT COUNT(*) from userprofiles_userprofile').all()[0][0]
+errors = {}
+for idx, prof in enumerate(db.session.execute('SELECT * from userprofiles_userprofile').all(), 1):
+    print(f'{idx}/{total}', end='\r')
     prof = {k: v for k, v in dict(prof).items() if v}
     user_id = prof.pop('user_id')
-    prof.pop('displayname', None)
-    if birth_date := prof.get('birth_date'):
-        prof['birth_date'] = birth_date.strftime('%Y-%m-%d')
     user = Patron._get_user_by_user_id(user_id)
-    if username := prof.pop('username', None):
-        user.username = username
-    user.user_profile = prof
-    db.session.merge(user)
-    db.session.commit()
+    if user.username:
+        continue
+    prof.pop('displayname', None)
+    try:
+        if birth_date := prof.get('birth_date'):
+            prof['birth_date'] = birth_date.strftime('%Y-%m-%d')
+        if username := prof.pop('username', None):
+            user.username = username
+        user.user_profile = prof
+        db.session.merge(user)
+        if idx % 100 == 0:
+            db.session.commit()
+    except Exception as e:
+        errors[user_id] = e
 
-db.session.execute('DROP TABLE userprofiles_userprofile')
 db.session.commit()
+if errors:
+    print('errors:', errors)
+else:
+  db.session.execute('DROP TABLE userprofiles_userprofile')
 ```
 
 ### Mapping
@@ -76,7 +88,7 @@ poetry run invenio rero es index update-mapping
 poetry run invenio index delete $index_name
 ```
 
-## `v1.19.0` --> `v1.20.0` (In progress)
+## `v1.19.0` --> `v1.20.0`
 
 ### Stats Cfg
 
