@@ -71,19 +71,19 @@ else:
 poetry run invenio rero es index update-mapping
 index_name=`poetry run invenio rero es index info -i vendors`
 echo $index_name
-poetry run invenio rero es index move vendors $index_name vendors-vendor-v0.0.1-20231106
+poetry run invenio rero es index move vendors $index_name vendors-vendor-v0.0.1-20240206
 poetry run invenio rero es index update-mapping
 poetry run invenio index delete $index_name
 
 index_name=`poetry run invenio rero es index info -i acq_orders`
 echo $index_name
-poetry run invenio rero es index move acq_orders $index_name acq_orders-acq_order-v0.0.1-20231106
+poetry run invenio rero es index move acq_orders $index_name acq_orders-acq_order-v0.0.1-20240206
 poetry run invenio rero es index update-mapping
 poetry run invenio index delete $index_name
 
 index_name=`poetry run invenio rero es index info -i documents`
 echo $index_name
-poetry run invenio rero es index move documents $index_name documents-document-v0.0.1-20231106
+poetry run invenio rero es index move documents $index_name documents-document-v0.0.1-20240206
 poetry run invenio rero es index update-mapping
 poetry run invenio index delete $index_name
 ```
