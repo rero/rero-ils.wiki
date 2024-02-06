@@ -88,6 +88,26 @@ poetry run invenio rero es index update-mapping
 poetry run invenio index delete $index_name
 ```
 
+### Documents partOf
+```python
+from rero_ils.modules.documents.api import Document, DocumentsSearch
+
+query = DocumentsSearch().filter('exists', field='partOf.numbering')
+total = query.count()
+for idx, hit in enumerate(query.source('pid').scan(), 1):
+    print(f'{idx}/{total} {hit.pid}', end='\r')
+    if doc := Document.get_record_by_pid(hit.pid):
+        part_of = doc['partOf']
+        for part_of in doc['partOf']:
+            for numbering in part_of.get('numbering', []):
+                if 'volume' in numbering:
+                     numbering['volume'] = str(numbering['volume'])
+                if 'issue' in numbering:
+                     numbering['issue'] = str(numbering['issue'])
+        # print(part_of)
+        # TODO: make it faster
+        doc.update(data=doc, dbcommit=True, reindex=True)
+```
 ## `v1.19.0` --> `v1.20.0`
 
 ### Stats Cfg
