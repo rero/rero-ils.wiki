@@ -91,6 +91,7 @@ poetry run invenio index delete $index_name
 ### Documents partOf
 ```python
 from rero_ils.modules.documents.api import Document, DocumentsSearch
+from invenio_db import db
 
 query = DocumentsSearch().filter('exists', field='partOf.numbering')
 total = query.count()
@@ -106,7 +107,13 @@ for idx, hit in enumerate(query.source('pid').scan(), 1):
                      numbering['issue'] = str(numbering['issue'])
         # print(part_of)
         # TODO: make it faster
-        doc.update(data=doc, dbcommit=True, reindex=True)
+        # doc.update(data=doc, dbcommit=True, reindex=True)
+        doc.model.json = doc
+        db.session.merge(doc.model)
+        doc.reindex()
+        if idx % 100 == 0:
+            db.session.commit()
+db.session.commit()
 ```
 ## `v1.19.0` --> `v1.20.0`
 
