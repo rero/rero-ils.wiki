@@ -13,6 +13,10 @@
 
 Delete fields `legacy_checkout_count` and `legacy_circulation_rules` from all items (https://github.com/rero/rero-ils/pull/3671).
 
+## Babeltheque
+
+Set `RERO_ILS_APP_BABELTHEQUE_ENABLED_VIEWS = ['vs']`
+
 ## `v1.20.0` --> `v1.21.0`
 
 ### Reindexing
