@@ -1,6 +1,19 @@
 # Migration workflow steps
 
-## `v1.20.0` --> `v1.21.0 ?` (In progress)
+## `v1.21.0` --> `v1.22.0` (in progress)
+
+### Update mapping
+
+- Items (https://github.com/rero/rero-ils/pull/3671)
+
+### Alembic fiction
+
+
+### Remove legacy fields
+
+Delete fields `legacy_checkout_count` and `legacy_circulation_rules` from all items (https://github.com/rero/rero-ils/pull/3671).
+
+## `v1.20.0` --> `v1.21.0`
 
 ### Reindexing
 - documents ressource -> https://github.com/rero/rero-ils/commit/4f2374b5fb3fc331bd7ab5faeefba2d039bbebaa
