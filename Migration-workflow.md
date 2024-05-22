@@ -49,6 +49,26 @@ poetry run invenio index delete $index_name
 
 ### Fiction
 ```python
+from sqlalchemy import func
+from invenio_db import db
+from rero_ils.modules.documents.api import Document, DocumentsSearch
+from invenio_search import current_search_client
+# Fiction
+FICTIONS_TERMS = ['Fictions', 'Films de fiction']
+query = DocumentsSearch() \
+        .filter('terms', facet_genre_form_en=FICTIONS_TERMS)
+ids = [hit.meta.id for hit in query.scan()]
+Document.model_cls.query.filter(Document.model_cls.id.in_(ids)).update({"json": func.jsonb_set(Document.model_cls.json, '{fiction_statement}', '"fiction"')}, synchronize_session=False)
+Document.model_cls.query.filter(Document.model_cls.id.in_(ids)).update({'version_id': Document.model_cls.version_id + 1})
+db.session.commit()
+
+body = query.to_dict()
+
+body.update({"script": {
+    "source": "ctx._source['fiction_statement'] = 'fiction'"
+  }})
+
+current_search_client.update_by_query(index='documents-document-v1.0.0-20240521', body=body)
 ```
 
 ### Remove legacy fields
