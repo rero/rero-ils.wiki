@@ -90,7 +90,7 @@ poetry run invenio rero es index move documents $index_name documents-document-v
 poetry run invenio index delete $index_name
 ```
 
-### Fiction (4' + ...)
+### Fiction (4' + 13' + ...)
 ```python
 from sqlalchemy import func
 from invenio_db import db
