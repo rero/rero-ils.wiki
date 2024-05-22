@@ -194,7 +194,7 @@ db.session.close()
 response = change(query, 'unspecified')
 ```
 
-### Remove legacy fields
+### Remove legacy fields (20')
 
 Delete fields `legacy_checkout_count` and `legacy_circulation_rules` from all items (https://github.com/rero/rero-ils/pull/3671).
 
