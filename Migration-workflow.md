@@ -59,7 +59,7 @@ query = DocumentsSearch() \
         .filter('terms', facet_genre_form_en=FICTIONS_TERMS)
 ids = [hit.meta.id for hit in query.scan()]
 Document.model_cls.query.filter(Document.model_cls.id.in_(ids)).update({"json": func.jsonb_set(Document.model_cls.json, '{fiction_statement}', '"fiction"')}, synchronize_session=False)
-Document.model_cls.query.filter(Document.model_cls.id.in_(ids)).update({'version_id': Document.model_cls.version_id + 1})
+Document.model_cls.query.filter(Document.model_cls.id.in_(ids)).update({'version_id': Document.model_cls.version_id + 1}, synchronize_session=False)
 db.session.commit()
 
 body = query.to_dict()
