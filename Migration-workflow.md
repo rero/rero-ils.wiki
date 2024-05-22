@@ -60,8 +60,7 @@ Document.model_cls.query.filter(Document.model_cls.id.in_(ids)).update({"json": 
 Document.model_cls.query.filter(Document.model_cls.id.in_(ids)).update({'version_id': Document.model_cls.version_id + 1}, synchronize_session=False)
 db.session.commit()
 
-body = query.to_dict()
-
+body = query.source().to_dict()
 body.update({"script": {
     "source": "ctx._source['fiction_statement'] = 'fiction'"
   }})
