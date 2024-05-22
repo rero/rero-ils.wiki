@@ -11,7 +11,7 @@ docker-compose exec -u root web-ui bash -c "cp -r /invenio/var/instance/static/*
 Set `RERO_ILS_APP_BABELTHEQUE_ENABLED_VIEWS = ['vs']`
 
 ### Update mapping
-### files
+### Files
 ```bash
 poetry run invenio rero es index update-mapping
 poetry run invenio index create  -b rero_ils/modules/files/mappings/v7/files/record-v1.0.0.json files-record-v1.0.0-20240521
@@ -25,7 +25,7 @@ current_search_client.indices.put_alias('files-record-v1.0.0-20240521', 'files-r
 poetry run invenio rero es index update-mapping
 ``` 
 
-### records
+### Records
 ```bash
 index_name=`poetry run invenio rero es index info -i records`
 echo $index_name
@@ -39,12 +39,16 @@ from invenio_search import current_search, current_search_client
 current_search_client.indices.put_alias('records-record-v1.0.0-20240521', 'records-record-v1.0.0')
 ```
 
-### documents
+### Documents
 ```bash
 index_name=`poetry run invenio rero es index info -i documents`
 echo $index_name
 poetry run invenio rero es index move documents $index_name documents-document-v1.0.0-20240521 -v
 poetry run invenio index delete $index_name
+```
+
+### Fiction
+```python
 ```
 
 ### Remove legacy fields
