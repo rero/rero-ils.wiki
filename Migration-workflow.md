@@ -44,12 +44,6 @@ poetry run invenio rero es index move documents $index_name documents-document-v
 poetry run invenio index delete $index_name
 ```
 
-### items
-- Items (https://github.com/rero/rero-ils/pull/3671)
-
-### Alembic fiction
-
-
 ### Remove legacy fields
 
 Delete fields `legacy_checkout_count` and `legacy_circulation_rules` from all items (https://github.com/rero/rero-ils/pull/3671).
@@ -57,6 +51,12 @@ Delete fields `legacy_checkout_count` and `legacy_circulation_rules` from all it
 ## Babeltheque
 
 Set `RERO_ILS_APP_BABELTHEQUE_ENABLED_VIEWS = ['vs']`
+
+
+### Alembic fiction
+```bash
+poetry run invenio alembic upgrade
+```
 
 ## `v1.20.0` --> `v1.21.0`
 
