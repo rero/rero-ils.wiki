@@ -125,7 +125,7 @@ def change(query, fiction_statement, correct=True):
     response = {}
     try:
         current_search_client.update_by_query(
-            index='documents-document-v1.0.0-20240521',
+            index='documents',
             body=body
         )
         DocumentsSearch.flush_and_refresh()
