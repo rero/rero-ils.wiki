@@ -2,6 +2,12 @@
 
 ## `v1.21.0` --> `v1.22.0` (in progress)
 
+### Requirement
+
+```bash
+docker-compose stop selfcheck scheduler worker frontend
+```
+
 ### copy static files
 ```bash
 docker-compose exec -u root web-ui bash -c "cp -r /invenio/var/instance/static/* /invenio/instance/static/."
