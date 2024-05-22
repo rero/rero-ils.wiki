@@ -4,14 +4,16 @@
 
 ### Update mapping
 
+```python
 poetry run invenio rero es index update-mapping
- poetry run invenio index create  -b rero_ils/modules/files/mappings/v7/files/record-v1.0.0.json files-record-v1.0.0-20240521
+poetry run invenio index create  -b rero_ils/modules/files/mappings/v7/files/record-v1.0.0.json files-record-v1.0.0-20240521
 
 
 from invenio_search import current_search, current_search_client
 current_search_client.indices.put_alias('files-record-v1.0.0-20240521', 'files')
 current_search_client.indices.put_alias('files-record-v1.0.0-20240521', 'files-record-v1.0.0')
 current_search_client.indices.put_alias('records-record-v1.0.0-20240521', 'records-record-v1.0.0')
+```
 
 poetry run invenio index create  -b rero_ils/modules/files/mappings/v7/files/record-v1.0.0.json files-record-v1.0.0-20240521
 index_name=`poetry run invenio rero es index info -i records`
