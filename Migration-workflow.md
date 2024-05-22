@@ -62,13 +62,10 @@ def change(query, fiction_statement, correct=True):
     Document.model_cls.query \
         .filter(Document.model_cls.id.in_(ids)) \
         .update(
-            {'json': func.jsonb_set(Document.model_cls.json, '{fiction_statement}',f'"{fiction_statement}"')},
-            synchronize_session=False
-        )
-    Document.model_cls.query \
-        .filter(Document.model_cls.id.in_(ids)) \
-        .update(
-            {'version_id': Document.model_cls.version_id + 1},
+            {
+                'json': func.jsonb_set(Document.model_cls.json, '{fiction_statement}',f'"{fiction_statement}"'),
+                'version_id': Document.model_cls.version_id + 1}
+            },
             synchronize_session=False
         )
     db.session.commit()
@@ -157,13 +154,10 @@ print('Change DB ...')
 Item.model_cls.query \
     .filter(Item.model_cls.id.in_(ids)) \
     .update(
-        {Item.model_cls.json: (Item.model_cls.json - 'legacy_circulation_rules' - 'legacy_checkout_count')},
-        synchronize_session=False
-    )
-Item.model_cls.query \
-    .filter(Item.model_cls.id.in_(ids)) \
-    .update(
-        {'version_id': Item.model_cls.version_id + 1},
+        {
+            Item.model_cls.json: (Item.model_cls.json - 'legacy_circulation_rules' - 'legacy_checkout_count'),
+            'version_id': Item.model_cls.version_id + 1}
+        },
         synchronize_session=False
     )
 db.session.commit()
