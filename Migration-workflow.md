@@ -58,6 +58,7 @@ def change(query, fiction_statement, correct=True):
     """change DB and ES."""
     print(f'Get ids ({query.count()}) ...')
     ids = [hit.meta.id for hit in query.source(False).scan()]
+
     print('Update DB ...')
     Document.model_cls.query \
         .filter(Document.model_cls.id.in_(ids)) \
