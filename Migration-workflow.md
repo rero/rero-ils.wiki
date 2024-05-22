@@ -149,8 +149,10 @@ query = ItemsSearch() \
         Q('exists', field='legacy_checkout_count') |
         Q('exists', field='legacy_circulation_rules')
     )
+
 print(f'Get ids ({query.count()}) ...')
 ids = [hit.meta.id for hit in query.source().scan()]
+
 print('Change DB ...')
 Item.model_cls.query \
     .filter(Item.model_cls.id.in_(ids)) \
