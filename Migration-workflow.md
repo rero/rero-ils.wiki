@@ -47,6 +47,7 @@ poetry run invenio index delete $index_name
 
 ### Fiction
 ```python
+import json
 from sqlalchemy import func
 from invenio_db import db
 from rero_ils.modules.documents.api import Document, DocumentsSearch
@@ -67,6 +68,22 @@ body.update({"script": {
 
 error_code, error_data = current_search_client.update_by_query(index='documents-document-v1.0.0-20240521', body=body)
 DocumentsSearch.flush_and_refresh()
+
+data = json.loads(error_data)
+for failure in data.get('failures', []):
+    id_ = failure.get('id')
+    print(id_)
+    doc = Document.get_record(id_)
+    print(DocumentsSearch().filter('term', pid=doc.pid).delete(refresh=True))
+DocumentsSearch().flush_and_refresh()
+for failure in data.get('failures', []):
+    id_ = failure.get('id')
+    print(id_)
+    doc = Document.get_record(id_)
+    try:
+        doc.reindex()
+    except Exception as err:
+        print(err)
 ```
 
 ### Remove legacy fields
