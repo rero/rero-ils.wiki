@@ -154,7 +154,9 @@ print(f'Get ids ({query.count()}) ...')
 ids = [hit.meta.id for hit in query.source().scan()]
 
 print('Change DB ...')
-Item.model_cls.query.filter(Item.model_cls.id.in_(ids)).update({
+Item.model_cls.query \
+    .filter(Item.model_cls.id.in_(ids)) \
+    .update({
         Item.model_cls.json: (Item.model_cls.json - 'legacy_circulation_rules' - 'legacy_checkout_count')
     }, synchronize_session=False)
 Item.model_cls.query \
