@@ -181,17 +181,35 @@ FICTIONS_TERMS = ['Fictions', 'Films de fiction']
 query = DocumentsSearch() \
     .filter('terms', facet_genre_form_en=FICTIONS_TERMS)
 response = change(query, 'fiction')
+# test
+fiction_count = DocumentsSearch() \
+    .filter('term', fiction_statement='fiction') \
+    .count()
+print(f'term: {query.count()} statement: {fiction_count}')
+
 # Non fiction
 query = DocumentsSearch() \
     .exclude('term', harvested=True) \
     .exclude('terms', facet_genre_form_en=FICTIONS_TERMS) \
     .filter('exists', field='subjects')
 response = change(query, 'non_fiction')
+# test
+non_fiction_count = DocumentsSearch() \
+    .filter('term', fiction_statement='non_fiction') \
+    .count()
+print(f'term: {query.count()} statement: {non_fiction_count}')
+
 # Unspecified
 query = DocumentsSearch() \
     .exclude('exists', field='fiction_statement')
 db.session.close()
 response = change(query, 'unspecified')
+# test
+count = DocumentsSearch().count() - fiction_count - non_fiction_count
+unspecified_count = DocumentsSearch() \
+    .filter('term', fiction_statement='unspecified') \
+    .count()
+print(f'{count} statement: {unspecified_count}')
 ```
 
 ### Remove legacy fields (20')
