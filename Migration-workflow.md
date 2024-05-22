@@ -15,7 +15,6 @@ Set `RERO_ILS_APP_BABELTHEQUE_ENABLED_VIEWS = ['vs']`
 
 ```bash
 # init storage
-
 FILES_PATH="${INVENIO_RERO_ILS_FILES_FOLDER:=data/files}"
 poetry run invenio files location create --default default FILES_PATH
 
