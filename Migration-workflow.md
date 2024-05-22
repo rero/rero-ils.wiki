@@ -90,6 +90,26 @@ for failure in data.get('failures', []):
 
 Delete fields `legacy_checkout_count` and `legacy_circulation_rules` from all items (https://github.com/rero/rero-ils/pull/3671).
 
+```python
+from rero_ils.modules.items.api import ItemsSearch, Item
+query = ItemsSearch().filter('exists', field='legacy_circulation_rules').source()
+ids = [hit.meta.id for hit in query.scan()]
+Item.model_cls.query.filter(Item.model_cls.id.in_(ids)).update({
+        Item.model_cls.json: func.jsonb_strip_nulls(
+            func.jsonb_set(
+                Item.model_cls.json,
+                '{legacy_circulation_rules}',
+                'null'
+            )
+        )
+    }, synchronize_session='fetch')
+Item.model_cls.query.filter(Item.model_cls.id.in_(ids)).update({'version_id': Item.model_cls.version_id + 1})
+db.session.commit()
+body = query.to_dict()
+body.update({"script" : "ctx._source.remove(\"legacy_circulation_rules\")"})
+current_search_client.update_by_query(index='items', body=body)
+```
+
 ### Alembic fiction
 ```bash
 poetry run invenio alembic upgrade
