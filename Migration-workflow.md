@@ -154,16 +154,9 @@ print(f'Get ids ({query.count()}) ...')
 ids = [hit.meta.id for hit in query.source().scan()]
 
 print('Change DB ...')
-Item.model_cls.query \
-    .filter(Item.model_cls.id.in_(ids)) \
-        .update(
-            {
-                Item.model_cls.json: func.jsonb_strip_nulls(
-                    func.jsonb_set(Item.model_cls.json, '{legacy_circulation_rules}', 'null')
-                )
-            },
-            synchronize_session=False
-        )
+Item.model_cls.query.filter(Item.model_cls.id.in_(ids)).update({
+        Item.model_cls.json: (Item.model_cls.json - 'legacy_circulation_rules' - 'legacy_checkout_count')
+    }, synchronize_session=False)
 Item.model_cls.query \
     .filter(Item.model_cls.id.in_(ids)) \
     .update({'version_id': Item.model_cls.version_id + 1})
@@ -171,7 +164,7 @@ db.session.commit()
 
 print('Change ES ...')
 body = query.to_dict()
-body.update({"script" : "ctx._source.remove(\"legacy_circulation_rules\")"})
+body.update({"script" : "ctx._source.remove(\"legacy_circulation_rules\");ctx._source.remove(\"legacy_checkout_count\")"}, )
 
 try:
     current_search_client.update_by_query(index='items', body=body)
