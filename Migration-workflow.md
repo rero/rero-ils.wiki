@@ -69,6 +69,7 @@ body.update({"script": {
   }})
 
 current_search_client.update_by_query(index='documents-document-v1.0.0-20240521', body=body)
+DocumentsSearch.flush_and_refresh()
 ```
 
 ### Remove legacy fields
