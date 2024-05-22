@@ -76,7 +76,7 @@ from invenio_search import current_search, current_search_client
 current_search_client.indices.put_alias('records-record-v1.0.0-20240521', 'records-record-v1.0.0')
 ```
 
-### Documents
+### Documents (20')
 ```bash
 index_name=`poetry run invenio rero es index info -i documents`
 echo $index_name
