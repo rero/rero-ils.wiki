@@ -167,6 +167,11 @@ query = DocumentsSearch() \
     .filter('exists', field='subjects')
 response = change(query, 'non_fiction')
 # Unspecified
+count = 0
+while count != (new_count := query.count()):
+    sleep(5)
+    count = new_count
+    print(count)
 DocumentsSearch.flush_and_refresh()
 query = DocumentsSearch() \
     .exclude('exists', field='fiction_statement')
