@@ -52,11 +52,12 @@ from invenio_db import db
 from rero_ils.modules.documents.api import Document, DocumentsSearch
 from invenio_search import current_search_client
 from time import sleep
+from elasticsearch.exceptions import ConflictError
 
 def change(query, fiction_statement, correct=True):
     """change DB and ES."""
-    print('Get ids ...')
-    ids = [hit.meta.id for hit in query.source().scan()]
+    print(f'Get ids ({query.count()}) ...')
+    ids = [hit.meta.id for hit in query.source(False).scan()]
     print('Update DB ...')
     Document.model_cls.query \
         .filter(Document.model_cls.id.in_(ids)) \
@@ -78,28 +79,55 @@ def change(query, fiction_statement, correct=True):
         {"script": {"source": f"ctx._source['fiction_statement'] = '{fiction_statement}'"}}
     )
 
-    response = current_search_client.update_by_query(
-        index='documents-document-v1.0.0-20240521',
-        body=body
-    )
-    DocumentsSearch.flush_and_refresh()
-
-    if not response.success() and correct:
-        data = response.to_dict()
-        for failure in data.get('failures', []):
-            id_ = failure.get('id')
-            print(id_, end='\r')
-            current_search_client.delete(index='documents', id=id_, refresh=True)
-        sleep(60)
-        for failure in data.get('failures', []):
-            id_ = failure.get('id')
-            print(id_, end='\r')
-            doc = Document.get_record(id_)
-            try:
-                doc.reindex()
-            except Exception as err:
-                print(id_, err)
+    response = {}
+    try:
+        current_search_client.update_by_query(
+            index='documents-document-v1.0.0-20240521',
+            body=body
+        )
+        DocumentsSearch.flush_and_refresh()
+    except ConflictError as err:
+        response = err.info
+        if correct:
+            failures = response.get('failures', [])
+            print(f'Correct errors: {len(failures)}')
+            for idx, failure in enumerate(failures, 1):
+                id_ = failure.get('id')
+                print(idx, id_, end='\r')
+                current_search_client.delete(
+                    index='documents',
+                    id=id_,
+                    refresh=True
+                )
+            print('Sleep: 60')
+            sleep(60)
+            for idx, failure in enumerate(failures, 1):
+                id_ = failure.get('id')
+                print(idx, id_, end='\r')
+                doc = Document.get_record(id_)
+                try:
+                    doc.reindex()
+                except Exception as err:
+                    print(idx, id_, err)
     return response
+
+
+FICTIONS_TERMS = ['Fictions', 'Films de fiction']
+# Fiction
+query = DocumentsSearch() \
+    .filter('terms', facet_genre_form_en=FICTIONS_TERMS)
+response = change(query, 'fiction')
+# Non fiction
+query = DocumentsSearch() \
+    .exclude('term', harvested=True) \
+    .exclude('terms', facet_genre_form_en=FICTIONS_TERMS) \
+    .filter('exists', field='subjects')
+response = change(query, 'non_fiction')
+# Unspecified
+DocumentsSearch.flush_and_refresh()
+query = DocumentsSearch() \
+    .exclude('exists', field='fiction_statement')
+response = change(query, 'unspecified')
 ```
 
 ### Remove legacy fields
