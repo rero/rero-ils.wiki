@@ -80,7 +80,7 @@ current_search_client.indices.put_alias('records-record-v1.0.0-20240521', 'recor
 ```bash
 index_name=`poetry run invenio rero es index info -i documents`
 echo $index_name
-poetry run invenio rero es index move documents $index_name documents-document-v1.0.0-20240521 -v
+poetry run invenio rero es index move documents $index_name documents-document-v0.0.1-20240521 -v
 poetry run invenio index delete $index_name
 ```
 
