@@ -210,9 +210,7 @@ from rero_ils.modules.items.api import ItemsSearch, Item
 from invenio_search import current_search_client
 from invenio_db import db
 from time import sleep
-from elasticsearch.exceptions import ConflictError
 from elasticsearch_dsl import Q
-from sqlalchemy import func
 
 
 query = ItemsSearch() \
@@ -229,7 +227,9 @@ Item.model_cls.query \
     .filter(Item.model_cls.id.in_(ids)) \
     .update(
         {
-            Item.model_cls.json: (Item.model_cls.json - 'legacy_circulation_rules' - 'legacy_checkout_count'),
+            Item.model_cls.json: (
+                Item.model_cls.json - 'legacy_circulation_rules' - 'legacy_checkout_count'
+            ),
             'version_id': Item.model_cls.version_id + 1
         },
         synchronize_session=False
@@ -240,30 +240,29 @@ print('Change ES ...')
 body = query.to_dict()
 body.update({"script" : "ctx._source.remove(\"legacy_circulation_rules\");ctx._source.remove(\"legacy_checkout_count\")"}, )
 
-try:
-    current_search_client.update_by_query(index='items', body=body)
-except ConflictError as err:
-    response = err.info
-    failures = response.get('failures', [])
-    print(f'Correct errors: {len(failures)}')
-    for idx, failure in enumerate(failures, 1):
-        id_ = failure.get('id')
-        print(idx, id_, end='\r')
-        current_search_client.delete(
-            index='items',
-            id=id_,
-            refresh=True
-        )
-    print('Sleep: 60                              ')
-    sleep(60)
-    for idx, failure in enumerate(failures, 1):
-        id_ = failure.get('id')
-        print(idx, id_, end='\r')
-        item = Item.get_record(id_)
-        try:
-            item.reindex()
-        except Exception as err:
-            print(idx, id_, err)
+info = current_search_client.update_by_query(
+    index='items',
+    body=body,
+    wait_for_completion=False
+)
+task_id = info['task']
+print(f'Update ES ... task id: "{task_id}"')
+task = current_search_client.tasks.get(task_id)
+print(
+    f'updated: {task["task"]["status"]["updated"]} '
+    f'conflicts: {task["task"]["status"]["version_conflicts"]}',
+    end='\r'
+)
+while not task['completed']:
+    sleep(5)
+    task = current_search_client.tasks.get(task_id)
+    print(
+        f'updated: {task["task"]["status"]["updated"]} '
+        f'conflicts: {task["task"]["status"]["version_conflicts"]}',
+        end='\r'
+    )
+print()
+
 ```
 
 ### Alembic fiction
