@@ -47,42 +47,59 @@ poetry run invenio index delete $index_name
 
 ### Fiction
 ```python
-import json
 from sqlalchemy import func
 from invenio_db import db
 from rero_ils.modules.documents.api import Document, DocumentsSearch
 from invenio_search import current_search_client
-# Fiction
-FICTIONS_TERMS = ['Fictions', 'Films de fiction']
-query = DocumentsSearch() \
-        .filter('terms', facet_genre_form_en=FICTIONS_TERMS)
-ids = [hit.meta.id for hit in query.scan()]
-Document.model_cls.query.filter(Document.model_cls.id.in_(ids)).update({"json": func.jsonb_set(Document.model_cls.json, '{fiction_statement}', '"fiction"')}, synchronize_session=False)
-Document.model_cls.query.filter(Document.model_cls.id.in_(ids)).update({'version_id': Document.model_cls.version_id + 1}, synchronize_session=False)
-db.session.commit()
+from time import sleep
 
-body = query.to_dict()
-body.update({"script": {
-    "source": "ctx._source['fiction_statement'] = 'fiction'"
-  }})
+def change(query, fiction_statement, correct=True):
+    """change DB and ES."""
+    print('Get ids ...')
+    ids = [hit.meta.id for hit in query.source().scan()]
+    print('Update DB ...')
+    Document.model_cls.query \
+        .filter(Document.model_cls.id.in_(ids)) \
+        .update(
+            {'json': func.jsonb_set(Document.model_cls.json, '{fiction_statement}',f'"{fiction_statement}"')},
+            synchronize_session=False
+        )
+    Document.model_cls.query \
+        .filter(Document.model_cls.id.in_(ids)) \
+        .update(
+            {'version_id': Document.model_cls.version_id + 1},
+            synchronize_session=False
+        )
+    db.session.commit()
 
-response = current_search_client.update_by_query(index='documents-document-v1.0.0-20240521', body=body)
-DocumentsSearch.flush_and_refresh()
+    print('Update ES ...')
+    body = query.to_dict()
+    body.update(
+        {"script": {"source": f"ctx._source['fiction_statement'] = '{fiction_statement}'"}}
+    )
 
-if not response.success():
-    data = response.to_dict()
-    for failure in data.get('failures', []):
-        id_ = failure.get('id')
-        print(id_)
-        current_search_client.delete(index='documents', id=id_, refresh=True, )
-    for failure in data.get('failures', []):
-        id_ = failure.get('id')
-        print(id_)
-        doc = Document.get_record(id_)
-        try:
-            doc.reindex()
-        except Exception as err:
-            print(err)
+    response = current_search_client.update_by_query(
+        index='documents-document-v1.0.0-20240521',
+        body=body
+    )
+    DocumentsSearch.flush_and_refresh()
+
+    if not response.success() and correct:
+        data = response.to_dict()
+        for failure in data.get('failures', []):
+            id_ = failure.get('id')
+            print(id_, end='\r')
+            current_search_client.delete(index='documents', id=id_, refresh=True)
+        sleep(60)
+        for failure in data.get('failures', []):
+            id_ = failure.get('id')
+            print(id_, end='\r')
+            doc = Document.get_record(id_)
+            try:
+                doc.reindex()
+            except Exception as err:
+                print(id_, err)
+    return response
 ```
 
 ### Remove legacy fields
