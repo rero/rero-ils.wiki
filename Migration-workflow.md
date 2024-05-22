@@ -64,7 +64,7 @@ def change(query, fiction_statement, correct=True):
         .update(
             {
                 'json': func.jsonb_set(Document.model_cls.json, '{fiction_statement}',f'"{fiction_statement}"'),
-                'version_id': Document.model_cls.version_id + 1}
+                'version_id': Document.model_cls.version_id + 1
             },
             synchronize_session=False
         )
@@ -156,7 +156,7 @@ Item.model_cls.query \
     .update(
         {
             Item.model_cls.json: (Item.model_cls.json - 'legacy_circulation_rules' - 'legacy_checkout_count'),
-            'version_id': Item.model_cls.version_id + 1}
+            'version_id': Item.model_cls.version_id + 1
         },
         synchronize_session=False
     )
