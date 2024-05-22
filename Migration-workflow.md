@@ -12,7 +12,16 @@ Set `RERO_ILS_APP_BABELTHEQUE_ENABLED_VIEWS = ['vs']`
 
 ### Update mapping
 ### Files
+
 ```bash
+# init storage
+
+FILES_PATH="${INVENIO_RERO_ILS_FILES_FOLDER:=data/files}"
+poetry run invenio files location create --default default FILES_PATH
+
+# create new tables
+poetry run invenio db create
+# create new indices
 poetry run invenio rero es index update-mapping
 poetry run invenio index create  -b rero_ils/modules/files/mappings/v7/files/record-v1.0.0.json files-record-v1.0.0-20240521
 ```
@@ -22,6 +31,38 @@ from invenio_search import current_search, current_search_client
 current_search_client.indices.put_alias('files-record-v1.0.0-20240521', 'files')
 current_search_client.indices.put_alias('files-record-v1.0.0-20240521', 'files-record-v1.0.0')
 poetry run invenio rero es index update-mapping
+
+# update permissions
+from rero_ils.modules.cli.fixtures import load_role_policies
+from rero_ils.modules.cli.fixtures import load_system_role_policies
+cfg = {
+  "file-create": [
+    "pro_full_permissions",
+    "pro_catalog_manager",
+    "pro_library_administrator"
+  ],
+  "file-update": [
+    "pro_full_permissions",
+    "pro_catalog_manager",
+    "pro_library_administrator"
+  ],
+  "file-delete": [
+    "pro_full_permissions",
+    "pro_catalog_manager",
+    "pro_library_administrator"
+  ]
+}
+load_role_policies(cfg)
+
+sys_cfg = {
+  "file-search": [
+    "any_user"
+  ],
+  "file-read": [
+    "any_user"
+  ],
+  }
+load_system_role_policies(sys_cfg)
 ``` 
 
 ### Records
