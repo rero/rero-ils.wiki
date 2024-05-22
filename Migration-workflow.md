@@ -136,22 +136,65 @@ Delete fields `legacy_checkout_count` and `legacy_circulation_rules` from all it
 
 ```python
 from rero_ils.modules.items.api import ItemsSearch, Item
-query = ItemsSearch().filter(Q('exists', field='legacy_checkout_count') | Q('exists', field='legacy_circulation_rules')).count().source()
-ids = [hit.meta.id for hit in query.scan()]
-Item.model_cls.query.filter(Item.model_cls.id.in_(ids)).update({
-        Item.model_cls.json: func.jsonb_strip_nulls(
-            func.jsonb_set(
-                Item.model_cls.json,
-                '{legacy_circulation_rules}',
-                'null'
-            )
+from invenio_search import current_search_client
+from invenio_db import db
+from time import sleep
+from elasticsearch.exceptions import ConflictError
+from elasticsearch_dsl import Q
+from sqlalchemy import func
+
+
+query = ItemsSearch() \
+    .filter(
+        Q('exists', field='legacy_checkout_count') |
+        Q('exists', field='legacy_circulation_rules')
+    )
+print(f'Get ids ({query.count()}) ...')
+ids = [hit.meta.id for hit in query.source().scan()]
+print('Change DB ...')
+Item.model_cls.query \
+    .filter(Item.model_cls.id.in_(ids)) \
+        .update(
+            {
+                Item.model_cls.json: func.jsonb_strip_nulls(
+                    func.jsonb_set(Item.model_cls.json, '{legacy_circulation_rules}', 'null')
+                )
+            },
+            synchronize_session=False
         )
-    }, synchronize_session=False)
-Item.model_cls.query.filter(Item.model_cls.id.in_(ids)).update({'version_id': Item.model_cls.version_id + 1})
+Item.model_cls.query \
+    .filter(Item.model_cls.id.in_(ids)) \
+    .update({'version_id': Item.model_cls.version_id + 1})
 db.session.commit()
+
+print('Change ES ...')
 body = query.to_dict()
 body.update({"script" : "ctx._source.remove(\"legacy_circulation_rules\")"})
-current_search_client.update_by_query(index='items', body=body)
+
+try:
+    current_search_client.update_by_query(index='items', body=body)
+except ConflictError as err:
+    response = err.info
+    failures = response.get('failures', [])
+    print(f'Correct errors: {len(failures)}')
+    for idx, failure in enumerate(failures, 1):
+        id_ = failure.get('id')
+        print(idx, id_, end='\r')
+        current_search_client.delete(
+            index='items',
+            id=id_,
+            refresh=True
+        )
+    print('Sleep: 60')
+    sleep(60)
+    for idx, failure in enumerate(failures, 1):
+        id_ = failure.get('id')
+        print(idx, id_, end='\r')
+        item = Item.get_record(id_)
+        try:
+            item.reindex()
+        except Exception as err:
+            print(idx, id_, err)
 ```
 
 ### Alembic fiction
