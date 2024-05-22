@@ -187,7 +187,7 @@ except ConflictError as err:
             id=id_,
             refresh=True
         )
-    print('Sleep: 60')
+    print('Sleep: 60                              ')
     sleep(60)
     for idx, failure in enumerate(failures, 1):
         id_ = failure.get('id')
