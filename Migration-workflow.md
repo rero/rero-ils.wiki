@@ -66,24 +66,23 @@ body.update({"script": {
     "source": "ctx._source['fiction_statement'] = 'fiction'"
   }})
 
-error_code, error_data = current_search_client.update_by_query(index='documents-document-v1.0.0-20240521', body=body)
+response = current_search_client.update_by_query(index='documents-document-v1.0.0-20240521', body=body)
 DocumentsSearch.flush_and_refresh()
 
-data = json.loads(error_data)
-for failure in data.get('failures', []):
-    id_ = failure.get('id')
-    print(id_)
-    doc = Document.get_record(id_)
-    print(DocumentsSearch().filter('term', pid=doc.pid).delete(refresh=True))
-DocumentsSearch().flush_and_refresh()
-for failure in data.get('failures', []):
-    id_ = failure.get('id')
-    print(id_)
-    doc = Document.get_record(id_)
-    try:
-        doc.reindex()
-    except Exception as err:
-        print(err)
+if not response.success():
+    data = response.to_dict()
+    for failure in data.get('failures', []):
+        id_ = failure.get('id')
+        print(id_)
+        current_search_client.delete(index='documents', id=id_, refresh=True, )
+    for failure in data.get('failures', []):
+        id_ = failure.get('id')
+        print(id_)
+        doc = Document.get_record(id_)
+        try:
+            doc.reindex()
+        except Exception as err:
+            print(err)
 ```
 
 ### Remove legacy fields
