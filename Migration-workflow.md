@@ -97,62 +97,83 @@ from invenio_db import db
 from rero_ils.modules.documents.api import Document, DocumentsSearch
 from invenio_search import current_search_client
 from time import sleep
-from elasticsearch.exceptions import ConflictError
 
-def change(query, fiction_statement, correct=True):
+def change(query, fiction_statement, delay=5):
     """change DB and ES."""
     print(f'Get ids ({query.count()}) ...')
     ids = [hit.meta.id for hit in query.source(False).scan()]
 
-    print('Update DB ...')
-    Document.model_cls.query \
+    print('Update DB ...', end=' ')
+    count = Document.model_cls.query \
         .filter(Document.model_cls.id.in_(ids)) \
         .update(
             {
-                'json': func.jsonb_set(Document.model_cls.json, '{fiction_statement}',f'"{fiction_statement}"'),
+                'json': func.jsonb_set(
+                    Document.model_cls.json,
+                    '{fiction_statement}',
+                    f'"{fiction_statement}"'
+                ),
                 'version_id': Document.model_cls.version_id + 1
             },
             synchronize_session=False
         )
+    print(count)
     db.session.commit()
 
-    print('Update ES ...')
     body = query.to_dict()
     body.update(
-        {"script": {"source": f"ctx._source['fiction_statement'] = '{fiction_statement}'"}}
+        {"script": {
+            "source": f"ctx._source['fiction_statement'] = '{fiction_statement}'"
+        }}
     )
 
-    response = {}
-    try:
-        current_search_client.update_by_query(
-            index='documents',
-            body=body
+    info = current_search_client.update_by_query(
+        index='documents',
+        body=body,
+        wait_for_completion=False
+    )
+    task_id = info['task']
+    print(f'Update ES ... task id: "{task_id}"')
+    task = current_search_client.tasks.get(task_id)
+    print(
+        f'updated: {task["task"]["status"]["updated"]} '
+        f'conflicts: {task["task"]["status"]["version_conflicts"]}',
+        end='\r'
+    )
+    while not task['completed']:
+        sleep(delay)
+        task = current_search_client.tasks.get(task_id)
+        print(
+            f'updated: {task["task"]["status"]["updated"]} '
+            f'conflicts: {task["task"]["status"]["version_conflicts"]}',
+            end='\r'
         )
-        DocumentsSearch.flush_and_refresh()
-    except ConflictError as err:
-        response = err.info
-        if correct:
-            failures = response.get('failures', [])
-            print(f'Correct errors: {len(failures)}')
-            for idx, failure in enumerate(failures, 1):
-                id_ = failure.get('id')
-                print(idx, id_, end='\r')
-                current_search_client.delete(
-                    index='documents',
-                    id=id_,
-                    refresh=True
-                )
-            print('Sleep: 60                              ')
-            sleep(60)
-            for idx, failure in enumerate(failures, 1):
-                id_ = failure.get('id')
-                print(idx, id_, end='\r')
-                doc = Document.get_record(id_)
-                try:
-                    doc.reindex()
-                except Exception as err:
-                    print(idx, id_, err)
-    return response
+    print()
+    return task['response']
+
+
+# if errors
+failures = response.get('failures', [])
+print(f'Correct errors: {len(failures)}')
+for idx, failure in enumerate(failures, 1):
+    id_ = failure.get('id')
+    print(idx, id_, end='\r')
+    current_search_client.delete(
+        index='documents',
+        id=id_,
+        refresh=True
+    )
+print('Sleep: 60                              ')
+sleep(60)
+for idx, failure in enumerate(failures, 1):
+    id_ = failure.get('id')
+    print(idx, id_, end='\r')
+    doc = Document.get_record(id_)
+    try:
+        doc.reindex()
+    except Exception as err:
+        print(idx, id_, err)
+# if errors
 
 
 FICTIONS_TERMS = ['Fictions', 'Films de fiction']
