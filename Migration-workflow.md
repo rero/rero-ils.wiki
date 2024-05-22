@@ -102,7 +102,7 @@ Item.model_cls.query.filter(Item.model_cls.id.in_(ids)).update({
                 'null'
             )
         )
-    }, synchronize_session='fetch')
+    }, synchronize_session=False)
 Item.model_cls.query.filter(Item.model_cls.id.in_(ids)).update({'version_id': Item.model_cls.version_id + 1})
 db.session.commit()
 body = query.to_dict()
