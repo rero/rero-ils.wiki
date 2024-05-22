@@ -136,7 +136,7 @@ Delete fields `legacy_checkout_count` and `legacy_circulation_rules` from all it
 
 ```python
 from rero_ils.modules.items.api import ItemsSearch, Item
-query = ItemsSearch().filter('exists', field='legacy_circulation_rules').source()
+query = ItemsSearch().filter(Q('exists', field='legacy_checkout_count') | Q('exists', field='legacy_circulation_rules')).count().source()
 ids = [hit.meta.id for hit in query.scan()]
 Item.model_cls.query.filter(Item.model_cls.id.in_(ids)).update({
         Item.model_cls.json: func.jsonb_strip_nulls(
