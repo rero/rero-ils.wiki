@@ -2,22 +2,25 @@
 
 ## `v1.21.0` --> `v1.22.0` (in progress)
 
-### Update mapping
+### copy static files
+docker-compose exec -u root web-ui bash -c "cp -r /invenio/var/instance/static/* /invenio/instance/static/."
 
-#### files
+### Update mapping
+### files
 ```bash
 poetry run invenio rero es index update-mapping
 poetry run invenio index create  -b rero_ils/modules/files/mappings/v7/files/record-v1.0.0.json files-record-v1.0.0-20240521
 ```
 
-##### invenio shell
+#### invenio shell
 ```bash
 from invenio_search import current_search, current_search_client
 current_search_client.indices.put_alias('files-record-v1.0.0-20240521', 'files')
 current_search_client.indices.put_alias('files-record-v1.0.0-20240521', 'files-record-v1.0.0')
+poetry run invenio rero es index update-mapping
 ``` 
 
-#### records
+### records
 ```bash
 index_name=`poetry run invenio rero es index info -i records`
 echo $index_name
@@ -25,13 +28,13 @@ poetry run invenio rero es index move records $index_name records-record-v1.0.0-
 poetry run invenio index delete $index_name
 ```
 
-##### invenio shell
+#### invenio shell
 ```bash
 from invenio_search import current_search, current_search_client
 current_search_client.indices.put_alias('records-record-v1.0.0-20240521', 'records-record-v1.0.0')
 ```
 
-#### documents
+### documents
 ```bash
 index_name=`poetry run invenio rero es index info -i documents`
 echo $index_name
@@ -39,8 +42,7 @@ poetry run invenio rero es index move douments $index_name documents-document-v1
 poetry run invenio index delete $index_name
 ```
 
-docker-compose exec -u root web-ui bash -c "cp -r /invenio/var/instance/static/* /invenio/instance/static/."
-
+### items
 - Items (https://github.com/rero/rero-ils/pull/3671)
 
 ### Alembic fiction
