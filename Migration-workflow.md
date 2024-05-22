@@ -215,8 +215,8 @@ query = ItemsSearch() \
 print(f'Get ids ({query.count()}) ...')
 ids = [hit.meta.id for hit in query.source().scan()]
 
-print('Change DB ...')
-Item.model_cls.query \
+print('Change DB ... ', end='')
+count = Item.model_cls.query \
     .filter(Item.model_cls.id.in_(ids)) \
     .update(
         {
@@ -228,6 +228,7 @@ Item.model_cls.query \
         synchronize_session=False
     )
 db.session.commit()
+print(count)
 
 print('Change ES ...')
 body = query.to_dict()
