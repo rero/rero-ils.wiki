@@ -171,8 +171,10 @@ count = 0
 while count != (new_count := query.count()):
     sleep(5)
     count = new_count
-    print(count)
-DocumentsSearch.flush_and_refresh()
+    print(f'Wait for ES: {count}')
+
+db.session.close()
+
 query = DocumentsSearch() \
     .exclude('exists', field='fiction_statement')
 response = change(query, 'unspecified')
