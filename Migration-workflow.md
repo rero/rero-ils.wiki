@@ -162,7 +162,10 @@ Item.model_cls.query \
     )
 Item.model_cls.query \
     .filter(Item.model_cls.id.in_(ids)) \
-    .update({'version_id': Item.model_cls.version_id + 1})
+    .update(
+        {'version_id': Item.model_cls.version_id + 1},
+        synchronize_session=False
+    )
 db.session.commit()
 
 print('Change ES ...')
