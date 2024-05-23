@@ -5,6 +5,8 @@
 ### Requirement
 
 ```bash
+# create new frontend image with the new configuration
+docker-compose build frontend
 docker-compose stop selfcheck scheduler worker frontend
 ```
 
