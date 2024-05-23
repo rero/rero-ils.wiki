@@ -29,8 +29,7 @@ poetry run invenio rero es index update-mapping
 poetry run invenio index create  -b rero_ils/modules/files/mappings/v7/files/record-v1.0.0.json files-record-v1.0.0-20240521
 
 # init storage
-FILES_PATH="${INVENIO_RERO_ILS_FILES_FOLDER:=data/files}"
-poetry run invenio files location create --default default $FILES_PATH
+poetry run invenio files location create --default default /network/nfs/files
 ```
 
 ```python
