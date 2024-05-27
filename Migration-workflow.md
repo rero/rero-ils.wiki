@@ -250,7 +250,7 @@ print(count)
 
 print('Change ES ...')
 body = query.to_dict()
-body.update({"script" : "ctx._source.remove(\"legacy_circulation_rules\");ctx._source.remove(\"legacy_checkout_count\")"}, )
+body.update({"script" : "ctx._source.remove(\"legacy_circulation_rules\")"}, )
 
 info = current_search_client.update_by_query(
     index='items',
