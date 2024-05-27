@@ -215,7 +215,7 @@ print(f'{count} statement: {unspecified_count}')
 
 ### Remove legacy fields (20')
 
-Delete fields `legacy_checkout_count` and `legacy_circulation_rules` from all items (https://github.com/rero/rero-ils/pull/3671).
+Delete field `legacy_circulation_rules` from all items (https://github.com/rero/rero-ils/pull/3671).
 
 ```python
 from rero_ils.modules.items.api import ItemsSearch, Item
@@ -227,7 +227,6 @@ from elasticsearch_dsl import Q
 
 query = ItemsSearch() \
     .filter(
-        Q('exists', field='legacy_checkout_count') |
         Q('exists', field='legacy_circulation_rules')
     )
 
@@ -240,7 +239,7 @@ count = Item.model_cls.query \
     .update(
         {
             Item.model_cls.json: (
-                Item.model_cls.json - 'legacy_circulation_rules' - 'legacy_checkout_count'
+                Item.model_cls.json - 'legacy_circulation_rules'
             ),
             'version_id': Item.model_cls.version_id + 1
         },
