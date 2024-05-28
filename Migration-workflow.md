@@ -280,6 +280,13 @@ print()
 ### Alembic fiction
 ```bash
 poetry run invenio alembic upgrade
+
+poetry run invenio alembic stamp 2e97565eba72
+poetry run invenio alembic upgrade
+poetry run invenio alembic stamp 8ae99b034410
+poetry run invenio alembic upgrade
+poetry run invenio alembic stamp a29271fd78f8
+poetry run invenio alembic upgrade
 ```
 
 ## `v1.20.0` --> `v1.21.0`
