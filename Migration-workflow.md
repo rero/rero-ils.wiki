@@ -1,6 +1,6 @@
 # Migration workflow steps
 
-## `v1.21.0` --> `v1.22.0` (in progress)
+## `v1.21.0` --> `v1.22.1` (in progress)
 
 ### Requirement
 
