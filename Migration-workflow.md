@@ -21,6 +21,8 @@ Set `RERO_ILS_APP_BABELTHEQUE_ENABLED_VIEWS = ['vs']`
 ### Update mapping
 ### Files
 
+Set `INVENIO_RERO_ILS_FILES_FOLDER = /network/nfs/files`
+
 ```bash
 # create new tables
 poetry run invenio db create
