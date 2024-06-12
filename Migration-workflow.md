@@ -276,7 +276,6 @@ while not task['completed']:
         end='\r'
     )
 print()
-
 ```
 
 ### Alembic fiction
@@ -289,6 +288,12 @@ poetry run invenio alembic stamp 8ae99b034410
 poetry run invenio alembic upgrade
 poetry run invenio alembic stamp a29271fd78f8
 poetry run invenio alembic upgrade
+```
+
+### Update SLM
+Add `files*` to `slm_daily_all.json`.
+```
+poetry run invenio rero es slm put daily slm_daily_all.json
 ```
 
 ## `v1.20.0` --> `v1.21.0`
