@@ -1,17 +1,32 @@
 # Migration workflow steps
 ## `v1.22.1` --> `v1.23.0`
 
+### sync files
+```bash
+rsync
+```
+
 ### copy static files
 ```bash
 docker-compose exec -u root web-ui bash -c "cp -r /invenio/var/instance/static/* /invenio/instance/static/."
 ```
-### Alembic fiction
+
+### Alembic
 ```bash
 poetry run invenio alembic upgrade
-```
 ```bash
+rsync -avr /network/nfs/files_prod/* /network/nfs/files/  --exclude=lost+found/
+```
+
+### Update mapping
 # create new indices
+```bash
 poetry run invenio rero es index update-mapping
+```
+
+### Reharvest ebooks
+```bash
+poetry run invenio reroils oaiharvester harvest -n ebooks -q -f 1990-01-01
 ```
 
 ## `v1.21.0` --> `v1.22.1`
