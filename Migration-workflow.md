@@ -3,7 +3,7 @@
 
 ### sync files
 ```bash
-rsync
+rsync -avr /network/nfs/files_prod/* /network/nfs/files/  --exclude=lost+found/
 ```
 
 ### copy static files
