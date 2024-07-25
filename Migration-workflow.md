@@ -19,7 +19,6 @@ rsync -avr /network/nfs/files_prod/* /network/nfs/files/  --exclude=lost+found/
 ```
 
 ### Update mapping
-# create new indices
 ```bash
 poetry run invenio rero es index update-mapping
 ```
