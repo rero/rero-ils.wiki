@@ -1,6 +1,20 @@
 # Migration workflow steps
+## `v1.22.1` --> `v1.23.0`
 
-## `v1.21.0` --> `v1.22.1` (in progress)
+### copy static files
+```bash
+docker-compose exec -u root web-ui bash -c "cp -r /invenio/var/instance/static/* /invenio/instance/static/."
+```
+### Alembic fiction
+```bash
+poetry run invenio alembic upgrade
+```
+```bash
+# create new indices
+poetry run invenio rero es index update-mapping
+```
+
+## `v1.21.0` --> `v1.22.1`
 
 ### Requirement
 
