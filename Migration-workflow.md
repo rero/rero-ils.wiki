@@ -19,7 +19,7 @@ poetry run invenio alembic upgrade
 ```bash
 poetry run invenio rero es index update-mapping
 ```
-### Reindex Remote entities
+### Reindex Remote entities (~1h30)
 
 ```python
 from rero_ils.modules.entities.remote_entities.api import \
@@ -30,7 +30,7 @@ entities_ids = RemoteEntity.get_all_ids()
 RemoteEntitiesIndexer().bulk_index(entities_ids)
 process_bulk_queue.apply_async()
 ```
-### Reindex Operation Logs
+### Reindex Operation Logs (<1h)
 
 ```python
 from invenio_search import current_search
@@ -102,6 +102,12 @@ remove_old([i+'-new' for i in indices])
 ### Reharvest ebooks
 ```bash
 poetry run invenio reroils oaiharvester harvest -n ebooks -q -f 1990-01-01
+```
+
+### Enable task
+
+```shell
+poetry run invenio reroils scheduler enable_tasks -n automatic_renewal
 ```
 
 ## `v1.21.0` --> `v1.22.1`
