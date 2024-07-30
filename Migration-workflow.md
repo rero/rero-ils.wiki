@@ -14,13 +14,11 @@ docker-compose exec -u root web-ui bash -c "cp -r /invenio/var/instance/static/*
 ### Alembic
 ```bash
 poetry run invenio alembic upgrade
-```bash
-rsync -avr /network/nfs/files_prod/* /network/nfs/files/  --exclude=lost+found/
 ```
-
 ### Update mapping
 ```bash
-poetry run invenio rero es index update-mapping
+poetry 
+run invenio rero es index update-mapping
 ```
 
 ### Reharvest ebooks
