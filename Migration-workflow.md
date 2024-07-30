@@ -17,8 +17,7 @@ poetry run invenio alembic upgrade
 ```
 ### Update mapping
 ```bash
-poetry 
-run invenio rero es index update-mapping
+poetry run invenio rero es index update-mapping
 ```
 
 ### Reharvest ebooks
