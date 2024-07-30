@@ -19,7 +19,86 @@ poetry run invenio alembic upgrade
 ```bash
 poetry run invenio rero es index update-mapping
 ```
+### Reindex Remote entities
 
+```python
+from rero_ils.modules.entities.remote_entities.api import \
+    RemoteEntitiesIndexer, RemoteEntity
+from rero_ils.modules.tasks import process_bulk_queue
+
+entities_ids = RemoteEntity.get_all_ids()
+RemoteEntitiesIndexer().bulk_index(entities_ids)
+process_bulk_queue.apply_async()
+```
+### Reindex Operation Logs
+
+```python
+from invenio_search import current_search
+# update operation logs templates
+[p for p in current_search.put_templates()]
+
+from invenio_search import current_search_client
+def reindex(source, destination):
+    res = current_search_client.reindex(
+        body=dict(
+            source=dict(
+                index=source
+            ),
+            dest=dict(
+                index=destination,
+                version_type='external_gte'
+            )
+        ),
+        wait_for_completion=False
+    )
+    return res['task']
+
+def index_in_new(indices):
+    tasks = []
+    body = {
+        "settings": {
+        "number_of_shards": "8",
+        "number_of_replicas": "1",
+        "max_result_window": "100000"
+    }}
+    for index_name in indices:
+        print(index_name)
+        new_index_name = f'{index_name}-new'
+        current_search_client.indices.create(new_index_name, body=body)
+        tasks.append(reindex(index_name, new_index_name))
+    return tasks
+
+def remove_old(indices):
+    for index_name in indices:
+        current_search_client.indices.delete(index_name)
+        print(f'{index_name} has been deleted')
+
+def rename_to_old(indices):
+    tasks = []
+    body = {
+        "settings": {
+        "number_of_shards": "8",
+        "number_of_replicas": "1",
+        "max_result_window": "100000"
+    }}
+    for index_name in indices:
+        print(index_name)
+        new_index_name = f'{index_name}-new'
+        current_search_client.indices.create(index_name, body=body)
+        tasks.append(reindex(new_index_name, index_name))
+    return tasks
+
+# Execute one line after the other
+# Get the list of the operation logs indices
+indices = ['operation_logs-2024']
+tasks = index_in_new(indices)
+# Check for completion
+[current_search_client.tasks.get(t).get('completed') for t in tasks]
+remove_old(indices)
+tasks = rename_to_old(indices)
+[current_search_client.tasks.get(t).get('completed') for t in tasks]
+remove_old([i+'-new' for i in indices])
+```
 ### Reharvest ebooks
 ```bash
 poetry run invenio reroils oaiharvester harvest -n ebooks -q -f 1990-01-01
