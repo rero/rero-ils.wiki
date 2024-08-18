@@ -6,6 +6,12 @@
 rsync -avr /network/nfs/files_prod/* /network/nfs/files/  --exclude=lost+found/
 ```
 
+### Clean RABBITMQ
+```shell
+# after docker compose down
+sudo rm -rf /data/ils/prod/mq/*
+```
+
 ### copy static files
 ```bash
 docker-compose exec -u root web-ui bash -c "cp -r /invenio/var/instance/static/* /invenio/instance/static/."
