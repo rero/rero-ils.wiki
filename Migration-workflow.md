@@ -1,4 +1,37 @@
 # Migration workflow steps
+## `v1.23.0` --> `v1.24.0`
+
+### Migration permission
+
+```python
+from invenio_search import current_search, current_search_client
+current_search_client.indices.put_alias('files-record-v1.0.0-20240521', 'files')
+current_search_client.indices.put_alias('files-record-v1.0.0-20240521', 'files-record-v1.0.0')
+
+# update permissions
+from rero_ils.modules.cli.fixtures import load_role_policies
+from rero_ils.modules.cli.fixtures import load_system_role_policies
+cfg = {
+    "mig-search": [
+    "pro_full_permissions",
+    "pro_library_administrator",
+    "pro_catalog_manager"
+  ],
+  "mig-read": [
+    "pro_full_permissions",
+    "pro_library_administrator",
+    "pro_catalog_manager"
+  ],
+  "mig-access": [
+    "pro_full_permissions",
+    "pro_library_administrator",
+    "pro_catalog_manager"
+  ]
+}
+load_role_policies(cfg)
+``` 
+
+
 ## `v1.22.1` --> `v1.23.0`
 
 ### sync files
