@@ -1,6 +1,19 @@
 # Migration workflow steps
 ## `v1.23.0` --> `v1.24.0`
 
+### Migration index creation
+- add a `PYTHONPATH='<path>/rero-ils-migration'` variable in the `docker-service.yaml` file.
+
+```shell
+poetry run invenio reroils migrations index init 
+# create the bramois migration project
+poetry run invenio reroils migrations create bramois 64 -d " Migration données bibliothèque de Bramois" "rero_ils_migrations.converter_2024_bramois.BramoisConverter"
+# convert the data to JSON
+poetry run invenio reroils migrations data load bramois <path>/bramois.xml 
+# run the dedup
+poetry run invenio reroils migration data dedup bramois
+```
+
 ### Migration permission
 
 ```python
