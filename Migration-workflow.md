@@ -14,33 +14,6 @@ poetry run invenio reroils migrations data load bramois <path>/bramois.xml
 poetry run invenio reroils migration data dedup bramois
 ```
 
-### change Bibliomedia harvested
-```python
-from rero_ils.modules.documents.api import Document, DocumentsSearch
-
-query = (
-    DocumentsSearch()
-    .filter("exists", field="adminMetadata")
-    .filter("match", adminMetadata__note="Bibliomedia")
-    .exclude("term", harvested=True)
-)
-doc_pids = [hit.pid for hit in query.source('pid').scan()]
-for pid in doc_pids:
-    if doc := Document.get_record_by_pid(pid):
-        change = False
-        admin_metadata = doc.get('adminMetadata')
-        new_note = []
-        changed = False
-        # print('---->', admin_metadata.get('note', []))
-        for note in admin_metadata.get('note', []):
-            if note.startswith('!!! Attention : notice Bibliomedia, ne pas se raccrocher !!!'):
-                print(doc.pid, admin_metadata['note'])
-                doc['harvested'] = True
-                change = True
-        if change:
-            doc.update(data=doc, dbcommit=True, reindex=True)
-```
-
 ### Migration permission
 
 ```python
@@ -71,6 +44,32 @@ cfg = {
 load_role_policies(cfg)
 ``` 
 
+### change Bibliomedia harvested
+```python
+from rero_ils.modules.documents.api import Document, DocumentsSearch
+
+query = (
+    DocumentsSearch()
+    .filter("exists", field="adminMetadata")
+    .filter("match", adminMetadata__note="Bibliomedia")
+    .exclude("term", harvested=True)
+)
+doc_pids = [hit.pid for hit in query.source('pid').scan()]
+for pid in doc_pids:
+    if doc := Document.get_record_by_pid(pid):
+        change = False
+        admin_metadata = doc.get('adminMetadata')
+        new_note = []
+        changed = False
+        # print('---->', admin_metadata.get('note', []))
+        for note in admin_metadata.get('note', []):
+            if note.startswith('!!! Attention : notice Bibliomedia, ne pas se raccrocher !!!'):
+                print(doc.pid, admin_metadata['note'])
+                doc['harvested'] = True
+                change = True
+        if change:
+            doc.update(data=doc, dbcommit=True, reindex=True)
+```
 
 ## `v1.22.1` --> `v1.23.0`
 
