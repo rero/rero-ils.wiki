@@ -16,6 +16,8 @@ poetry run invenio reroils migration data dedup bramois
 
 ### change Bibliomedia harvested
 ```python
+from rero_ils.modules.documents.api import Document, DocumentsSearch
+
 query = (
     DocumentsSearch()
     .filter("exists", field="adminMetadata")
