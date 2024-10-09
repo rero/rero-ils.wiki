@@ -24,10 +24,10 @@ query = (
     .filter("match", adminMetadata__note="Bibliomedia")
     .exclude("term", harvested=True)
 )
-change = False
 doc_pids = [hit.pid for hit in query.source('pid').scan()]
 for pid in doc_pids:
     if doc := Document.get_record_by_pid(pid):
+        change = False
         admin_metadata = doc.get('adminMetadata')
         new_note = []
         changed = False
