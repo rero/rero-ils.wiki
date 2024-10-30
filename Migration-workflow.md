@@ -11,16 +11,12 @@ poetry run invenio reroils migrations create bramois 64 -d " Migration données 
 # convert the data to JSON
 poetry run invenio reroils migrations data load bramois <path>/bramois.xml 
 # run the dedup
-poetry run invenio reroils migration data dedup bramois
+poetry run invenio reroils migrations data dedup bramois
 ```
 
 ### Migration permission
 
 ```python
-from invenio_search import current_search, current_search_client
-current_search_client.indices.put_alias('files-record-v1.0.0-20240521', 'files')
-current_search_client.indices.put_alias('files-record-v1.0.0-20240521', 'files-record-v1.0.0')
-
 # update permissions
 from rero_ils.modules.cli.fixtures import load_role_policies
 from rero_ils.modules.cli.fixtures import load_system_role_policies
