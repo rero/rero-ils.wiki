@@ -72,6 +72,19 @@ for pid in doc_pids:
             doc.update(data=doc, dbcommit=True, reindex=True)
 ```
 
+### Sync remote entities bf:Topic, bf:Temproral, bf:Place
+```python
+from rero_ils.modules.entities.remote_entities.api import RemoteEntity
+from rero_ils.modules.entities.remote_entities.sync import SyncEntity
+
+sync = SyncEntity()
+query = RemoteEntitiesSearch().filter("terms", type=["bf:Topic", "bf:Temporal", "bf:Place"])
+count = query.count()
+for idx, hit in enumerate(query.source("pid").scan(), 1):
+    res = sync.sync_record(hit.pid)
+    print(f"{idx:>7}/{count} {hit.pid} {res}")
+```
+
 ### Reindex Documents with remote entities
 ```python
 from rero_ils.modules.documents.api import Document, DocumentsSearch
