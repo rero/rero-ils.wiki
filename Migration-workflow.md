@@ -76,11 +76,12 @@ for pid in doc_pids:
 ```python
 from rero_ils.modules.documents.api import Document, DocumentsSearch
 
-for entity_type in in ["subjects", "genreForm"]:
-    query = DocumentsSearch().filter(exists', field=f"{entity_type}.entity.pid")
+for entity_type in ["subjects", "genreForm"]:
+    query = DocumentsSearch().filter("exists", field=f"{entity_type}.entity.pid")
+    count = query.count()
     for idx, hit in enumerate(query.source("pid").scan(), 1):
         if doc := Document.get_record_by_pid(hit.pid):
-            print(idx, entity_type, doc.pid)
+            print(f"{idx:>7}/{count} {entity_type} {doc.pid}")
             doc.reindex()
 ```
 
