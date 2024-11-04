@@ -72,6 +72,16 @@ for pid in doc_pids:
             doc.update(data=doc, dbcommit=True, reindex=True)
 ```
 
+### Reindex Documents with remote entities
+```python
+from rero_ils.modules.documents.api import Document, DocumentsSearch
+
+query = (
+    DocumentsSearch()
+    .filter()
+
+```
+
 ## `v1.22.1` --> `v1.23.0`
 
 ### sync files
