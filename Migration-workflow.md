@@ -87,15 +87,53 @@ for idx, hit in enumerate(query.source("pid").scan(), 1):
 
 ### Reindex Documents with remote entities
 ```python
+from rero_invenio_base.modules.tasks import run_on_worker
+from rero_invenio_base.modules.utils import chunk
 from rero_ils.modules.documents.api import Document, DocumentsSearch
 
-for entity_type in ["subjects", "genreForm"]:
-    query = DocumentsSearch().filter("exists", field=f"{entity_type}.entity.pid")
-    count = query.count()
-    for idx, hit in enumerate(query.source("pid").scan(), 1):
-        if doc := Document.get_record_by_pid(hit.pid):
-            print(f"{idx:>7}/{count} {entity_type} {doc.pid}")
+code = '''
+def reindex(_ids):
+    from rero_ils.modules.documents.api import Document
+    n = 0
+    errors = []
+    for _id in _ids:
+        try:
+            doc = Document.get_record(_id)
             doc.reindex()
+            n += 1
+        except Exception as e:
+            print('error', e)
+            errors.append(_id)
+    return (n, errors)
+'''
+
+parallel = 7
+# subjects
+count = 0
+query = DocumentsSearch().filter("exists", field="subjects.entity.pid")
+pids = [hit.pid for hit in query.source('pid').scan()]
+for c in chunk([str(val) for val in pids], len(pids) // parallel):
+    count += 1
+    res = run_on_worker.delay(code, 'reindex', c)
+    print('subjects', count, len(c), res)
+# genreForm
+count = 0
+query = DocumentsSearch().filter("exists", field="genreForm.entity.pid")
+pids = [hit.pid for hit in query.source('pid').scan()]
+for c in chunk([str(val) for val in pids], len(pids) // parallel):
+    count += 1
+    res = run_on_worker.delay(code, 'reindex', c)
+    print('genreForm', count, len(c), res)
+
+# from rero_ils.modules.documents.api import Document, DocumentsSearch
+#
+# for entity_type in ["subjects", "genreForm"]:
+#     query = DocumentsSearch().filter("exists", field=f"{entity_type}.entity.pid")
+#     count = query.count()
+#     for idx, hit in enumerate(query.source("pid").scan(), 1):
+#         if doc := Document.get_record_by_pid(hit.pid):
+#             print(f"{idx:>7}/{count} {entity_type} {doc.pid}")
+#             doc.reindex()
 ```
 
 ## `v1.22.1` --> `v1.23.0`
