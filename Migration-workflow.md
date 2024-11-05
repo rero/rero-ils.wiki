@@ -111,16 +111,16 @@ parallel = 7
 # subjects
 count = 0
 query = DocumentsSearch().filter("exists", field="subjects.entity.pid")
-pids = [hit.pid for hit in query.source('pid').scan()]
-for c in chunk([str(val) for val in pids], len(pids) // parallel):
+ids = [hit.meta.id for hit in query.source().scan()]
+for c in chunk([str(val) for val in ids], len(ids) // parallel):
     count += 1
     res = run_on_worker.delay(code, 'reindex', c)
     print('subjects', count, len(c), res)
 # genreForm
 count = 0
 query = DocumentsSearch().filter("exists", field="genreForm.entity.pid")
-pids = [hit.pid for hit in query.source('pid').scan()]
-for c in chunk([str(val) for val in pids], len(pids) // parallel):
+ids = [hit.meta.id for hit in query.source().scan()]
+for c in chunk([str(val) for val in ids], len(ids) // parallel):
     count += 1
     res = run_on_worker.delay(code, 'reindex', c)
     print('genreForm', count, len(c), res)
