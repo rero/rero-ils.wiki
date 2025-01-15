@@ -1,6 +1,6 @@
 # Migration workflow steps
 
-## `v1.23.0` --> `v1.24.0` (in progress)
+## `v1.24.1` --> `v1.25.0` (in progress)
 
 ### TODO: anonymize recipients' field in operation_logs of type notif where patron name is anonymized
 
