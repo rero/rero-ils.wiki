@@ -4,6 +4,8 @@
 
 ### TODO: anonymize recipients' field in operation_logs of type notif where patron name is anonymized
 
+### TODO: delete all ebooks reharvest with API
+
 ## `v1.23.0` --> `v1.24.0`
 
 ### Migration index creation
