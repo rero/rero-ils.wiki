@@ -9,7 +9,51 @@ poetry run invenio alembic upgrade
 
 ### TODO: anonymize recipients' field in operation_logs of type notif where patron name is anonymized
 
-### TODO: delete all ebooks reharvest with API
+## EBOOKS
+### Delete all old ebooks
+```python
+import click
+from rero_ils.modules.documents.api import Document, DocumentsSearch
+from rero_ils.modules.holdings.api import Holding
+
+
+query = DocumentsSearch().filter("term", identifiedBy__source="cantook")
+print(f"Cantook found: {query.count()}")
+
+pids = [hit.pid for hit in query.source('pid').scan()]
+count = len(pids)
+for idx, pid in enumerate(pids, 1):
+    if doc := Document.get_record_by_pid(pid):
+        try:
+            hold_pids = list(Holding.get_holdings_pid_by_document_pid(pid))
+            click.echo(f"{idx:>10}/{count} doc:{pid} holdings:{len(hold_pids)}")
+            for hold_pid in hold_pids:
+                if hold := Holding.get_record_by_pid(hold_pid):
+                    click.echo(f'{" ":<16} hold:{hold.pid} DELETE')
+                    hold.delete(dbcommit=True, delindex=True)
+            doc["harvested"] = False
+            doc.delete(dbcommit=True, delindex=True)
+        except Exception as err:
+            click.secho(f"{idx:>10}/{count} doc:{pid} ERROR: {err}", fg='red')
+    else:
+        click.secho(f"{idx:>10}/{count} doc:{pid} DOCUMENT NOT FOUND!", fg='yellow')
+```
+
+### INIT API config and harvest new ebooks
+```bash
+poetry run invenio reroils api-harvester init-config ./data/apisources.yml
+
+for NAME in "VS-CANTOOK" "NJ-CANTOOK"
+do
+  poetry run invenio reroils api-harvester set-last-run ${NAME} -d 1900-01-01
+  poetry run invenio reroils api-harvester harvest -n ${NAME}
+done
+poetry run invenio reroils scheduler enable-tasks -n harvest-vs-cantook -v
+poetry run invenio reroils scheduler enable-tasks -n harvest-nj-cantook -v
+```
+
+### delete old OAI config, delete OAI scheduler tasks
+
 
 ## `v1.23.0` --> `v1.24.0`
 
