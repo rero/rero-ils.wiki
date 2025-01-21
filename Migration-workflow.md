@@ -2,6 +2,11 @@
 
 ## `v1.24.1` --> `v1.25.0` (in progress)
 
+### Alembic
+```bash
+poetry run invenio alembic upgrade
+```
+
 ### TODO: anonymize recipients' field in operation_logs of type notif where patron name is anonymized
 
 ### TODO: delete all ebooks reharvest with API
