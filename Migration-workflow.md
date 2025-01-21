@@ -9,8 +9,8 @@ poetry run invenio alembic upgrade
 
 ### TODO: anonymize recipients' field in operation_logs of type notif where patron name is anonymized
 
-## EBOOKS
-### Delete all old ebooks
+### EBOOKS
+#### Delete all old ebooks
 ```python
 import click
 from rero_ils.modules.documents.api import Document, DocumentsSearch
@@ -39,7 +39,7 @@ for idx, pid in enumerate(pids, 1):
         click.secho(f"{idx:>10}/{count} doc:{pid} DOCUMENT NOT FOUND!", fg='yellow')
 ```
 
-### INIT API config and harvest new ebooks
+#### INIT API config and harvest new ebooks
 ```bash
 poetry run invenio reroils api-harvester init-config ./data/apisources.yml
 
@@ -52,7 +52,7 @@ poetry run invenio reroils scheduler enable-tasks -n harvest-vs-cantook -v
 poetry run invenio reroils scheduler enable-tasks -n harvest-nj-cantook -v
 ```
 
-### delete old OAI config, delete OAI scheduler tasks
+#### delete old OAI config, delete OAI scheduler tasks
 
 
 ## `v1.23.0` --> `v1.24.0`
