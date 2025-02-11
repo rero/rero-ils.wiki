@@ -18,13 +18,12 @@ query = OperationLogsSearch()\
 
 print(f"Found {query.count()} logs to anonymize")
 
-pids = [hit.pid for hit in query.source("pid").scan()]
-
-for pid in pids:
-    if op_log := OperationLog.get_record(pid):
-        if recipients := op_log.get("recipients"):
-            op_log["recipients"] = ["anonymized"]
-            op_log.update(op_log, dbcommit=True, reindex=True)
+ids = [hit.meta.id for hit in query.scan()]
+for id in ids:
+    if op_log := OperationLog.get_record(id):
+        if recipients := op_log["notification"].get("recipients"):
+            op_log["notification"]["recipients"] = ["anonymized"]
+            OperationLog.update(id, op_log["date"],op_log)
 ```
 
 ### EBOOKS
