@@ -7,7 +7,25 @@
 poetry run invenio alembic upgrade
 ```
 
-### TODO: anonymize recipients' field in operation_logs of type notif where patron name is anonymized
+### anonymize recipients' field in operation_logs
+
+```python
+from rero_ils.modules.operation_logs.api import OperationLog, OperationLogsSearch
+
+query = OperationLogsSearch()\
+    .filter("term", record__type="notif")\
+    .filter("term", loan__patron__name="anonymized")
+
+print(f"Found {query.count()} logs to anonymize")
+
+pids = [hit.pid for hit in query.source("pid").scan()]
+
+for pid in pids:
+    if op_log := OperationLog.get_record(pid):
+        if recipients := op_log.get("recipients"):
+            op_log["recipients"] = ["anonymized"]
+            op_log.update(op_log, dbcommit=True, reindex=True)
+```
 
 ### EBOOKS
 #### Delete all old ebooks
