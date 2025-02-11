@@ -81,6 +81,7 @@ from datetime import datetime
 
 from rero_ils.modules.stats.api.pricing import StatsForPricing
 from rero_ils.modules.stats.api.api import Stat, StatsSearch
+from invenio_db import db
 
 # select billing stats for wrong trimesters
 search = StatsSearch()\
@@ -99,7 +100,8 @@ for hit in list(search.source('pid').scan()):
                 lib_pid, val['number_of_active_patrons'], new_number_of_active_patrons
                 )
             val['number_of_active_patrons'] = new_number_of_active_patrons
-
+            db.session.close()
+        stat = Stat.get_record(hit.meta.id)
         stat.update(stat, commit=True, dbcommit=True, reindex=True)
     except Exception as err:
         print('ERROR', hit.pid, err)
