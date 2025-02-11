@@ -54,6 +54,9 @@ poetry run invenio reroils scheduler enable-tasks -n harvest-nj-cantook -v
 
 #### delete old OAI config, delete OAI scheduler tasks
 
+## --> `v1.24.1-fix-20250210` Fix trimester number of active patrons
+
+
 
 ## `v1.23.0` --> `v1.24.0`
 
