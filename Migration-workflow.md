@@ -87,24 +87,29 @@ from invenio_db import db
 search = StatsSearch()\
     .filter('terms', pid=["1263", "1647", "2056", "2480", "3264"])
 
-for hit in list(search.source('pid').scan()):
-    try:
-        stat = Stat.get_record(hit.meta.id)
-        to_date = arrow.Arrow.fromdatetime(stat.created - relativedelta(days=1))
-        compute = StatsForPricing(to_date=to_date)
-        for val in stat.get('values', []):
-            lib_pid = val['library']['pid']
-            # replace number of active patrons value
-            new_number_of_active_patrons = compute.number_of_active_patrons(lib_pid)
-            print(
-                lib_pid, val['number_of_active_patrons'], new_number_of_active_patrons
-                )
-            val['number_of_active_patrons'] = new_number_of_active_patrons
-            db.session.close()
-        stat = Stat.get_record(hit.meta.id)
-        stat.update(stat, commit=True, dbcommit=True, reindex=True)
-    except Exception as err:
-        print('ERROR', hit.pid, err)
+ids = [hit.meta.id for hit in search.source().scan()]
+for id_ in sorted(ids):
+    stat = Stat.get_record(id_)
+    print(f"Stat: {stat.pid}")
+    to_date = arrow.Arrow.fromdatetime(stat.created - relativedelta(days=1))
+    compute = StatsForPricing(to_date=to_date)
+    new_values = []
+    for val in stat.get('values', []):
+        lib_pid = val['library']['pid']
+        # replace number of active patrons value
+        new_number_of_active_patrons = compute.number_of_active_patrons(lib_pid)
+        print(
+            f"    lib: {lib_pid:<4}"
+            f" activ ptrn: {val['number_of_active_patrons']:<6}"
+            f" new active: {new_number_of_active_patrons}"
+        )
+        new_values.append(val)
+        new_values[-1]["number_of_active_patrons"] = new_number_of_active_patrons
+    stat = Stat.get_record(id_)
+    stat['values'] = new_values
+    stat.update(stat, commit=True, dbcommit=True, reindex=True)
+    print(f"Finished: {stat.pid}")
+print("Finished")
 ```
 
 ## `v1.23.0` --> `v1.24.0`
