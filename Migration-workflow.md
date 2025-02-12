@@ -104,6 +104,7 @@ for id_ in sorted(ids):
         )
         new_values.append(val)
         new_values[-1]["number_of_active_patrons"] = new_number_of_active_patrons
+        db.session.close()
     stat = Stat.get_record(id_)
     stat['values'] = new_values
     stat.update(stat, commit=True, dbcommit=True, reindex=True)
