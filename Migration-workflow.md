@@ -2,6 +2,11 @@
 
 ## `v1.24.1` --> `v1.25.0` (in progress)
 
+### copy static files
+```bash
+docker-compose exec -u root web-ui bash -c "cp -r /invenio/var/instance/static/* /invenio/instance/static/."
+```
+
 ### Alembic
 ```bash
 poetry run invenio alembic upgrade
