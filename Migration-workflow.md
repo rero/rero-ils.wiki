@@ -76,6 +76,10 @@ poetry run invenio reroils scheduler enable-tasks -n harvest-nj-cantook -v
 
 #### delete old OAI config, delete OAI scheduler tasks
 
+### Reindex ALL documents
+
+Needed because of `call_number.raw`: https://github.com/rero/rero-ils/commit/25b114d92f872ca4b89e997b72b1316052029464
+
 ## --> `v1.24.1-fix-20250210` Fix trimester number of active patrons
 
 ```python
