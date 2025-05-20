@@ -70,6 +70,25 @@ from invenio_search import current_search, current_search_client
 current_search_client.indices.delete(list(current_search_client.indices.get_alias('acq_invoices').keys())[0])
 
 ```
+Recreate indices
+
+```bash
+index_name=`poetry run invenio rero es index info -i acq_orders`
+echo $index_name
+poetry run invenio rero es index move acq_orders $index_name acq_orders-acq_order-v0.0.1-20250520 -v
+poetry run invenio index delete $index_name --yes-i-know
+
+
+index_name=`poetry run invenio rero es index info -i acq_order_lines`
+echo $index_name
+poetry run invenio rero es index move acq_order_lines $index_name acq_order_lines-acq_order_line-v0.0.1-20250520 -v
+poetry run invenio index delete $index_name --yes-i-know
+
+index_name=`poetry run invenio rero es index info -i acq_receipts`
+echo $index_name
+poetry run invenio rero es index move acq_order_lines $index_name acq_receipts-acq_receipt-v0.0.1-20250520 -v
+poetry run invenio index delete $index_name --yes-i-know
+```
 
 ### anonymize recipients' field in operation_logs
 
