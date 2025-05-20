@@ -10,6 +10,7 @@ docker-compose exec -u root web-ui bash -c "cp -r /invenio/var/instance/static/*
 ### Alembic
 ```bash
 poetry run invenio alembic upgrade
+poetry run invenio rero es index update-mapping
 ```
 
 ### anonymize recipients' field in operation_logs
@@ -77,6 +78,13 @@ poetry run invenio reroils scheduler enable-tasks -n harvest-nj-cantook -v
 #### delete old OAI config, delete OAI scheduler tasks
 
 ### Reindex ALL documents
+
+```bash
+index_name=`poetry run invenio rero es index info -i documents`
+echo $index_name
+poetry run invenio rero es index move documents $index_name documents-document-v0.0.1-20250520 -v
+poetry run invenio index delete $index_name --yes-i-know
+```
 
 Needed because of `call_number.raw`: https://github.com/rero/rero-ils/commit/25b114d92f872ca4b89e997b72b1316052029464
 
