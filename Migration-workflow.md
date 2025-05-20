@@ -16,7 +16,7 @@ poetry run invenio rero es index update-mapping
 ### Acquisitions
 
 ```python
-import mock
+mport mock
 from invenio_db import db
 
 from rero_ils.modules.acquisition.acq_order_lines.api import AcqOrderLine
@@ -48,9 +48,7 @@ def migrate(cls, fields=[]):
             rec.reindex()
             n += 1
     print(f'{n} records changed')
-#### Remove unused fields #####
-migrate(AcqOrder, ['type', 'order_date'])
-# validate(AcqOrder)
+
 with mock.patch(
     "rero_ils.modules.acquisition.acq_orders.api.AcqOrder.get_status_by_pid",
     mock.MagicMock(return_value=AcqOrderStatus.ORDERED),
@@ -65,10 +63,11 @@ with mock.patch(
     migrate(AcqReceipt, ['exchange_rate'])
     # validate(AcqReceipt)
 
-#### remove unused indices ####
+migrate(AcqOrder, ['type'])
+
+# remove unused es index
 from invenio_search import current_search, current_search_client
 current_search_client.indices.delete(list(current_search_client.indices.get_alias('acq_invoices').keys())[0])
-
 ```
 Recreate indices
 
