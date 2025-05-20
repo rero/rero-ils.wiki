@@ -109,6 +109,13 @@ for id in ids:
 ```
 
 ### EBOOKS
+#### Delete ebooks harvest schedule
+```python
+from reroils.scheduler import current_scheduler
+
+current_scheduler.remove('ebooks-harvester')
+```
+
 #### Delete all old ebooks
 ```python
 import click
@@ -151,7 +158,15 @@ poetry run invenio reroils scheduler enable-tasks -n harvest-vs-cantook -v
 poetry run invenio reroils scheduler enable-tasks -n harvest-nj-cantook -v
 ```
 
-#### delete old OAI config, delete OAI scheduler tasks
+#### delete old OAI config
+```python
+from invenio_oaiharvester.utils import get_oaiharvest_object
+from invenio_db import db
+
+obj = get_oaiharvest_object('ebooks')
+db.session.delete(obj)
+db.session.commit()
+```
 
 ### Reindex ALL documents
 
