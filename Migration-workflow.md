@@ -13,6 +13,64 @@ poetry run invenio alembic upgrade
 poetry run invenio rero es index update-mapping
 ```
 
+### Acquisitions
+
+```python
+import mock
+from invenio_db import db
+
+from rero_ils.modules.acquisition.acq_order_lines.api import AcqOrderLine
+from rero_ils.modules.acquisition.acq_orders.api import AcqOrder
+from rero_ils.modules.acquisition.acq_orders.models import AcqOrderStatus
+from rero_ils.modules.acquisition.acq_receipts.api import AcqReceipt
+
+
+def validate(cls):
+    ids = cls.get_all_ids()
+    for _id in ids:
+        cls.get_record(_id).validate()
+
+
+def migrate(cls, fields=[]):
+    print('total:', cls.count())
+    ids = cls.get_all_ids()
+    n = 0
+    for _id in ids:
+        rec = cls.get_record(_id)
+        changed = False
+        for field in fields:
+            if rec.get(field):
+                del rec[field]
+                changed = True
+        if changed:
+            rec.commit()
+            db.session.commit()
+            rec.reindex()
+            n += 1
+    print(f'{n} records changed')
+#### Remove unused fields #####
+migrate(AcqOrder, ['type', 'order_date'])
+# validate(AcqOrder)
+with mock.patch(
+    "rero_ils.modules.acquisition.acq_orders.api.AcqOrder.get_status_by_pid",
+    mock.MagicMock(return_value=AcqOrderStatus.ORDERED),
+):
+    migrate(AcqOrderLine, ['exchange_rate', 'order_date', 'receipt_date'])
+    # validate(AcqOrderLine)
+
+with mock.patch(
+    "rero_ils.modules.acquisition.acq_orders.api.AcqOrder.get_status_by_pid",
+    mock.MagicMock(return_value=AcqOrderStatus.ORDERED),
+):
+    migrate(AcqReceipt, ['exchange_rate'])
+    # validate(AcqReceipt)
+
+#### remove unused indices ####
+from invenio_search import current_search, current_search_client
+current_search_client.indices.delete(list(current_search_client.indices.get_alias('acq_invoices').keys())[0])
+
+```
+
 ### anonymize recipients' field in operation_logs
 
 ```python
