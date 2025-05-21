@@ -35,7 +35,7 @@ def migrate(cls, fields=[]):
     print('total:', cls.count())
     ids = cls.get_all_ids()
     n = 0
-    for _id in ids:
+    for idx, _id in enumerate(ids, 1):
         rec = cls.get_record(_id)
         changed = False
         for field in fields:
@@ -47,6 +47,7 @@ def migrate(cls, fields=[]):
             db.session.commit()
             rec.reindex()
             n += 1
+        print(f'{idx}\r')
     print(f'{n} records changed')
 
 with mock.patch(
