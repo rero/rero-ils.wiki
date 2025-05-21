@@ -31,7 +31,7 @@ def validate(cls):
         cls.get_record(_id).validate()
 
 
-def migrate(cls, fields=[]):
+def migrate(cls, fields=[], reindex=True):
     print('total:', cls.count())
     ids = cls.get_all_ids()
     n = 1
@@ -44,8 +44,11 @@ def migrate(cls, fields=[]):
                 changed = True
         if changed:
             rec.commit()
-            #db.session.commit()
-            rec.reindex()
+            if reindex:
+                try:
+                    rec.reindex()
+                except:
+                    print(f"cannot index: {_id}")
             n += 1
         if n % 100 == 0:
            db.session.commit()
