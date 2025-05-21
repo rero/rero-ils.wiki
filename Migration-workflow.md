@@ -85,7 +85,7 @@ poetry run invenio index delete $index_name --yes-i-know
 
 index_name=`poetry run invenio rero es index info -i acq_receipts`
 echo $index_name
-poetry run invenio rero es index move acq_order_lines $index_name acq_receipts-acq_receipt-v0.0.1-20250520 -v
+poetry run invenio rero es index move acq_receipts $index_name acq_receipts-acq_receipt-v0.0.1-20250520 -v
 poetry run invenio index delete $index_name --yes-i-know
 ```
 
