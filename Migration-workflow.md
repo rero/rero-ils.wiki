@@ -34,7 +34,7 @@ def validate(cls):
 def migrate(cls, fields=[]):
     print('total:', cls.count())
     ids = cls.get_all_ids()
-    n = 0
+    n = 1
     for idx, _id in enumerate(ids, 1):
         rec = cls.get_record(_id)
         changed = False
