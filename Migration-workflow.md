@@ -44,10 +44,13 @@ def migrate(cls, fields=[]):
                 changed = True
         if changed:
             rec.commit()
-            db.session.commit()
+            #db.session.commit()
             rec.reindex()
             n += 1
+        if n % 100 == 0:
+           db.session.commit()
         print(f'{idx}', end='\r')
+    db.session.commit()
     print(f'{n} records changed')
 
 with mock.patch(
