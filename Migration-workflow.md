@@ -16,7 +16,7 @@ poetry run invenio rero es index update-mapping
 ### Acquisitions
 
 ```python
-mport mock
+import mock
 from invenio_db import db
 
 from rero_ils.modules.acquisition.acq_order_lines.api import AcqOrderLine
