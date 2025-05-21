@@ -111,7 +111,7 @@ for id in ids:
 ### EBOOKS
 #### Delete ebooks harvest schedule
 ```python
-from reroils.scheduler import current_scheduler
+from rero_ils.schedulers import current_scheduler
 
 current_scheduler.remove('ebooks-harvester')
 ```
