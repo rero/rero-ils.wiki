@@ -89,6 +89,18 @@ poetry run invenio rero es index move acq_receipts $index_name acq_receipts-acq_
 poetry run invenio index delete $index_name --yes-i-know
 ```
 
+
+### Reindex ALL documents
+
+```bash
+index_name=`poetry run invenio rero es index info -i documents`
+echo $index_name
+poetry run invenio rero es index move documents $index_name documents-document-v0.0.1-20250520 -v
+poetry run invenio index delete $index_name --yes-i-know
+```
+
+Needed because of `call_number.raw`: https://github.com/rero/rero-ils/commit/25b114d92f872ca4b89e997b72b1316052029464
+
 ### anonymize recipients' field in operation_logs
 
 ```python
@@ -167,17 +179,6 @@ obj = get_oaiharvest_object('ebooks')
 db.session.delete(obj)
 db.session.commit()
 ```
-
-### Reindex ALL documents
-
-```bash
-index_name=`poetry run invenio rero es index info -i documents`
-echo $index_name
-poetry run invenio rero es index move documents $index_name documents-document-v0.0.1-20250520 -v
-poetry run invenio index delete $index_name --yes-i-know
-```
-
-Needed because of `call_number.raw`: https://github.com/rero/rero-ils/commit/25b114d92f872ca4b89e997b72b1316052029464
 
 ## --> `v1.24.1-fix-20250210` Fix trimester number of active patrons
 
