@@ -22,7 +22,7 @@ from invenio_db import db
 from rero_ils.modules.acquisition.acq_order_lines.api import AcqOrderLine
 from rero_ils.modules.acquisition.acq_orders.api import AcqOrder
 from rero_ils.modules.acquisition.acq_orders.models import AcqOrderStatus
-from rero_ils.modules.acquisition.acq_receipts.api import AcqReceipt
+from rero_ils.modules.acquisition.acq_receipts.api import AcqReceipt, AcqReceiptsSearch
 
 def migrate(cls, fields=[]):
     total = cls.count()
@@ -84,6 +84,84 @@ with mock.patch(
 # remove unused es index
 from invenio_search import current_search, current_search_client
 current_search_client.indices.delete(list(current_search_client.indices.get_alias('acq_invoices').keys())[0])
+
+# reindex order lines in worker
+from rero_invenio_base.modules.tasks import run_on_worker
+from rero_invenio_base.modules.utils import chunk
+from rero_ils.modules.acquisition.acq_order_lines.api import AcqOrderLinesSearch
+
+code = '''
+def reindex(_ids):
+    from rero_ils.modules.acquisition.acq_order_lines.api import AcqOrderLine
+    n = 0
+    errors = []
+    for _id in _ids:
+        try:
+            doc = AcqOrderLine.get_record(_id)
+            doc.reindex()
+            n += 1
+        except Exception as e:
+            print('error', e)
+            errors.append(_id)
+    return (n, errors)
+'''
+parallel = 6
+count = 0
+query = AcqOrderLinesSearch()
+ids = [hit.meta.id for hit in query.source().scan()]
+for c in chunk([str(val) for val in ids], len(ids) // parallel):
+    count += 1
+    res = run_on_worker.delay(code, 'reindex', c)
+    print('order lines', count, len(c), res)
+
+# fix data
+def remove_recept_lines(pid):
+    rec = AcqReceipt.get_record_by_pid(pid)
+    for l in rec.get_receipt_lines():
+        if not l.order_line:
+            with mock.patch("rero_ils.modules.acquisition.acq_receipt_lines.api.AcqReceiptLine.can_delete", [True, '']):
+                l.delete(dbcommit=True)
+                current_search_client.delete_by_query(q=f'pid:{l.pid}', index="acq_receipt_lines", body={})
+pids = [
+   '11',
+   '1218',
+    '1457',
+    '1644',
+    '45',
+    '616',
+    '676',
+    '770',
+    '780',
+    '940'
+]
+for pid in pids:
+    print(f'process: {pid}', end='\r')
+    remove_recept_lines(pid)
+
+code = '''
+def reindex(_ids):
+    from rero_ils.modules.acquisition.receipts.api import AcqReceipt
+    n = 0
+    errors = []
+    for _id in _ids:
+        try:
+            doc = AcqReceipt.get_record(_id)
+            doc.reindex()
+            n += 1
+        except Exception as e:
+            print('error', e)
+            errors.append(_id)
+    return (n, errors)
+'''
+parallel = 6
+count = 0
+query = AcqReceiptsSearch()
+ids = [hit.meta.id for hit in query.source().scan()]
+for c in chunk([str(val) for val in ids], len(ids) // parallel):
+    count += 1
+    res = run_on_worker.delay(code, 'reindex', c)
+    print('receipts', count, len(c), res)
+
 ```
 Recreate indices
 
