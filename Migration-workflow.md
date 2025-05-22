@@ -16,7 +16,7 @@ poetry run invenio rero es index update-mapping
 ### Acquisitions
 
 ```python
-import mock
+mport mock
 from invenio_db import db
 
 from rero_ils.modules.acquisition.acq_order_lines.api import AcqOrderLine
@@ -24,15 +24,8 @@ from rero_ils.modules.acquisition.acq_orders.api import AcqOrder
 from rero_ils.modules.acquisition.acq_orders.models import AcqOrderStatus
 from rero_ils.modules.acquisition.acq_receipts.api import AcqReceipt
 
-
-def validate(cls):
-    ids = cls.get_all_ids()
-    for _id in ids:
-        cls.get_record(_id).validate()
-
-
-def migrate(cls, fields=[], reindex=True):
-    print('total:', cls.count())
+def migrate(cls, fields=[]):
+    total = cls.count()
     ids = cls.get_all_ids()
     n = 1
     for idx, _id in enumerate(ids, 1):
@@ -44,34 +37,49 @@ def migrate(cls, fields=[], reindex=True):
                 changed = True
         if changed:
             rec.commit()
-            if reindex:
-                try:
-                    rec.reindex()
-                except:
-                    print(f"cannot index: {_id}")
             n += 1
         if n % 100 == 0:
            db.session.commit()
-        print(f'{idx}', end='\r')
+        print(f'{idx}/{total}', end='\r')
     db.session.commit()
     print(f'{n} records changed')
 
-# TODO: check reindex sequences
+def migrate_order(cls, fields=[]):
+    total = cls.count()
+    ids = cls.get_all_ids()
+    n = 1
+    for idx, _id in enumerate(ids, 1):
+        rec = cls.get_record(_id)
+        for field in fields:
+            if rec.get(field):
+                del rec[field]
+        try:
+            line = next(rec.get_order_lines())
+            if line.get('order_date'):
+                rec['order_date'] = line['order_date']
+        except StopIteration:
+            pass
+        rec.commit()
+        n += 1
+        if n % 100 == 0:
+           db.session.commit()
+        print(f'{idx}/{total}', end='\r')
+    db.session.commit()
+    print(f'{n} records changed')
+
+migrate_order(AcqOrder, ['type'])
+
 with mock.patch(
     "rero_ils.modules.acquisition.acq_orders.api.AcqOrder.get_status_by_pid",
     mock.MagicMock(return_value=AcqOrderStatus.ORDERED),
 ):
     migrate(AcqOrderLine, ['exchange_rate', 'order_date', 'receipt_date'])
-    # validate(AcqOrderLine)
 
 with mock.patch(
     "rero_ils.modules.acquisition.acq_orders.api.AcqOrder.get_status_by_pid",
     mock.MagicMock(return_value=AcqOrderStatus.ORDERED),
 ):
     migrate(AcqReceipt, ['exchange_rate'])
-    # validate(AcqReceipt)
-# TODO: copy the order_date from the order lines
-migrate(AcqOrder, ['type'])
 
 # remove unused es index
 from invenio_search import current_search, current_search_client
