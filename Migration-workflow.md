@@ -112,20 +112,42 @@ Needed because of `call_number.raw`: https://github.com/rero/rero-ils/commit/25b
 ### anonymize recipients' field in operation_logs
 
 ```python
-from rero_ils.modules.operation_logs.api import OperationLog, OperationLogsSearch
+# from rero_ils.modules.operation_logs.api import OperationLog, OperationLogsSearch
 
-query = OperationLogsSearch()\
-    .filter("term", record__type="notif")\
-    .filter("term", loan__patron__name="anonymized")
+# query = OperationLogsSearch()\
+#     .filter("term", record__type="notif")\
+#     .filter("term", loan__patron__name="anonymized")
 
-print(f"Found {query.count()} logs to anonymize")
+# print(f"Found {query.count()} logs to anonymize")
 
-ids = [hit.meta.id for hit in query.scan()]
-for id in ids:
-    if op_log := OperationLog.get_record(id):
-        if recipients := op_log["notification"].get("recipients"):
-            op_log["notification"]["recipients"] = ["anonymized"]
-            OperationLog.update(id, op_log["date"],op_log)
+# ids = [hit.meta.id for hit in query.scan()]
+# for id in ids:
+#     if op_log := OperationLog.get_record(id):
+#         if recipients := op_log["notification"].get("recipients"):
+#             op_log["notification"]["recipients"] = ["anonymized"]
+#             OperationLog.update(id, op_log["date"],op_log)
+
+from invenio_search import current_search_client
+body = {
+    'query': {
+        'bool': {
+            'filter': [ 
+                {
+                    'term': {'record.type': 'notif'}
+                },
+                { 
+                    'term': { 'loan.patron.name': 'anonymized'}
+                }
+            ]
+        }
+    },
+    "script" : {
+        "source": "ctx._source.notification.recipients = ['anonymized']",
+        "lang": "painless"
+    }
+}
+print(current_search_client.count(body=dict(query=body['query']), index='operation_logs'))
+current_search_client.update_by_query(body=body, index='operation_logs')
 ```
 
 ### EBOOKS
