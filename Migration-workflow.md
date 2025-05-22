@@ -152,6 +152,9 @@ current_search_client.update_by_query(body=body, index='operation_logs')
 
 ### EBOOKS
 #### Delete ebooks harvest schedule
+```bash
+poetry run invenio reroils scheduler enable-tasks -n harvest-vs-cantook -d -v
+```
 ```python
 from rero_ils.schedulers import current_scheduler
 
