@@ -128,26 +128,21 @@ Needed because of `call_number.raw`: https://github.com/rero/rero-ils/commit/25b
 #             OperationLog.update(id, op_log["date"],op_log)
 
 from invenio_search import current_search_client
+
+query="loan.patron.name:anonymized AND record.type:notif NOT notification.recipients:anonymized"
 body = {
-    'query': {
-        'bool': {
-            'filter': [ 
-                {
-                    'term': {'record.type': 'notif'}
-                },
-                { 
-                    'term': { 'loan.patron.name': 'anonymized'}
-                }
-            ]
-        }
-    },
-    "script" : {
+    "script": {
         "source": "ctx._source.notification.recipients = ['anonymized']",
-        "lang": "painless"
-    }
+        "lang": "painless",
+    },
 }
-print(current_search_client.count(body=dict(query=body['query']), index='operation_logs'))
-current_search_client.update_by_query(body=body, index='operation_logs')
+print(
+    current_search_client.count(q=query, index="operation_logs")
+)
+# res = current_search_client.update_by_query(body=body, index="operation_logs", q=query, conflicts='proceed', wait_for_completion=False)
+res = current_search_client.update_by_query(body=body, index="operation_logs", q=query, wait_for_completion=False)
+
+current_search_client.tasks.get(res['task'])
 ```
 
 ### EBOOKS
