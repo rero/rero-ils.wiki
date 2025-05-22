@@ -140,7 +140,7 @@ for pid in pids:
 
 code = '''
 def reindex(_ids):
-    from rero_ils.modules.acquisition.receipts.api import AcqReceipt
+    from rero_ils.modules.acquisition.acq_receipts.api import AcqReceipt
     n = 0
     errors = []
     for _id in _ids:
