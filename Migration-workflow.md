@@ -245,10 +245,37 @@ current_scheduler.remove('ebooks-harvester')
 #### Delete all old ebooks
 ```python
 import click
+
+from invenio_db import db
 from rero_ils.modules.documents.api import Document, DocumentsSearch
-from rero_ils.modules.holdings.api import Holding
+from rero_ils.modules.holdings.api import Holding, HoldingsSearch
+
+# delete all ebibliomedia holdings
+for etype in "ebibliomedia", "mv-cantook":
+    es_query = (
+        HoldingsSearch()
+        .filter("term", electronic_location__source=etype)
+        .filter('term', holdings_type="electronic")
+    )
+    count = es_query.count()
+    res = '???'
+    res = es_query.delete()
+    click.secho(f"Delete Holdings in ES {count} {etype} {res}")
+    HoldingsSearch.flush_and_refresh()
+
+    db_query = (
+        Holding.model_cls.query
+        .filter(Holding.model_cls.json['holdings_type'].as_string() == etype)
+        .filter(Holding.model_cls.json['electronic_location'][0]['source'].as_string() == 'ebibliomedia')
+    )
+    count = db_query.count()
+    res = '???'
+    res = db_query.delete(synchronize_session=False)
+    db.session.commit()
+    click.secho(f"Delete Holdings in DB {count} {etype} {res}")
 
 
+# delete all ebibliomedia documents
 query = DocumentsSearch().filter("term", identifiedBy__source="cantook")
 print(f"Cantook found: {query.count()}")
 
@@ -257,18 +284,17 @@ count = len(pids)
 for idx, pid in enumerate(pids, 1):
     if doc := Document.get_record_by_pid(pid):
         try:
-            hold_pids = list(Holding.get_holdings_pid_by_document_pid(pid))
-            click.echo(f"{idx:>10}/{count} doc:{pid} holdings:{len(hold_pids)}")
-            for hold_pid in hold_pids:
-                if hold := Holding.get_record_by_pid(hold_pid):
-                    click.echo(f'{" ":<16} hold:{hold.pid} DELETE')
-                    hold.delete(dbcommit=True, delindex=True)
             doc["harvested"] = False
-            doc.delete(dbcommit=True, delindex=True)
+            doc.delete(dbcommit=False, delindex=True)
+            click.secho(f"{idx:>10}/{count} doc:{pid} DELETE")
         except Exception as err:
-            click.secho(f"{idx:>10}/{count} doc:{pid} ERROR: {err}", fg='red')
+            reasons_not_to_delete = doc.reasons_not_to_delete()
+            click.secho(f"{idx:>10}/{count} doc:{pid} {reasons_not_to_delete} ERROR: {err}", fg='red')
     else:
         click.secho(f"{idx:>10}/{count} doc:{pid} DOCUMENT NOT FOUND!", fg='yellow')
+    if idx % 1000 == 0:
+        click.secho(f"{idx:>10}/{count} COMMIT", fg='blue')
+        db.session.commit()
 ```
 
 #### INIT API config and harvest new ebooks
