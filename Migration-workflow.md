@@ -56,6 +56,7 @@ def migrate(cls, fields=[], reindex=True):
     db.session.commit()
     print(f'{n} records changed')
 
+# TODO: check reindex sequences
 with mock.patch(
     "rero_ils.modules.acquisition.acq_orders.api.AcqOrder.get_status_by_pid",
     mock.MagicMock(return_value=AcqOrderStatus.ORDERED),
@@ -69,7 +70,7 @@ with mock.patch(
 ):
     migrate(AcqReceipt, ['exchange_rate'])
     # validate(AcqReceipt)
-
+# TODO: copy the order_date from the order lines
 migrate(AcqOrder, ['type'])
 
 # remove unused es index
