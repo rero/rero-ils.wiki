@@ -265,8 +265,8 @@ for etype in "ebibliomedia", "mv-cantook":
 
     db_query = (
         Holding.model_cls.query
-        .filter(Holding.model_cls.json['holdings_type'].as_string() == etype)
-        .filter(Holding.model_cls.json['electronic_location'][0]['source'].as_string() == 'ebibliomedia')
+        .filter(Holding.model_cls.json['electronic_location'][0]['source'].as_string() == etype)
+        .filter(Holding.model_cls.json['holdings_type'].as_string() == "electronic")
     )
     count = db_query.count()
     res = '???'
