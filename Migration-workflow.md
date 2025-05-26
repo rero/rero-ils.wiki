@@ -4,6 +4,7 @@
 
 ### copy static files
 ```bash
+docker-compose exec -u root web-ui bash -c "rm -fr /invenio/instance/static/*"
 docker-compose exec -u root web-ui bash -c "cp -r /invenio/var/instance/static/* /invenio/instance/static/."
 ```
 
