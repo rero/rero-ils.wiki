@@ -295,6 +295,7 @@ for idx, pid in enumerate(pids, 1):
     if idx % 1000 == 0:
         click.secho(f"{idx:>10}/{count} COMMIT", fg='blue')
         db.session.commit()
+db.session.commit()
 ```
 
 #### INIT API config and harvest new ebooks
