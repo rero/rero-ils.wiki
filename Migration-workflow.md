@@ -12,6 +12,51 @@ docker-compose exec -u root web-ui bash -c "cp -r /invenio/var/instance/static/*
 poetry run invenio alembic upgrade
 poetry run invenio rero es index update-mapping
 ```
+### anonymize recipients' field in operation_logs
+
+```python
+# from rero_ils.modules.operation_logs.api import OperationLog, OperationLogsSearch
+
+# query = OperationLogsSearch()\
+#     .filter("term", record__type="notif")\
+#     .filter("term", loan__patron__name="anonymized")
+
+# print(f"Found {query.count()} logs to anonymize")
+
+# ids = [hit.meta.id for hit in query.scan()]
+# for id in ids:
+#     if op_log := OperationLog.get_record(id):
+#         if recipients := op_log["notification"].get("recipients"):
+#             op_log["notification"]["recipients"] = ["anonymized"]
+#             OperationLog.update(id, op_log["date"],op_log)
+
+from invenio_search import current_search_client
+
+query="loan.patron.name:anonymized AND record.type:notif NOT notification.recipients:anonymized"
+body = {
+    "script": {
+        "source": "ctx._source.notification.recipients = ['anonymized']",
+        "lang": "painless",
+    },
+}
+print(
+    current_search_client.count(q=query, index="operation_logs")
+)
+# res = current_search_client.update_by_query(body=body, index="operation_logs", q=query, conflicts='proceed', wait_for_completion=False)
+res = current_search_client.update_by_query(body=body, index="operation_logs", q=query, wait_for_completion=False)
+
+current_search_client.tasks.get(res['task'])
+```
+
+### Reindex ALL documents
+
+```bash
+index_name=`poetry run invenio rero es index info -i documents`
+echo $index_name
+poetry run invenio rero es index move documents $index_name documents-document-v0.0.1-20250520 -v
+poetry run invenio index delete $index_name --yes-i-know
+```
+Needed because of `call_number.raw`: https://github.com/rero/rero-ils/commit/25b114d92f872ca4b89e997b72b1316052029464
 
 ### Acquisitions
 
@@ -171,7 +216,6 @@ echo $index_name
 poetry run invenio rero es index move acq_orders $index_name acq_orders-acq_order-v0.0.1-20250520 -v
 poetry run invenio index delete $index_name --yes-i-know
 
-
 index_name=`poetry run invenio rero es index info -i acq_order_lines`
 echo $index_name
 poetry run invenio rero es index move acq_order_lines $index_name acq_order_lines-acq_order_line-v0.0.1-20250520 -v
@@ -181,54 +225,6 @@ index_name=`poetry run invenio rero es index info -i acq_receipts`
 echo $index_name
 poetry run invenio rero es index move acq_receipts $index_name acq_receipts-acq_receipt-v0.0.1-20250520 -v
 poetry run invenio index delete $index_name --yes-i-know
-```
-
-
-### Reindex ALL documents
-
-```bash
-index_name=`poetry run invenio rero es index info -i documents`
-echo $index_name
-poetry run invenio rero es index move documents $index_name documents-document-v0.0.1-20250520 -v
-poetry run invenio index delete $index_name --yes-i-know
-```
-
-Needed because of `call_number.raw`: https://github.com/rero/rero-ils/commit/25b114d92f872ca4b89e997b72b1316052029464
-
-### anonymize recipients' field in operation_logs
-
-```python
-# from rero_ils.modules.operation_logs.api import OperationLog, OperationLogsSearch
-
-# query = OperationLogsSearch()\
-#     .filter("term", record__type="notif")\
-#     .filter("term", loan__patron__name="anonymized")
-
-# print(f"Found {query.count()} logs to anonymize")
-
-# ids = [hit.meta.id for hit in query.scan()]
-# for id in ids:
-#     if op_log := OperationLog.get_record(id):
-#         if recipients := op_log["notification"].get("recipients"):
-#             op_log["notification"]["recipients"] = ["anonymized"]
-#             OperationLog.update(id, op_log["date"],op_log)
-
-from invenio_search import current_search_client
-
-query="loan.patron.name:anonymized AND record.type:notif NOT notification.recipients:anonymized"
-body = {
-    "script": {
-        "source": "ctx._source.notification.recipients = ['anonymized']",
-        "lang": "painless",
-    },
-}
-print(
-    current_search_client.count(q=query, index="operation_logs")
-)
-# res = current_search_client.update_by_query(body=body, index="operation_logs", q=query, conflicts='proceed', wait_for_completion=False)
-res = current_search_client.update_by_query(body=body, index="operation_logs", q=query, wait_for_completion=False)
-
-current_search_client.tasks.get(res['task'])
 ```
 
 ### EBOOKS
@@ -285,7 +281,6 @@ for etype in "ebibliomedia", "mv-cantook":
     res = db_query.delete(synchronize_session=False)
     db.session.commit()
     click.echo(f"Delete Holdings in DB {count} {etype} {res}")
-
 
 # delete all ebibliomedia documents
 query = DocumentsSearch().filter("term", identifiedBy__source="cantook")
