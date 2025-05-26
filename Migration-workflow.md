@@ -247,6 +247,7 @@ current_scheduler.remove('ebooks-harvester')
 import click
 
 from invenio_db import db
+from invenio_pidstore.models import PersistentIdentifier
 from rero_ils.modules.documents.api import Document, DocumentsSearch
 from rero_ils.modules.holdings.api import Holding, HoldingsSearch
 
@@ -258,10 +259,22 @@ for etype in "ebibliomedia", "mv-cantook":
         .filter('term', holdings_type="electronic")
     )
     count = es_query.count()
-    res = '???'
+    pids = [hit.pid for hit in es_query]
     res = es_query.delete()
     click.secho(f"Delete Holdings in ES {count} {etype} {res}")
     HoldingsSearch.flush_and_refresh()
+
+
+    count = len(pids)
+    click.secho(f"Delete Holdings pid's in PidStore {count}")
+    for idx, pid in enumerate(pids, 1):
+        identifier = PersistentIdentifier.get('hold', pid)
+        print(f"{idx:>10}/{count} delete: {identifier}")
+        db.session.delete(identifier)
+        if idx % 1000 == 0:
+            click.secho(f"{idx:>10}/{count} COMMIT", fg='blue')
+            db.session.commit()
+    db.session.commit()
 
     db_query = (
         Holding.model_cls.query
@@ -269,10 +282,9 @@ for etype in "ebibliomedia", "mv-cantook":
         .filter(Holding.model_cls.json['holdings_type'].as_string() == "electronic")
     )
     count = db_query.count()
-    res = '???'
     res = db_query.delete(synchronize_session=False)
     db.session.commit()
-    click.secho(f"Delete Holdings in DB {count} {etype} {res}")
+    click.echo(f"Delete Holdings in DB {count} {etype} {res}")
 
 
 # delete all ebibliomedia documents
@@ -286,7 +298,7 @@ for idx, pid in enumerate(pids, 1):
         try:
             doc["harvested"] = False
             doc.delete(dbcommit=False, delindex=True)
-            click.secho(f"{idx:>10}/{count} doc:{pid} DELETE")
+            print(f"{idx:>10}/{count} doc:{pid} DELETE", end="\r")
         except Exception as err:
             reasons_not_to_delete = doc.reasons_not_to_delete()
             click.secho(f"{idx:>10}/{count} doc:{pid} {reasons_not_to_delete} ERROR: {err}", fg='red')
