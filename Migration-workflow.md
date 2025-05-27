@@ -313,7 +313,7 @@ poetry run invenio reroils api-harvester init-config ./data/apisources.yml
 for NAME in "VS-CANTOOK" "NJ-CANTOOK"
 do
   poetry run invenio reroils api-harvester set-last-run ${NAME} -d 1900-01-01
-  poetry run invenio reroils api-harvester harvest -n ${NAME}
+  poetry run invenio reroils api-harvester harvest -n ${NAME} -v
 done
 poetry run invenio reroils scheduler enable-tasks -n harvest-vs-cantook -v
 poetry run invenio reroils scheduler enable-tasks -n harvest-nj-cantook -v
