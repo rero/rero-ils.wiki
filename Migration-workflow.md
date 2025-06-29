@@ -1,6 +1,6 @@
 # Migration workflow steps
 
-## `v1.24.1` --> `v1.25.0` (in progress)
+## `v1.24.1` --> `v1.25.0`
 
 ### copy static files
 ```bash
