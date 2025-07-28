@@ -1,25 +1,25 @@
 # Restore test
-###Index:
+### Index:
 ```bash
 poetry run invenio rero es snapshot list dockerprod1 |grep daily
 poetry run invenio rero es snapshot restore dockerprod1 XXXXXX
 ```
 
-###Files [ubuntu@10.247.0.100](mailto:ubuntu@10.247.0.100)
+### Files [ubuntu@10.247.0.100](mailto:ubuntu@10.247.0.100)
 ```bash
 rsync -avr --delete /network/nfs/files_prod/ /network/nfs/files/  --exclude=lost+found/
 chown -R ubuntu:ubuntu /network/nfs/files/*
 ```
 
-###DB barnabe
+### DB barnabe
 /rero/scripts/backup/refresh_db_from_avensen_to_data_dir.sh
 
-###Corrections
+### Corrections
 ```bash
 poetry run /network/nfs/data_ils/ils/scripts/correct_mef.py reroils utils correct-wrong-pids -t notif -v -c
 ```
 
-###Messages
+### Messages
 ```bash
 poetry run invenio reroils messages set footer info `date +'%d-%m-%Y'`
 ```
