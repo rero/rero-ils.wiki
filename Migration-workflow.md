@@ -26,6 +26,24 @@ poetry run invenio reroils messages set footer info `date +'%d-%m-%Y'`
 
 # Migration workflow steps
 
+## `v1.25.0` --> `v1.26.0`
+
+### copy static files
+```bash
+docker-compose exec -u root web-ui bash -c "rm -fr /invenio/instance/static/*"
+docker-compose exec -u root web-ui bash -c "cp -r /invenio/var/instance/static/* /invenio/instance/static/."
+```
+
+### correct docker scripts
+change `poetry` -> `uv`
+change `rero_ils.schedulers.RedisScheduler` -> `rero_ils.schedulers.DatabaseScheduler`
+
+### correct invenio constants
+```
+INVENIO_APP_ALLOWED_HOSTS: None -> INVENIO_TRUSTED_HOSTS: '["_", "localhost", "10.240.0.100", "bib.rero.ch"]'
+```
+
+
 ## `v1.24.1` --> `v1.25.0`
 
 ### copy static files
