@@ -43,6 +43,9 @@ change `rero_ils.schedulers.RedisScheduler` -> `rero_ils.schedulers.DatabaseSche
 INVENIO_APP_ALLOWED_HOSTS: None -> INVENIO_TRUSTED_HOSTS: '["_", "localhost", "10.240.0.100", "bib.rero.ch"]'
 ```
 
+### Update nginx server config
+
+To allow PDF preview: https://github.com/rero/rero-ils/pull/3933/files
 
 ## `v1.24.1` --> `v1.25.0`
 
