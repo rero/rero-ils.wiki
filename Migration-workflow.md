@@ -47,6 +47,10 @@ INVENIO_APP_ALLOWED_HOSTS: None -> INVENIO_TRUSTED_HOSTS: '["_", "localhost", "1
 
 To allow PDF preview: https://github.com/rero/rero-ils/pull/3933/files
 
+### Rename environment variables
+
+According to this PR: https://github.com/rero/rero-ils/pull/3940
+
 ## `v1.24.1` --> `v1.25.0`
 
 ### copy static files
