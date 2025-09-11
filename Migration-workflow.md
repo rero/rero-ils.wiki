@@ -51,6 +51,12 @@ To allow PDF preview: https://github.com/rero/rero-ils/pull/3933/files
 
 According to this PR: https://github.com/rero/rero-ils/pull/3940
 
+### Alembic
+```bash
+poetry run invenio alembic upgrade
+poetry run invenio rero es index update-mapping
+```
+
 ## `v1.24.1` --> `v1.25.0`
 
 ### copy static files
