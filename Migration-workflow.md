@@ -50,6 +50,7 @@ To allow PDF preview: https://github.com/rero/rero-ils/pull/3933/files
 ### Rename environment variables
 
 According to this PR: https://github.com/rero/rero-ils/pull/3940
+RERO_IMPORT_CACHE >> RERO_ILS_IMPORT_CACHE
 
 ### Alembic
 ```bash
