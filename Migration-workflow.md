@@ -25,6 +25,34 @@ poetry run invenio reroils messages set footer info `date +'%d-%m-%Y'`
 ```
 
 # Migration workflow steps
+## `v1.26.0` --> `next`
+
+### Reindex documents and migrate the holdings field
+
+```bash
+uv run invenio reroils index update_mapping
+uv run invenio reroils index create_index -b rero_ils/modules/documents/mappings/v7/documents/document-v0.0.1.json 
+documents-document-v0.0.1-20251007
+```
+execute on the es browser extension
+```
+POST /_reindex
+{
+  "source": {
+    "index": "documents"
+  },
+  "dest": {
+    "index": "documents-document-v0.0.1-20251007"
+  },
+  "script": {
+    "source": "ctx._source.nested_holdings = ctx._source.holdings"
+  }
+}
+```
+once it is finished (some minutes)
+```bash
+uv run run invenio rero es index switch documents-document-v0.0.1-20250520 documents-document-v0.0.1-20251007
+```
 
 ## `v1.25.0` --> `v1.26.0`
 
