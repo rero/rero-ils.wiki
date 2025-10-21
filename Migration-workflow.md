@@ -25,7 +25,67 @@ poetry run invenio reroils messages set footer info `date +'%d-%m-%Y'`
 ```
 
 # Migration workflow steps
-## `v1.26.0` --> `next`
+
+## `v1.25.0` --> `v1.26.0`
+
+### copy static files
+```bash
+docker-compose exec -u root web-ui bash -c "rm -fr /invenio/instance/static/*"
+docker-compose exec -u root web-ui bash -c "cp -r /invenio/var/instance/static/* /invenio/instance/static/."
+```
+
+### correct docker scripts
+change `poetry` -> `uv`
+change `rero_ils.schedulers.RedisScheduler` -> `rero_ils.schedulers.DatabaseScheduler`
+
+### correct invenio constants
+```
+INVENIO_APP_ALLOWED_HOSTS: None -> INVENIO_TRUSTED_HOSTS: '["_", "localhost", "10.240.0.100", "bib.rero.ch"]'
+```
+
+### Update nginx server config
+
+To allow PDF preview: https://github.com/rero/rero-ils/pull/3933/files
+
+### Rename environment variables
+
+According to this PR: https://github.com/rero/rero-ils/pull/3940
+RERO_IMPORT_CACHE >> RERO_ILS_IMPORT_CACHE
+
+### Update notification operation logs with reminder_counter
+
+```python
+from elasticsearch_dsl import Q
+from invenio_search.api import RecordsSearch
+
+from rero_ils.modules.notifications.api import Notification
+from rero_ils.modules.notifications.logs.api import NotificationOperationLog
+from rero_ils.modules.operation_logs.api import OperationLogsSearch
+
+query = (
+    RecordsSearch(index=NotificationOperationLog.index_name)
+    .filter("term", notification__type="overdue")
+    .filter("bool", must_not=[Q("exists", field="notification.reminder_counter")])
+)
+pids = [hit.pid for hit in query.source("pid").scan()]
+print(f"Upgrade notif operation logs :: {len(pids)}")
+errors = 0
+for idx, pid in enumerate(pids, 1):
+    record = NotificationOperationLog.get_record(pid)
+    notification_pid = record["record"]["value"]
+    if notification := Notification.get_record_by_pid(notification_pid):
+        try:
+            record["notification"]["reminder_counter"] = notification["context"].get("reminder_counter")
+            NotificationOperationLog.update(pid, record["date"], record)
+        except Exception as err:
+            print(f"{idx:<10} {pid} {err}")
+            errors += 1
+    else:
+        print(f"{idx:<10} {pid} notig not found {notification_pid}")
+        errors += 1
+OperationLogsSearch.flush_and_refresh()
+print(f"Changed: {idx} Errors: {errors}")
+```
 
 ### Reindex documents and migrate the holdings field
 
@@ -53,32 +113,6 @@ once it is finished (some minutes)
 ```bash
 uv run run invenio rero es index switch documents-document-v0.0.1-20250520 documents-document-v0.0.1-20251007
 ```
-
-## `v1.25.0` --> `v1.26.0`
-
-### copy static files
-```bash
-docker-compose exec -u root web-ui bash -c "rm -fr /invenio/instance/static/*"
-docker-compose exec -u root web-ui bash -c "cp -r /invenio/var/instance/static/* /invenio/instance/static/."
-```
-
-### correct docker scripts
-change `poetry` -> `uv`
-change `rero_ils.schedulers.RedisScheduler` -> `rero_ils.schedulers.DatabaseScheduler`
-
-### correct invenio constants
-```
-INVENIO_APP_ALLOWED_HOSTS: None -> INVENIO_TRUSTED_HOSTS: '["_", "localhost", "10.240.0.100", "bib.rero.ch"]'
-```
-
-### Update nginx server config
-
-To allow PDF preview: https://github.com/rero/rero-ils/pull/3933/files
-
-### Rename environment variables
-
-According to this PR: https://github.com/rero/rero-ils/pull/3940
-RERO_IMPORT_CACHE >> RERO_ILS_IMPORT_CACHE
 
 ### Alembic
 ```bash
