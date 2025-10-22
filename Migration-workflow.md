@@ -81,7 +81,7 @@ for idx, pid in enumerate(pids, 1):
             print(f"{idx:<10} {pid} {err}")
             errors += 1
     else:
-        print(f"{idx:<10} {pid} notig not found {notification_pid}")
+        print(f"{idx:<10} {pid} notif not found {notification_pid}")
         errors += 1
 OperationLogsSearch.flush_and_refresh()
 print(f"Changed: {idx} Errors: {errors}")
