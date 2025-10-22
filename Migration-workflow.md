@@ -63,7 +63,7 @@ from rero_ils.modules.notifications.logs.api import NotificationOperationLog
 from rero_ils.modules.operation_logs.api import OperationLogsSearch
 
 query = (
-    RecordsSearch(index=NotificationOperationLog.index_name)
+    OperationLogsSearch()
     .filter("term", notification__type="overdue")
     .filter("bool", must_not=[Q("exists", field="notification.reminder_counter")])
 )
