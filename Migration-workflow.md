@@ -26,6 +26,9 @@ poetry run invenio reroils messages set footer info `date +'%d-%m-%Y'`
 
 # Migration workflow steps
 
+## `v1.26.0` --> Next
+Items must be reindexed after adding fields to the mapping.
+
 ## `v1.25.0` --> `v1.26.0`
 
 ### copy static files
