@@ -57,6 +57,8 @@ RERO_IMPORT_CACHE >> RERO_ILS_IMPORT_CACHE
 
 ### Add reminder_counter to existing notif operation_logs
 
+TODO: update the mapping of all operation log indices.
+
 ```python
 from elasticsearch_dsl import Q
 from invenio_search.api import RecordsSearch
