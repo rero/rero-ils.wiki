@@ -57,7 +57,7 @@ RERO_IMPORT_CACHE >> RERO_ILS_IMPORT_CACHE
 
 ### Add reminder_counter to existing notif operation_logs
 
-TODO: update the mapping of all operation log indices.
+#### Update the mapping of all operation log indices.
 
 ```python
 from invenio_search import current_search_client
@@ -68,6 +68,8 @@ for op_index in current_search_client.indices.get_alias('operation_logs').keys()
     print(f'Updating mapping for index: {op_index}')
     current_search_client.indices.put_mapping(mapping, op_index)
 ```
+
+#### Populate the reminder counter
 
 ```python
 from elasticsearch_dsl import Q
