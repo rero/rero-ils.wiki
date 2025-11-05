@@ -31,6 +31,13 @@ Items must be reindexed after adding fields to the mapping.
 
 ## `v1.25.0` --> `v1.26.0`
 
+
+### Alembic
+```bash
+poetry run invenio alembic upgrade
+poetry run invenio rero es index update-mapping
+```
+
 ### copy static files
 ```bash
 docker-compose exec -u root web-ui bash -c "rm -fr /invenio/instance/static/*"
@@ -134,11 +141,6 @@ uv run invenio rero es index switch $index_name documents-document-v0.0.1-202510
 uv run invenio index delete $index_name --yes-i-know
 ```
 
-### Alembic
-```bash
-poetry run invenio alembic upgrade
-poetry run invenio rero es index update-mapping
-```
 
 ## `v1.24.1` --> `v1.25.0`
 
