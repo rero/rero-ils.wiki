@@ -108,7 +108,7 @@ print(f"Changed: {idx} Errors: {errors}")
 
 ```bash
 uv run invenio reroils index update_mapping
-uv run invenio reroils index create_index -b rero_ils/modules/documents/mappings/v7/documents/document-v0.0.1.json 
+uv run invenio index create -b rero_ils/modules/documents/mappings/v7/documents/document-v0.0.1.json 
 documents-document-v0.0.1-20251007
 ```
 execute on the es browser extension
