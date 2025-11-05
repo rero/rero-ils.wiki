@@ -93,12 +93,14 @@ query = (
     .filter("bool", must_not=[Q("exists", field="notification.reminder_counter")])
 )
 pids = [hit.pid for hit in query.source("pid").scan()]
-print(f"Upgrade notif operation logs :: {len(pids)}")
+total = len(pids)
+print(f"Upgrade notif operation logs :: {total}")
 errors = 0
 for idx, pid in enumerate(pids, 1):
     record = NotificationOperationLog.get_record(pid)
     notification_pid = record["record"]["value"]
     if notification := Notification.get_record_by_pid(notification_pid):
+        print(f"{idx}/{total}, {pid}", end="\r")
         try:
             record["notification"]["reminder_counter"] = notification["context"].get("reminder_counter")
             NotificationOperationLog.update(pid, record["date"], record)
