@@ -128,7 +128,10 @@ POST /_reindex
 ```
 once it is finished (some minutes)
 ```bash
-uv run run invenio rero es index switch documents-document-v0.0.1-20250520 documents-document-v0.0.1-20251007
+index_name=`uv run invenio rero es index info -i documents`
+echo $index_name
+uv run invenio rero es index switch $index_name documents-document-v0.0.1-20251007
+uv run invenio index delete $index_name --yes-i-know
 ```
 
 ### Alembic
