@@ -52,6 +52,7 @@ change `rero_ils.schedulers.RedisScheduler` -> `rero_ils.schedulers.DatabaseSche
 ### correct invenio constants
 ```
 INVENIO_APP_ALLOWED_HOSTS: None -> INVENIO_TRUSTED_HOSTS: '["_", "localhost", "10.240.0.100", "bib.rero.ch"]'
+CELERY_BEAT_DBURI
 ```
 
 ### Update nginx server config
