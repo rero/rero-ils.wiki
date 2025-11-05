@@ -39,12 +39,6 @@ uv run invenio alembic upgrade
 uv run invenio rero es index update-mapping
 ```
 
-### copy static files
-```bash
-docker-compose exec -u root web-ui bash -c "rm -fr /invenio/instance/static/*"
-docker-compose exec -u root web-ui bash -c "cp -r /invenio/var/instance/static/* /invenio/instance/static/."
-```
-
 ### correct docker scripts
 change `poetry` -> `uv`
 change `rero_ils.schedulers.RedisScheduler` -> `rero_ils.schedulers.DatabaseScheduler`
@@ -78,7 +72,7 @@ for op_index in current_search_client.indices.get_alias('operation_logs').keys()
     current_search_client.indices.put_mapping(mapping, op_index)
 ```
 
-#### Populate the reminder counter
+#### Populate the reminder counter (7h)
 
 ```python
 from elasticsearch_dsl import Q
@@ -122,7 +116,7 @@ uv run invenio reroils index update_mapping
 uv run invenio index create -b rero_ils/modules/documents/mappings/v7/documents/document-v0.0.1.json 
 documents-document-v0.0.1-20251007
 ```
-execute on the es browser extension
+execute on the es browser extension (40')
 ```
 POST /_reindex
 {
