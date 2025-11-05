@@ -34,8 +34,9 @@ Items must be reindexed after adding fields to the mapping.
 
 ### Alembic
 ```bash
-poetry run invenio alembic upgrade
-poetry run invenio rero es index update-mapping
+uv run invenio alembic stamp 428b919be0ea
+uv run invenio alembic upgrade
+uv run invenio rero es index update-mapping
 ```
 
 ### copy static files
