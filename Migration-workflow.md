@@ -27,7 +27,23 @@ poetry run invenio reroils messages set footer info `date +'%d-%m-%Y'`
 # Migration workflow steps
 
 ## `v1.26.0` --> Next
-Items must be reindexed after adding fields to the mapping.
+
+### Holdings: remove patterns for irregular frequencies
+
+```python
+from rero_ils.modules.holdings.api import Holding, HoldingsSearch
+
+query = HoldingsSearch().filter("term", patterns__frequency="rdafr:1016").source(False)
+uuids = [hit.meta.id for hit in query.scan()]
+for idx, uuid in enumerate(uuids, 1):
+    record = Holding.get_record(uuid)
+    record.pop("patterns", None)
+    record.update(record, dbcommit=True, commit=True, reindex=True)
+```
+
+### Reindex all items
+
+Reindex all items due to new fields in mapping
 
 ## `v1.25.0` --> `v1.26.0`
 
