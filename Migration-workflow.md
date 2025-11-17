@@ -28,7 +28,7 @@ poetry run invenio reroils messages set footer info `date +'%d-%m-%Y'`
 
 ## `v1.26.0` --> Next
 
-### Holdings: remove patterns for irregular frequencies
+### Holdings: remove patterns for irregular frequencies (https://github.com/rero/rero-ils/pull/3983)
 
 ```python
 from rero_ils.modules.holdings.api import Holding, HoldingsSearch
