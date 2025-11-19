@@ -44,7 +44,6 @@ for idx, uuid in enumerate(uuids, 1):
 ### Reindex
 
 - Reindex all items due to new fields in mapping
-- Reindex all holdings due to new fields in mapping
 
 ## `v1.25.0` --> `v1.26.0`
 
