@@ -1,8 +1,8 @@
 # Restore test
 ### Index:
 ```bash
-poetry run invenio rero es snapshot list dockerprod1 |grep daily
-poetry run invenio rero es snapshot restore dockerprod1 XXXXXX
+uv run invenio rero es snapshot list dockerprod1 |grep daily
+uv run invenio rero es snapshot restore dockerprod1 XXXXXX
 ```
 
 ### Files [ubuntu@10.247.0.100](mailto:ubuntu@10.247.0.100)
@@ -16,12 +16,12 @@ chown -R ubuntu:ubuntu /network/nfs/files/*
 
 ### Corrections
 ```bash
-poetry run /network/nfs/data_ils/ils/scripts/correct_mef.py reroils utils correct-wrong-pids -t notif -v -c
+uv run /network/nfs/data_ils/ils/scripts/correct_mef.py reroils utils correct-wrong-pids -t notif -v -c
 ```
 
 ### Messages
 ```bash
-poetry run invenio reroils messages set footer info `date +'%d-%m-%Y'`
+uv run invenio reroils messages set footer info `date +'%d-%m-%Y'`
 ```
 
 # Migration workflow steps
