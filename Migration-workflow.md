@@ -19,6 +19,11 @@ chown -R ubuntu:ubuntu /network/nfs/files/*
 uv run /network/nfs/data_ils/ils/scripts/correct_mef.py reroils utils correct-wrong-pids -t notif -v -c
 ```
 
+### Restart Scheduler
+```bash
+docker compose up -d
+```
+
 ### Messages
 ```bash
 uv run invenio reroils messages set footer info `date +'%d-%m-%Y'`
