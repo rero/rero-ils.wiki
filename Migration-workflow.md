@@ -31,7 +31,13 @@ uv run invenio reroils messages set footer info `date +'%d-%m-%Y'`
 
 # Migration workflow steps
 
-## `v1.26.0` --> Next
+## `v1.27.0` --> `v1.28.0`
+
+### Reindex
+
+- All items of type "issue" to add claims.counter=0
+
+## `v1.26.0` --> `v1.27.0`
 
 ### Holdings: remove patterns for irregular frequencies https://github.com/rero/rero-ils/pull/3983
 
