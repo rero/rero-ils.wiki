@@ -4,37 +4,6 @@
 ### Reindex
 
 - All items of type "issue" to add claims.counter=0
-```python
-# reindex order lines in worker
-from rero_invenio_base.modules.tasks import run_on_worker
-from rero_invenio_base.modules.utils import chunk
-from rero_ils.modules.items.api import Item, ItemsSearch
-
-code = '''
-def reindex(_ids):
-    from rero_ils.modules.items.api import Item
-    n = 0
-    errors = []
-    for _id in _ids:
-        try:
-            item = Item.get_record(_id)
-            item.reindex()
-            n += 1
-        except Exception as e:
-            print('error', e)
-            errors.append(_id)
-    return (n, errors)
-'''
-parallel = 6
-count = 0
-query = ItemsSearch()
-ids = [hit.meta.id for hit in query.source().scan()]
-for c in chunk([str(val) for val in ids], len(ids) // parallel):
-    count += 1
-    res = run_on_worker.delay(code, 'reindex', c)
-    print('items', count, len(c), res)
-```
-
 
 
 ## `v1.26.0` --> `v1.27.0`
@@ -170,6 +139,36 @@ for idx, uuid in enumerate(uuids, 1):
 ### Reindex
 
 - All items due to new fields in mapping
+```python
+# reindex order lines in worker
+from rero_invenio_base.modules.tasks import run_on_worker
+from rero_invenio_base.modules.utils import chunk
+from rero_ils.modules.items.api import Item, ItemsSearch
+
+code = '''
+def reindex(_ids):
+    from rero_ils.modules.items.api import Item
+    n = 0
+    errors = []
+    for _id in _ids:
+        try:
+            item = Item.get_record(_id)
+            item.reindex()
+            n += 1
+        except Exception as e:
+            print('error', e)
+            errors.append(_id)
+    return (n, errors)
+'''
+parallel = 6
+count = 0
+query = ItemsSearch()
+ids = [hit.meta.id for hit in query.source().scan()]
+for c in chunk([str(val) for val in ids], len(ids) // parallel):
+    count += 1
+    res = run_on_worker.delay(code, 'reindex', c)
+    print('items', count, len(c), res)
+```
 
 ## `v1.25.0` --> `v1.26.0`
 
