@@ -48,9 +48,9 @@ uv run invenio rero es index update-mapping
 #### Remote Entity
 
 ```bash
-index_name=`uv run invenio rero es index info -i rement`
+index_name=`uv run invenio rero es index info -i ent | grep remote`
 echo $index_name
-uv run invenio rero es index move rement $index_name remote_entities-remote_entity-v0.0.1-20260128 -v
+uv run invenio rero es index move remote_entities $index_name remote_entities-remote_entity-v0.0.1-20260128 -v
 uv run invenio index delete $index_name --yes-i-know
 ```
 
@@ -58,15 +58,15 @@ uv run invenio index delete $index_name --yes-i-know
 ```bash
 index_name=`uv run invenio rero es index info -i notif`
 echo $index_name
-uv run invenio rero es index move notif $index_name notifications-notification-v0.0.1-20260128 -v
+uv run invenio rero es index move notifications $index_name notifications-notification-v0.0.1-20260128 -v
 uv run invenio index delete $index_name --yes-i-know
 ```
 
 #### Patrons
 ```bash
-index_name=`uv run invenio rero es index info -i ptrn`
+index_name=`uv run invenio rero es index info -i patrons`
 echo $index_name
-uv run invenio rero es index move ptrn $index_name patrons-patron-v0.0.1-20260128 -v
+uv run invenio rero es index move patrons $index_name patrons-patron-v0.0.1-20260128 -v
 uv run invenio index delete $index_name --yes-i-know
 ```
 
@@ -74,7 +74,7 @@ uv run invenio index delete $index_name --yes-i-know
 ```bash
 index_name=`uv run invenio rero es index info -i item`
 echo $index_name
-uv run invenio rero es index move item $index_name items-item-v0.0.1-20260128 -v
+uv run invenio rero es index move items $index_name items-item-v0.0.1-20260128 -v
 uv run invenio index delete $index_name --yes-i-know
 ```
 
