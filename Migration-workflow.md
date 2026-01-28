@@ -142,7 +142,7 @@ def check_status_tasks(tasks):
         if not task.get('completed'):
             total = task['task']['status']['total']
             created = task['task']['status']['created']
-            print(task['task']['description'], "%2f" % (created/total * 100))
+            print(task['task']['description'], "%.2f" % (created/total * 100), "%")
 
 # Execute one line after the other
 # Get the list of the operation logs indices
