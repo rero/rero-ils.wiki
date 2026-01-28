@@ -48,34 +48,34 @@ uv run invenio rero es index update-mapping
 #### Remote Entity
 
 ```bash
-index_name=`poetry run invenio rero es index info -i rement`
+index_name=`uv run invenio rero es index info -i rement`
 echo $index_name
-poetry run invenio rero es index move rement $index_name remote_entities-remote_entity-v0.0.1-20260128 -v
-poetry run invenio index delete $index_name --yes-i-know
+uv run invenio rero es index move rement $index_name remote_entities-remote_entity-v0.0.1-20260128 -v
+uv run invenio index delete $index_name --yes-i-know
 ```
 
 #### Notifications
 ```bash
-index_name=`poetry run invenio rero es index info -i notif`
+index_name=`uv run invenio rero es index info -i notif`
 echo $index_name
-poetry run invenio rero es index move notif $index_name notifications-notification-v0.0.1-20260128 -v
-poetry run invenio index delete $index_name --yes-i-know
+uv run invenio rero es index move notif $index_name notifications-notification-v0.0.1-20260128 -v
+uv run invenio index delete $index_name --yes-i-know
 ```
 
 #### Patrons
 ```bash
-index_name=`poetry run invenio rero es index info -i ptrn`
+index_name=`uv run invenio rero es index info -i ptrn`
 echo $index_name
-poetry run invenio rero es index move ptrn $index_name patrons-patron-v0.0.1-20260128 -v
-poetry run invenio index delete $index_name --yes-i-know
+uv run invenio rero es index move ptrn $index_name patrons-patron-v0.0.1-20260128 -v
+uv run invenio index delete $index_name --yes-i-know
 ```
 
 #### Items
 ```bash
-index_name=`poetry run invenio rero es index info -i item`
+index_name=`uv run invenio rero es index info -i item`
 echo $index_name
-poetry run invenio rero es index move item $index_name items-item-v0.0.1-20260128 -v
-poetry run invenio index delete $index_name --yes-i-know
+uv run invenio rero es index move item $index_name items-item-v0.0.1-20260128 -v
+uv run invenio index delete $index_name --yes-i-know
 ```
 
 #### Operations Logs
