@@ -32,16 +32,19 @@ uv run invenio reroils messages set footer info `date +'%d-%m-%Y'`
 # Migration workflow steps
 
 ## `v1.27.0` --> `v1.28.0`
-### Alembic
-```bash
-uv run invenio alembic upgrade
-uv run invenio rero es index update-mapping
-```
+
 
 ### Reindex
 
 - All items of type "issue" to add claims.counter=0
 
+
+## `v1.26.0` --> `v1.27.0`
+### Alembic
+```bash
+uv run invenio alembic upgrade
+uv run invenio rero es index update-mapping
+```
 #### Remote Entity
 
 ```bash
@@ -143,8 +146,6 @@ tasks = rename_to_old(indices)
 [current_search_client.tasks.get(t).get('completed') for t in tasks]
 remove_old([i+'-new' for i in indices])
 ```
-
-## `v1.26.0` --> `v1.27.0`
 
 ### Holdings: remove patterns for irregular frequencies https://github.com/rero/rero-ils/pull/3983
 
