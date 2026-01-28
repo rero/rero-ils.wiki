@@ -13,5 +13,6 @@
 - For Developers:
     - [dev-resources](https://github.com/rero/developer-resources)
     - [[Migration workflow|Migration-workflow]]
+    - [[Restore Test|Restore Test]]
 - For RERO Collaborators:
     - [[ILS wiki|ILS-wiki]]
