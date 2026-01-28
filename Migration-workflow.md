@@ -135,15 +135,24 @@ def rename_to_old(indices):
         tasks.append(reindex(new_index_name, index_name))
     return tasks
 
+def check_status_tasks(tasks):
+    """Check status of current tasks."""
+    for t in tasks:
+        task = current_search_client.tasks.get(t)
+        if not task.get('completed'):
+            total = task['task']['status']['total']
+            created = task['task']['status']['created']
+            print(task['task']['description'], "%2f" % (created/total * 100))
+
 # Execute one line after the other
 # Get the list of the operation logs indices
 indices = list(current_search_client.indices.get_alias('operation_logs').keys())
 tasks = index_in_new(indices)
 # Check for completion
-[current_search_client.tasks.get(t).get('completed') for t in tasks]
+check_status_tasks(tasks)
 remove_old(indices)
 tasks = rename_to_old(indices)
-[current_search_client.tasks.get(t).get('completed') for t in tasks]
+check_status_tasks(tasks)
 remove_old([i+'-new' for i in indices])
 ```
 
