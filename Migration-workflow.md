@@ -137,7 +137,7 @@ def rename_to_old(indices):
 
 # Execute one line after the other
 # Get the list of the operation logs indices
-indices = ['operation_logs-2024']
+indices = list(current_search_client.indices.get_alias('operation_logs').keys())
 tasks = index_in_new(indices)
 # Check for completion
 [current_search_client.tasks.get(t).get('completed') for t in tasks]
