@@ -32,10 +32,117 @@ uv run invenio reroils messages set footer info `date +'%d-%m-%Y'`
 # Migration workflow steps
 
 ## `v1.27.0` --> `v1.28.0`
+### Alembic
+```bash
+uv run invenio alembic upgrade
+uv run invenio rero es index update-mapping
+```
 
 ### Reindex
 
 - All items of type "issue" to add claims.counter=0
+
+#### Remote Entity
+
+```bash
+index_name=`poetry run invenio rero es index info -i rement`
+echo $index_name
+poetry run invenio rero es index move rement $index_name remote_entities-remote_entity-v0.0.1-20260128 -v
+poetry run invenio index delete $index_name --yes-i-know
+```
+
+#### Notifications
+```bash
+index_name=`poetry run invenio rero es index info -i notif`
+echo $index_name
+poetry run invenio rero es index move notif $index_name notifications-notification-v0.0.1-20260128 -v
+poetry run invenio index delete $index_name --yes-i-know
+```
+
+#### Patrons
+```bash
+index_name=`poetry run invenio rero es index info -i ptrn`
+echo $index_name
+poetry run invenio rero es index move ptrn $index_name patrons-patron-v0.0.1-20260128 -v
+poetry run invenio index delete $index_name --yes-i-know
+```
+
+#### Items
+```bash
+index_name=`poetry run invenio rero es index info -i item`
+echo $index_name
+poetry run invenio rero es index move item $index_name items-item-v0.0.1-20260128 -v
+poetry run invenio index delete $index_name --yes-i-know
+```
+
+#### Operations Logs
+```python
+from invenio_search import current_search
+# update operation logs templates
+[p for p in current_search.put_templates()]
+
+from invenio_search import current_search_client
+def reindex(source, destination):
+    res = current_search_client.reindex(
+        body=dict(
+            source=dict(
+                index=source
+            ),
+            dest=dict(
+                index=destination,
+                version_type='external_gte'
+            )
+        ),
+        wait_for_completion=False
+    )
+    return res['task']
+
+def index_in_new(indices):
+    tasks = []
+    body = {
+        "settings": {
+        "number_of_shards": "8",
+        "number_of_replicas": "1",
+        "max_result_window": "100000"
+    }}
+    for index_name in indices:
+        print(index_name)
+        new_index_name = f'{index_name}-new'
+        current_search_client.indices.create(new_index_name, body=body)
+        tasks.append(reindex(index_name, new_index_name))
+    return tasks
+
+def remove_old(indices):
+    for index_name in indices:
+        current_search_client.indices.delete(index_name)
+        print(f'{index_name} has been deleted')
+
+def rename_to_old(indices):
+    tasks = []
+    body = {
+        "settings": {
+        "number_of_shards": "8",
+        "number_of_replicas": "1",
+        "max_result_window": "100000"
+    }}
+    for index_name in indices:
+        print(index_name)
+        new_index_name = f'{index_name}-new'
+        current_search_client.indices.create(index_name, body=body)
+        tasks.append(reindex(new_index_name, index_name))
+    return tasks
+
+# Execute one line after the other
+# Get the list of the operation logs indices
+indices = ['operation_logs-2024']
+tasks = index_in_new(indices)
+# Check for completion
+[current_search_client.tasks.get(t).get('completed') for t in tasks]
+remove_old(indices)
+tasks = rename_to_old(indices)
+[current_search_client.tasks.get(t).get('completed') for t in tasks]
+remove_old([i+'-new' for i in indices])
+```
 
 ## `v1.26.0` --> `v1.27.0`
 
