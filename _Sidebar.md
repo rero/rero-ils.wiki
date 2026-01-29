@@ -13,7 +13,7 @@
 - For Developers:
     - [dev-resources](https://github.com/rero/developer-resources)
     - [[Migration workflow|Migration-workflow]]
-        - [[14..8 -> 15..9][Migration-workflow-11]]
+        - [[Migration-workflow-1.1x|Migration-workflow-1.1x]]
     - [[Restore Test|Restore Test]]
 - For RERO Collaborators:
     - [[ILS wiki|ILS-wiki]]
