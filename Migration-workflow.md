@@ -37,14 +37,6 @@ uv run invenio rero es index move patrons $index_name patrons-patron-v0.0.1-2026
 uv run invenio index delete $index_name --yes-i-know
 ```
 
-#### Items
-```bash
-index_name=`uv run invenio rero es index info -i items`
-echo $index_name
-uv run invenio rero es index move items $index_name items-item-v0.0.1-20260128 -v
-uv run invenio index delete $index_name --yes-i-know
-```
-
 #### Operations Logs
 ```python
 from invenio_search import current_search
