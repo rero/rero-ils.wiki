@@ -7,6 +7,12 @@
 
 
 ## `v1.26.0` --> `v1.27.0`
+
+### CSS
+```
+INVENIO_RERO_ILS_THEME_ORGANISATION_CSS_ENDPOINT=/static/themes/css/
+```
+
 ### Alembic
 ```bash
 uv run invenio alembic upgrade
