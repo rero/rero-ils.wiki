@@ -15,5 +15,6 @@
     - [[Migration workflow 1.2x|Migration-workflow-1.2x]]
     - [[Migration workflow 1.1x|Migration-workflow-1.1x]]
     - [[Restore Test|Restore Test]]
+    - [[Restore Test|Restore Test]]
 - For RERO Collaborators:
     - [[ILS wiki|ILS-wiki]]
