@@ -1,5 +1,9 @@
 ## `v1.27.0` --> `v1.28.0`
 
+### Config
+
+- remove RERO_ILS_ANONYMISATION_MIN_TIME_LIMIT variable
+- update RERO_ILS_ANONYMISATION_MAX_TIME_LIMIT=365 (see https://github.com/rero/rero-ils/pull/4044)
 
 ### Reindex
 
