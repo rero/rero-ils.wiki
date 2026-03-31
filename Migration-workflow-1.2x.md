@@ -5,10 +5,6 @@
 - remove RERO_ILS_ANONYMISATION_MIN_TIME_LIMIT variable
 - update RERO_ILS_ANONYMISATION_MAX_TIME_LIMIT=365 (see https://github.com/rero/rero-ils/pull/4044)
 
-### Thumbnails
-
-- Write a script to delete cover URLs from amazon and launch thumbnails harvesting for all documents with new thumbnail service.
-
 ### Reindex
 
 - All items to index sort_call_numbers (https://github.com/rero/rero-ils/pull/4047) and add claims.counter=0 to issues (https://github.com/rero/rero-ils/pull/4016)
