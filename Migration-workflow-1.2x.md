@@ -6,6 +6,11 @@
 - update RERO_ILS_ANONYMISATION_MAX_TIME_LIMIT=365 (see https://github.com/rero/rero-ils/pull/4044)
 - set RERO_INVENIO_THUMBNAILS_FILES_DIR
 
+### Alembic
+```bash
+uv run invenio rero es index update-mapping
+```
+
 ### Reindex
 
 - All items to index sort_call_numbers (https://github.com/rero/rero-ils/pull/4047) and add claims.counter=0 to issues (https://github.com/rero/rero-ils/pull/4016)
