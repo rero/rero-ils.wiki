@@ -10,6 +10,38 @@
 
 - All items to index sort_call_numbers (https://github.com/rero/rero-ils/pull/4047) and add claims.counter=0 to issues (https://github.com/rero/rero-ils/pull/4016)
 
+```python
+from rero_invenio_base.modules.tasks import run_on_worker
+from rero_invenio_base.modules.utils import chunk
+from rero_ils.modules.items.api import Item, ItemsSearch
+
+code = '''
+def reindex(_ids):
+    from rero_ils.modules.items.api import Item
+    n = 0
+    errors = []
+    for _id in _ids:
+        try:
+            doc = Item.get_record(_id)
+            doc.reindex()
+            n += 1
+        except Exception as e:
+            print('error', e)
+            errors.append(_id)
+    return (n, errors)
+'''
+
+parallel = 6
+# all items
+count = 0
+query = ItemsSearch()
+ids = [hit.meta.id for hit in query.source().scan()]
+for c in chunk([str(val) for val in ids], len(ids) // parallel):
+    count += 1
+    res = run_on_worker.delay(code, "reindex", c)
+    print("subjects", count, len(c), res)
+```
+
 ### Thumbnails
 Correct local files thumbnails.
 
