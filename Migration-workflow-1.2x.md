@@ -4,6 +4,7 @@
 
 - remove RERO_ILS_ANONYMISATION_MIN_TIME_LIMIT variable
 - update RERO_ILS_ANONYMISATION_MAX_TIME_LIMIT=365 (see https://github.com/rero/rero-ils/pull/4044)
+- set RERO_INVENIO_THUMBNAILS_FILES_DIR
 
 ### Reindex
 
