@@ -10,6 +10,9 @@
 
 - All items to index sort_call_numbers (https://github.com/rero/rero-ils/pull/4047) and add claims.counter=0 to issues (https://github.com/rero/rero-ils/pull/4016)
 
+### Thumbnails
+Correct local files thumbnails.
+
 ## `v1.26.0` --> `v1.27.0`
 
 ### CSS
