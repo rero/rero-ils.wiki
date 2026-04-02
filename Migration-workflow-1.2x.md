@@ -39,7 +39,7 @@ ids = [hit.meta.id for hit in query.source().scan()]
 for c in chunk([str(val) for val in ids], len(ids) // parallel):
     count += 1
     res = run_on_worker.delay(code, "reindex", c)
-    print("subjects", count, len(c), res)
+    print("items", count, len(c), res)
 ```
 
 ### Thumbnails
