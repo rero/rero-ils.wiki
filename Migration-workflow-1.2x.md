@@ -49,6 +49,59 @@ for c in chunk([str(val) for val in ids], len(ids) // parallel):
 
 ### Thumbnails
 Correct local files thumbnails.
+```python
+from rero_ils.modules.documents.api import Document, DocumentsSearch
+
+print(app.config['RERO_INVENIO_THUMBNAILS_URL'])
+
+
+ISBNS = [
+    "3573310006279",
+    "9782081382671",
+    "9782883413177",
+    "9782940532131",
+    "9782970037385",
+    "9791092253016",
+    "9791092253047",
+    "9791092253108",
+    "9791092253122",
+    "9791092253177",
+    "9791095066439",
+    "9791096537303",
+    "9781545292655",
+    "9782809651522",
+    "9782931008515",
+    "9782970037347",
+    "9788412488661",
+    "9791092253023",
+    "9791092253085",
+    "9791092253115",
+    "9791092253160",
+    "9791092253184",
+    "9791095316206",
+    "9791097542122"
+]
+
+query = DocumentsSearch().filter("term", identifiedBy__type="bf:Isbn").filter("terms", identifiedBy__value=ISBNS)
+
+print(f"---> ES: {query.count()}, ISBNS: {len(ISBNS)}")
+for hit in query.source("pid").scan():
+    if doc := Document.get_record_by_pid(hit["pid"]):
+        print(doc.pid, doc["electronicLocator"])
+        new_electronic_locators = []
+        for electronic_locator in doc["electronicLocator"]:
+            if electronic_locator.get("content") == "coverImage" and electronic_locator.get("type") == "relatedResource":
+                isbn = electronic_locator.get("url", "").split("/")[-1].split(".")[0]
+                if isbn not in ISBNS:
+                    new_electronic_locators.append(electronic_locator)
+        if new_electronic_locators:
+            doc["electronicLocator"] = new_electronic_locators
+        else:
+            doc.pop("electronicLocator", None)
+        doc.update(data=doc, dbcommit=True, reindex=True)
+        doc = Document.get_record_by_pid(hit["pid"])
+        print(">>", doc.pid, doc["electronicLocator"])
+```
 
 ## `v1.26.0` --> `v1.27.0`
 
