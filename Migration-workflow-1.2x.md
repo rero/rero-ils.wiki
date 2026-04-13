@@ -27,8 +27,8 @@ def reindex(_ids):
     errors = []
     for _id in _ids:
         try:
-            doc = Item.get_record(_id)
-            doc.reindex()
+            item = Item.get_record(_id)
+            item.reindex()
             n += 1
         except Exception as e:
             print('error', e)
@@ -39,12 +39,15 @@ def reindex(_ids):
 parallel = 6
 # all items
 count = 0
-query = ItemsSearch()
+query = ItemsSearch().filter("exists", filed="issue")
+print(f"Issues: {query.count()} no sort_key: {query.exclude("exists", field="issue.sort_key").count()}")
 ids = [hit.meta.id for hit in query.source().scan()]
 for c in chunk([str(val) for val in ids], len(ids) // parallel):
     count += 1
     res = run_on_worker.delay(code, "reindex", c)
     print("items", count, len(c), res)
+
+print(f"Issues: {query.count()} no sort_key: {query.exclude("exists", field="issue.sort_key").count()}")
 ```
 
 ### Thumbnails
