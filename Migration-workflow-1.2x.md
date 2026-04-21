@@ -6,6 +6,15 @@
 - update RERO_ILS_ANONYMISATION_MAX_TIME_LIMIT=365 (see https://github.com/rero/rero-ils/pull/4044)
 - set RERO_INVENIO_THUMBNAILS_FILES_DIR
 
+### docker-service.yml
+  cache:
+    image: redis:8
+
+  mq:
+    image: rabbitmq:4-management
+
+
+
 ### Alembic
 ```bash
 uv run invenio rero es index update-mapping
