@@ -39,7 +39,7 @@ def reindex(_ids):
 parallel = 6
 # all items
 count = 0
-query = ItemsSearch().filter("exists", filed="issue")
+query = ItemsSearch().filter("exists", field="issue")
 print(f"Issues: {query.count()} no sort_key: {query.exclude("exists", field="issue.sort_key").count()}")
 ids = [hit.meta.id for hit in query.source().scan()]
 for c in chunk([str(val) for val in ids], len(ids) // parallel):
