@@ -11,7 +11,7 @@
     image: redis:8
 
   mq:
-    image: rabbitmq:4-management
+    image: rabbitmq:4.2-management
 
 
 
