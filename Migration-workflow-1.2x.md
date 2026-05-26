@@ -1,3 +1,45 @@
+## `v1.28.0` --> `v1.29.0` TODO
+
+### Alembic
+```bash
+uv run invenio rero es index update-mapping
+```
+
+```python
+from alembic.runtime.migration import MigrationContext
+from alembic import op
+from sqlalchemy import inspect as sa_inspect
+from invenio_db.utils import update_table_columns_column_type_to_utc_datetime
+from invenio_db import db
+
+with db.engine.connect() as conn:
+    ctx = MigrationContext.configure(conn)
+    with ctx.begin_transaction():
+        op._proxy = ctx
+        inspector = sa_inspect(conn)
+        if "records_metadata_version" in inspector.get_table_names():
+            update_table_columns_column_type_to_utc_datetime("records_metadata_version", "created")
+            update_table_columns_column_type_to_utc_datetime("records_metadata_version", "updated")
+            print("done")
+        else:
+            print("table does not exist, nothing to do")
+```
+
+```bash
+uv run invenio alembic stamp 66db9c49c699
+uv run invenio alembic upgrade
+
+
+uv run invenio alembic upgrade
+```
+
+### API Harvester
+```bash
+uv run invenio reroils api-harvester add-source VS-MEMO --url https://archives.memovs.ch/docs/api/ --classname rero_ils.modules.api_harvester.memovs.api.ApiMemovs --code memovs --update --setting location_pid=21 --setting item_type_pid=85
+
+uv run invenio reroils api-harvester harvest -n VS-MEMO -v -f 1990-01-01 2>&1 |tee /network/nfs/data_ils/ils/test/logs/memovs.log
+```
+
 ## `v1.27.0` --> `v1.28.0`
 
 ### Config
