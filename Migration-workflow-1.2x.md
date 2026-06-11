@@ -33,6 +33,8 @@ uv run invenio alembic upgrade
 uv run invenio alembic upgrade
 ```
 
+#TODO load slogan, html block, placeholders for the 3 organisations in the data (github.com/rero/rero-ils/pull/4112)
+
 ### API Harvester
 ```bash
 uv run invenio reroils api-harvester add-source VS-MEMO --url https://archives.memovs.ch/docs/api/ --classname rero_ils.modules.api_harvester.memovs.api.ApiMemovs --code memovs --update --setting location_pid=21 --setting item_type_pid=85
