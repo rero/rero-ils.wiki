@@ -9,10 +9,22 @@ uv run invenio reroils api-harvester harvest -n VS-MEMO -v -f 1990-01-01 2>&1 |t
 
 ## `v1.28.0` --> `v1.29.0`
 
-### Alembic
+
+### Permissions
+- new permissions
+
+
+### organisation
 ```bash
 uv run invenio rero es index update-mapping
 ```
+
+### Operation logs
+```python
+
+```
+
+### Alembic (Invenio)
 
 ```python
 from alembic.runtime.migration import MigrationContext
@@ -36,9 +48,6 @@ with db.engine.connect() as conn:
 
 ```bash
 uv run invenio alembic stamp 66db9c49c699
-uv run invenio alembic upgrade
-
-
 uv run invenio alembic upgrade
 ```
 
