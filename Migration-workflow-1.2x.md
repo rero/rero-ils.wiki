@@ -21,7 +21,14 @@ uv run invenio rero es index update-mapping
 
 ### Operation logs
 ```python
+from invenio_search import current_search, current_search_client
+# update operation logs templates
+[p for p in current_search.put_templates()]
 
+# update operation logs mapping for 2026
+res = current_search_client.indices.get_template('operation_logs')
+mapping = res['operation_logs']['mappings']
+current_search_client.indices.put_mapping(mapping, 'operation-logs_2026')
 ```
 
 ### Alembic (Invenio)
