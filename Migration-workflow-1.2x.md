@@ -11,7 +11,15 @@ uv run invenio reroils api-harvester harvest -n VS-MEMO -v -f 1990-01-01 2>&1 |t
 
 
 ### Permissions
-- new permissions
+```python
+from rero_ils.modules.cli.fixtures import load_role_policies
+from rero_ils.modules.cli.fixtures import load_system_role_policies
+cfg ={   "org-access": [
+    "pro_full_permissions",
+    "pro_library_administrator"
+  ]}
+load_role_policies(cfg)
+```
 
 
 ### organisation
