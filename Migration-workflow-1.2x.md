@@ -1,4 +1,13 @@
-## `v1.28.0` --> `v1.29.0` TODO
+## `v1.30.0`
+
+### API Harvester
+```bash
+uv run invenio reroils api-harvester add-source VS-MEMO --url https://archives.memovs.ch/docs/api/ --classname rero_ils.modules.api_harvester.memovs.api.ApiMemovs --code memovs --update --setting location_pid=21 --setting item_type_pid=85
+
+uv run invenio reroils api-harvester harvest -n VS-MEMO -v -f 1990-01-01 2>&1 |tee /network/nfs/data_ils/ils/test/logs/memovs.log
+```
+
+## `v1.28.0` --> `v1.29.0`
 
 ### Alembic
 ```bash
@@ -34,13 +43,6 @@ uv run invenio alembic upgrade
 ```
 
 #TODO load slogan, html block, placeholders for the 3 organisations in the data (github.com/rero/rero-ils/pull/4112)
-
-### API Harvester
-```bash
-uv run invenio reroils api-harvester add-source VS-MEMO --url https://archives.memovs.ch/docs/api/ --classname rero_ils.modules.api_harvester.memovs.api.ApiMemovs --code memovs --update --setting location_pid=21 --setting item_type_pid=85
-
-uv run invenio reroils api-harvester harvest -n VS-MEMO -v -f 1990-01-01 2>&1 |tee /network/nfs/data_ils/ils/test/logs/memovs.log
-```
 
 ### Zabbix
 Update Zabbix monitoring Templates ES --> Search
