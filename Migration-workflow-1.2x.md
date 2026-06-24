@@ -41,26 +41,6 @@ current_search_client.indices.put_mapping(mapping, 'operation_logs-2026')
 
 ### Alembic (Invenio)
 
-```python
-from alembic.runtime.migration import MigrationContext
-from alembic import op
-from sqlalchemy import inspect as sa_inspect
-from invenio_db.utils import update_table_columns_column_type_to_utc_datetime
-from invenio_db import db
-
-with db.engine.connect() as conn:
-    ctx = MigrationContext.configure(conn)
-    with ctx.begin_transaction():
-        op._proxy = ctx
-        inspector = sa_inspect(conn)
-        if "records_metadata_version" in inspector.get_table_names():
-            update_table_columns_column_type_to_utc_datetime("records_metadata_version", "created")
-            update_table_columns_column_type_to_utc_datetime("records_metadata_version", "updated")
-            print("done")
-        else:
-            print("table does not exist, nothing to do")
-```
-
 ```bash
 uv run invenio alembic stamp 66db9c49c699
 uv run invenio alembic upgrade
