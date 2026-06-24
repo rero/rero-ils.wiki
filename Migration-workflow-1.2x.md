@@ -42,8 +42,13 @@ current_search_client.indices.put_mapping(mapping, 'operation_logs-2026')
 ### Alembic (Invenio)
 
 ```bash
+INVENIO_SQLALCHEMY_DATABASE_URI="$INVENIO_SQLALCHEMY_DATABASE_URI?options=-c%20statement_timeout%3D0" uv run invenio alembic upgrade
+
+uv run invenio alembic stamp f9843093f686
+INVENIO_SQLALCHEMY_DATABASE_URI="$INVENIO_SQLALCHEMY_DATABASE_URI?options=-c%20statement_timeout%3D0" uv run invenio alembic upgrade
+
 uv run invenio alembic stamp 66db9c49c699
-uv run invenio alembic upgrade
+INVENIO_SQLALCHEMY_DATABASE_URI="$INVENIO_SQLALCHEMY_DATABASE_URI?options=-c%20statement_timeout%3D0" uv run invenio alembic upgrade
 ```
 
 #TODO load slogan, html block, placeholders for the 3 organisations in the data (github.com/rero/rero-ils/pull/4112)
