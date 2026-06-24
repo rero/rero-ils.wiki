@@ -51,7 +51,485 @@ uv run invenio alembic stamp 66db9c49c699
 INVENIO_SQLALCHEMY_DATABASE_URI="$INVENIO_SQLALCHEMY_DATABASE_URI?options=-c%20statement_timeout%3D0" uv run invenio alembic upgrade
 ```
 
-#TODO load slogan, html block, placeholders for the 3 organisations in the data (github.com/rero/rero-ils/pull/4112)
+### load slogan, html block, placeholders for the 3 organisations in the data (github.com/rero/rero-ils/pull/4112)
+
+```python
+from logging import getLogger
+from rero_ils.modules.organisations.api import Organisation
+
+LOGGER = getLogger("migration")
+
+HOMEPAGE_BY_CODE = {
+    "bulle": {
+        "slogan": [
+            {"language": "en", "value": "Reading Opens Worlds"},
+            {"language": "fr", "value": "Lire pour s'ouvrir sur le monde"},
+            {"language": "de", "value": "Lesen, um sich der Welt zu öffnen"},
+            {"language": "it", "value": "Leggere per aprirsi al mondo"},
+        ],
+        "blocks": {
+            "left": [
+                {
+                    "language": "en",
+                    "value": (
+                        '<h5>Bulle Library Catalogue</h5>'
+                        '<p>This interface gives you access to a list of documents'
+                        ' from the following three libraries:</p>'
+                        '<ul class="pl-3">'
+                        '<li>Bulle Library</li>'
+                        "<li>Lec'Tour, La Tour-de-Trême school library</li>"
+                        '<li>Libellule, La Léchère school library</li>'
+                        '</ul>'
+                        '<p>Although the interface allows requests for items on shelf,'
+                        ' only requests for borrowed items will be considered.</p>'
+                    ),
+                },
+                {
+                    "language": "fr",
+                    "value": (
+                        '<h5>Catalogue de la Bibliothèque de Bulle</h5>'
+                        '<p>Cette interface donne accès à la liste des documents'
+                        ' des trois bibliothèques suivantes:</p>'
+                        '<ul class="pl-3">'
+                        '<li>La Bibliothèque de Bulle</li>'
+                        "<li>Lec'Tour, la bibliothèque scolaire de la Tour-de-Trême</li>"
+                        '<li>Libellule, la bibliothèque scolaire de La Léchère</li>'
+                        '</ul>'
+                        '<p>Bien que l\'interface autorise les demandes sur des documents'
+                        ' disponibles en rayon, seules les demandes sur des documents'
+                        ' empruntés seront prises en compte.</p>'
+                    ),
+                },
+                {
+                    "language": "de",
+                    "value": (
+                        '<h5>Online-Katalog der Bibliothek Bulle</h5>'
+                        '<p>Diese Webseite ermöglicht den Zugriff auf die Liste der'
+                        ' Dokumente der folgenden drei Bibliotheken:</p>'
+                        '<ul class="pl-3">'
+                        '<li>Die Bibliothek Bulle</li>'
+                        '<li>Lec\'Tour, die Schulbibliothek La Tour-de-Trême</li>'
+                        '<li>Libellule, die Schulbibliothek La Léchère</li>'
+                        '</ul>'
+                        '<p>Obwohl die Schnittstelle Bestellungen für im Regal'
+                        ' vorhandene Dokumente erlaubt, werden nur Bestellungen'
+                        ' für ausgeliehene Dokumente berücksichtigt.</p>'
+                    ),
+                },
+                {
+                    "language": "it",
+                    "value": (
+                        '<h5>Catalogo della Biblioteca di Bulle</h5>'
+                        '<p>Questa interfaccia dà accesso all\'elenco dei documenti'
+                        ' delle tre seguenti biblioteche:</p>'
+                        '<ul class="pl-3">'
+                        '<li>La Biblioteca di Bulle</li>'
+                        "<li>Lec'Tour, la biblioteca scolastica di La Tour-de-Trême</li>"
+                        '<li>Libellule, la biblioteca scolastica di La Léchère</li>'
+                        '</ul>'
+                        '<p>Anche se l\'interfaccia permette richieste di documenti'
+                        ' disponibili sullo scaffale, solo le richieste di documenti'
+                        ' presi in prestito saranno considerate.</p>'
+                    ),
+                },
+            ],
+            "center": [
+                {
+                    "language": "en",
+                    "value": (
+                        '<p class="mb-3 font-weight-bold">When you log in for the'
+                        ' first time, please reset your password using your e-mail'
+                        ' (function "Forgot password"). Registrants without an'
+                        ' e-mail address can contact the lending desk.</p>'
+                        '<h5>Services and opening hours</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="https://musee-gruerien.ch/bibliotheque-de-bulle/">Bulle Library</a></li>'
+                        "<li><a href=\"https://musee-gruerien.ch/bibliotheque-de-bulle/lectour-la-tour-de-treme/\">Lec'Tour</a></li>"
+                        '<li><a href="https://musee-gruerien.ch/bibliotheque-de-bulle/libellule-dardens/">Libellule</a></li>'
+                        '</ul>'
+                    ),
+                },
+                {
+                    "language": "fr",
+                    "value": (
+                        '<p class="mb-3 font-weight-bold">Lors de votre première'
+                        ' connexion, merci de redéfinir votre mot de passe au moyen'
+                        ' de votre e-mail (fonction "Mot de passe oublié"). Les'
+                        " personnes inscrites sans e-mail peuvent s'adresser au"
+                        ' bureau de prêt.</p>'
+                        '<h5>Services et horaires</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="https://musee-gruerien.ch/bibliotheque-de-bulle/">Bibliothèque de Bulle</a></li>'
+                        "<li><a href=\"https://musee-gruerien.ch/bibliotheque-de-bulle/lectour-la-tour-de-treme/\">Lec'Tour</a></li>"
+                        '<li><a href="https://musee-gruerien.ch/bibliotheque-de-bulle/libellule-dardens/">Libellule</a></li>'
+                        '</ul>'
+                    ),
+                },
+                {
+                    "language": "de",
+                    "value": (
+                        '<p class="mb-3 font-weight-bold">Wenn Sie sich zum ersten'
+                        ' Mal einloggen, setzen Sie bitte Ihr Passwort mit Hilfe Ihrer'
+                        ' E-Mail zurück (Funktion "Passwort vergessen"). Registrierte'
+                        ' Benutzer ohne E-Mail-Adresse können sich an die Ausleihtheke'
+                        ' wenden.</p>'
+                        '<h5>Dienstleistungen und Öffnungszeiten</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="https://musee-gruerien.ch/bibliotheque-de-bulle/">Bibliothek Bulle</a></li>'
+                        "<li><a href=\"https://musee-gruerien.ch/bibliotheque-de-bulle/lectour-la-tour-de-treme/\">Lec'Tour</a></li>"
+                        '<li><a href="https://musee-gruerien.ch/bibliotheque-de-bulle/libellule-dardens/">Libellule</a></li>'
+                        '</ul>'
+                    ),
+                },
+                {
+                    "language": "it",
+                    "value": (
+                        '<p class="mb-3 font-weight-bold">Quando accedi per la prima'
+                        ' volta, reimposta la tua password usando la tua e-mail'
+                        ' (funzione "Password dimenticata"). Gli utenti registrati'
+                        ' senza un indirizzo e-mail possono contattare il banco'
+                        ' prestiti.</p>'
+                        '<h5>Servizi e orari</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="https://musee-gruerien.ch/bibliotheque-de-bulle/">Biblioteca di Bulle</a></li>'
+                        "<li><a href=\"https://musee-gruerien.ch/bibliotheque-de-bulle/lectour-la-tour-de-treme/\">Lec'Tour</a></li>"
+                        '<li><a href="https://musee-gruerien.ch/bibliotheque-de-bulle/libellule-dardens/">Libellule</a></li>'
+                        '</ul>'
+                    ),
+                },
+            ],
+            "right": [
+                {
+                    "language": "en",
+                    "value": (
+                        '<h5>BCU Fribourg Digital services</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="https://www.fr.ch/bcu/fri-emedia">Fri-eMedia</a></li>'
+                        '</ul>'
+                        '<h5>SLSP Network Catalogue</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="https://swisscovery.ch/discovery/search?vid=41SLSP_NETWORK:VU1_UNION&lang=en">Swisscovery</a></li>'
+                        '</ul>'
+                    ),
+                },
+                {
+                    "language": "fr",
+                    "value": (
+                        '<h5>Offre numérique de la BCU Fribourg</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="https://www.fr.ch/bcu/fri-emedia">Fri-eMedia</a></li>'
+                        '</ul>'
+                        '<h5>Catalogue du réseau SLSP</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="https://swisscovery.ch/discovery/search?vid=41SLSP_NETWORK:VU1_UNION&lang=fr">Swisscovery</a></li>'
+                        '</ul>'
+                    ),
+                },
+                {
+                    "language": "de",
+                    "value": (
+                        '<h5>Digitales Angebot der BKU Freiburg</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="https://www.fr.ch/bcu/fri-emedia">Fri-eMedia</a></li>'
+                        '</ul>'
+                        '<h5>SLSP-Netzwerk-Online-Katalog</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="https://swisscovery.ch/discovery/search?vid=41SLSP_NETWORK:VU1_UNION&lang=de">Swisscovery</a></li>'
+                        '</ul>'
+                    ),
+                },
+                {
+                    "language": "it",
+                    "value": (
+                        '<h5>Offerta digitale della BCU di Friburgo</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="https://www.fr.ch/bcu/fri-emedia">Fri-eMedia</a></li>'
+                        '</ul>'
+                        '<h5>Catalogo della rete SLSP</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="https://swisscovery.ch/discovery/search?vid=41SLSP_NETWORK:VU1_UNION&lang=it">Swisscovery</a></li>'
+                        '</ul>'
+                    ),
+                },
+            ],
+        },
+    },
+    "rbnj": {
+        "slogan": [
+            {"language": "fr", "value": "Nouveau catalogue des bibliothèques de lecture publique et patrimoniales"},
+            {"language": "en", "value": "Nouveau catalogue des bibliothèques de lecture publique et patrimoniales"},
+            {"language": "de", "value": "Nouveau catalogue des bibliothèques de lecture publique et patrimoniales"},
+            {"language": "it", "value": "Nouveau catalogue des bibliothèques de lecture publique et patrimoniales"},
+        ],
+        "blocks": {
+            "left": [
+                {
+                    "language": "fr",
+                    "value": (
+                        '<h5>Le nouveau catalogue</h5>'
+                        '<p>Le nouveau catalogue RERO ILS donne accès aux documents'
+                        ' et ressources disponibles dans les <b>bibliothèques de'
+                        ' lecture publique</b> et les <b>bibliothèques patrimoniales</b>.</p>'
+                    ),
+                },
+                {
+                    "language": "en",
+                    "value": (
+                        '<h5>Le nouveau catalogue</h5>'
+                        '<p>Le nouveau catalogue RERO ILS donne accès aux documents'
+                        ' et ressources disponibles dans les <b>bibliothèques de'
+                        ' lecture publique</b> et les <b>bibliothèques patrimoniales</b>.</p>'
+                    ),
+                },
+                {
+                    "language": "de",
+                    "value": (
+                        '<h5>Le nouveau catalogue</h5>'
+                        '<p>Le nouveau catalogue RERO ILS donne accès aux documents'
+                        ' et ressources disponibles dans les <b>bibliothèques de'
+                        ' lecture publique</b> et les <b>bibliothèques patrimoniales</b>.</p>'
+                    ),
+                },
+                {
+                    "language": "it",
+                    "value": (
+                        '<h5>Le nouveau catalogue</h5>'
+                        '<p>Le nouveau catalogue RERO ILS donne accès aux documents'
+                        ' et ressources disponibles dans les <b>bibliothèques de'
+                        ' lecture publique</b> et les <b>bibliothèques patrimoniales</b>.</p>'
+                    ),
+                },
+            ],
+            "center": [
+                {
+                    "language": lang,
+                    "value": (
+                        '<h5>Que devient le RBNJ ?</h5>'
+                        "Le réseau des bibliothèques neuchâteloises et jurassiennes continue d'exister."
+                        ' Il est désormais structuré par catégories de bibliothèques:'
+                        '<ul class="list-unstyled mt-2">'
+                        '<li><b>Bibliothèques publiques et patrimoniales (<a href="/">RERO+</a>):</b>'
+                        '<ul class="pl-3">'
+                        '<li>Bibliothèque publique de Neuchâtel</li>'
+                        '<li>Bibliothèques de la Ville de La Chaux-de-Fonds</li>'
+                        '<li>Bibliothèque de la Ville du Locle</li>'
+                        '<li>Bibliothèque cantonale jurassienne</li>'
+                        '<li><a href="https://www.rero.ch/about/clients/clients-rero-ils#rbnj">Autres bibliothèques</a></li>'
+                        '</ul></li>'
+                        '<li class="mt-2"><b>Bibliothèques des universités et hautes écoles'
+                        ' (<a href="https://swisscovery.ch/discovery/search?vid=41SLSP_NETWORK:VU1_UNION&lang=fr">Swisscovery</a>):</b>'
+                        '<ul class="pl-3">'
+                        '<li>Université de Neuchâtel</li>'
+                        '<li>HE-Arc</li>'
+                        '<li>HEP − BEJUNE</li>'
+                        "<li>IRDP − Conférence intercantonale de l'instruction publique</li>"
+                        "<li>CIES − Centre international d'étude du sport</li>"
+                        '</ul></li>'
+                        '</ul>'
+                    ),
+                }
+                for lang in ["fr", "en", "de", "it"]
+            ],
+            "right": [
+                {
+                    "language": lang,
+                    "value": (
+                        '<h5>Principaux catalogues romands</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="/">Tout RERO</a></li>'
+                        '<li><a href="https://swisscovery.ch/discovery/search?vid=41SLSP_NETWORK:VU1_UNION&lang=fr">Swisscovery (universités et hautes écoles)</a></li>'
+                        '<li><a href="https://renouvaud1.primo.exlibrisgroup.com/discovery/search?vid=41BCULAUSA_LIB:VU2&lang=fr">RenouVaud (Vaud)</a></li>'
+                        '<li><a href="https://www.helveticat.ch/discovery/search?vid=41SNL_51_INST:helveticat&lang=fr">Helveticat (Bibliothèque nationale suisse)</a></li>'
+                        '<li><a href="https://catalogue-bm.geneve.ch/">Bibliothèque de la Ville de Genève</a></li>'
+                        '</ul>'
+                    ),
+                }
+                for lang in ["fr", "en", "de", "it"]
+            ],
+        },
+    },
+    "vs": {
+        "blocks": {
+            "left": [
+                {
+                    "language": "fr",
+                    "value": (
+                        '<h5>Services</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li>Prêt entre bibliothèques (pour les documents hors Valais)'
+                        '<ul>'
+                        '<li><a href="/vs/ill_requests/new">Formulaire</a></li>'
+                        '<li><a href="https://www.mediatheque.ch/data/documents/infos_pratiques/PEBpourREROILSVS_franais.pdf">Tarifs</a></li>'
+                        '</ul></li>'
+                        '<li><a href="https://www.rero.ch/about/clients/clients-rero-ils#vs">Partenaires RERO+ VALAIS</a></li>'
+                        '</ul>'
+                        '<h5>e-Offres</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="https://www.mediatheque.ch/fr/ressources-ligne-70.html">Ressources en ligne</a></li>'
+                        '<li><a href="https://www.mediatheque.ch/fr/journaux-articles-88.html">Presse en ligne</a></li>'
+                        '<li><a href="https://www.mediatheque.ch/fr/ressources-ligne-autres-documents-252.html">Ressources numériques pédagogiques</a></li>'
+                        '</ul>'
+                    ),
+                },
+                {
+                    "language": "en",
+                    "value": (
+                        '<h5>Services</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li>Prêt entre bibliothèques (pour les documents hors Valais)'
+                        '<ul>'
+                        '<li><a href="/vs/ill_requests/new">Formulaire</a></li>'
+                        '<li><a href="https://www.mediatheque.ch/data/documents/infos_pratiques/PEBpourREROILSVS_franais.pdf">Tarifs</a></li>'
+                        '</ul></li>'
+                        '<li><a href="https://www.rero.ch/about/clients/clients-rero-ils#vs">Partenaires RERO+ VALAIS</a></li>'
+                        '</ul>'
+                        '<h5>e-Offres</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="https://www.mediatheque.ch/fr/ressources-ligne-70.html">Ressources en ligne</a></li>'
+                        '<li><a href="https://www.mediatheque.ch/fr/journaux-articles-88.html">Presse en ligne</a></li>'
+                        '<li><a href="https://www.mediatheque.ch/fr/ressources-ligne-autres-documents-252.html">Ressources numériques pédagogiques</a></li>'
+                        '</ul>'
+                    ),
+                },
+                {
+                    "language": "de",
+                    "value": (
+                        '<h5>Dienstleistungen</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li>Fernleihbestellung (für Dokumente ausserhalb des Wallis)'
+                        '<ul>'
+                        '<li><a href="/vs/ill_requests/new">Formular</a></li>'
+                        '<li><a href="https://www.mediatheque.ch/data/documents/infos_pratiques/PEBpourREROILSVS_allemand.pdf">Gebühren</a></li>'
+                        '</ul></li>'
+                        '<li><a href="https://www.rero.ch/about/clients/clients-rero-ils#vs">Partner RERO+ Wallis</a></li>'
+                        '</ul>'
+                        '<h5>e-Medienangebote</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="https://www.mediatheque.ch/de/online-medienangebot-70.html">e-Ressourcen</a></li>'
+                        '<li><a href="https://www.mediatheque.ch/de/digitalisierte-zeitungen-88.html">Digitalisierte Zeitungen</a></li>'
+                        '<li><a href="https://www.mediatheque.ch/de/online-ressourcen-andere-dokumente-252.html">Pädagogische e-Ressourcen</a></li>'
+                        '</ul>'
+                    ),
+                },
+                {
+                    "language": "it",
+                    "value": (
+                        '<h5>Services</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li>Prêt entre bibliothèques (pour les documents hors Valais)'
+                        '<ul>'
+                        '<li><a href="/vs/ill_requests/new">Formulaire</a></li>'
+                        '<li><a href="https://www.mediatheque.ch/data/documents/infos_pratiques/PEBpourREROILSVS_franais.pdf">Tarifs</a></li>'
+                        '</ul></li>'
+                        '<li><a href="https://www.rero.ch/about/clients/clients-rero-ils#vs">Partenaires RERO+ VALAIS</a></li>'
+                        '</ul>'
+                        '<h5>e-Offres</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="https://www.mediatheque.ch/fr/ressources-ligne-70.html">Ressources en ligne</a></li>'
+                        '<li><a href="https://www.mediatheque.ch/fr/journaux-articles-88.html">Presse en ligne</a></li>'
+                        '<li><a href="https://www.mediatheque.ch/fr/ressources-ligne-autres-documents-252.html">Ressources numériques pédagogiques</a></li>'
+                        '</ul>'
+                    ),
+                },
+            ],
+            "center": [
+                {"language": "fr", "value": '<h4 class="text-center">Bienvenue dans le catalogue RERO+ Valais</h4><h4 class="text-center">Mille et une connaissances à portée de clic</h4><p class="mt-3 text-center"><a href="/help/public/">Aide</a></p>'},
+                {"language": "en", "value": '<h4 class="text-center">Bienvenue dans le catalogue RERO+ Valais</h4><h4 class="text-center">Mille et une connaissances à portée de clic</h4><p class="mt-3 text-center"><a href="/help/public/">Aide</a></p>'},
+                {"language": "de", "value": '<h4>Willkommen im Katalog RERO+ Wallis</h4><h4>Unendliches Wissen nur einen Klick entfernt</h4><p class="mt-3 text-center"><a href="/help/public/">Hilfe</a></p>'},
+                {"language": "it", "value": '<h4>Bienvenue dans le catalogue RERO+ Valais</h4><h4>Mille et une connaissances à portée de clic</h4><p class="mt-3 text-center"><a href="/help/public/">Aide</a></p>'},
+            ],
+            "right": [
+                {
+                    "language": "fr",
+                    "value": (
+                        '<h5>Catalogues collectifs</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="/">Tout Rero+</a></li>'
+                        '<li><a href="https://www.bibliovalais-cbv.biz/NetBiblio/">Bibliothèques valaisannes</a></li>'
+                        '<li><a href="https://swisscovery.ch/discovery/search?vid=41SLSP_NETWORK:VU1_UNION&lang=fr">Swisscovery</a></li>'
+                        '</ul>'
+                        '<h5>Autres catalogues</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="https://www.vallesiana.ch/#!search">Vallesiana</a></li>'
+                        '<li><a href="https://renouvaud1.primo.exlibrisgroup.com/discovery/search?vid=41BCULAUSA_LIB:VU2&lang=fr">Renouvaud</a></li>'
+                        '<li><a href="https://helveticall.ch/discovery/search?vid=41SNL_51_INST:helveticall&lang=fr">HelveticAll</a></li>'
+                        '<li><a href="https://www.e-rara.ch/?lang=fr">E-rara.ch</a></li>'
+                        '</ul>'
+                    ),
+                },
+                {
+                    "language": "en",
+                    "value": (
+                        '<h5>Catalogues collectifs</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="/">Tout Rero+</a></li>'
+                        '<li><a href="https://www.bibliovalais-cbv.biz/NetBiblio/">Bibliothèques valaisannes</a></li>'
+                        '<li><a href="https://swisscovery.ch/discovery/search?vid=41SLSP_NETWORK:VU1_UNION&lang=fr">Swisscovery</a></li>'
+                        '</ul>'
+                        '<h5>Autres catalogues</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="https://www.vallesiana.ch/#!search">Vallesiana</a></li>'
+                        '<li><a href="https://renouvaud1.primo.exlibrisgroup.com/discovery/search?vid=41BCULAUSA_LIB:VU2&lang=fr">Renouvaud</a></li>'
+                        '<li><a href="https://helveticall.ch/discovery/search?vid=41SNL_51_INST:helveticall&lang=fr">HelveticAll</a></li>'
+                        '<li><a href="https://www.e-rara.ch/?lang=fr">E-rara.ch</a></li>'
+                        '</ul>'
+                    ),
+                },
+                {
+                    "language": "de",
+                    "value": (
+                        '<h5>Gesamtkataloge</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="/">RERO+ global</a></li>'
+                        '<li><a href="https://www.bibliovalais-cbv.biz/NetBiblio/">Walliser Bibliotheken</a></li>'
+                        '<li><a href="https://swisscovery.ch/discovery/search?vid=41SLSP_NETWORK:VU1_UNION&lang=de">Swisscovery</a></li>'
+                        '</ul>'
+                        '<h5>Weitere Kataloge</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="https://www.vallesiana.ch/kulturerbe/digitale-kulturgut-wallis-3.html#!search">Vallesiana</a></li>'
+                        '<li><a href="https://renouvaud1.primo.exlibrisgroup.com/discovery/search?vid=41BCULAUSA_LIB:VU2&lang=de">Renouvaud</a></li>'
+                        '<li><a href="https://helveticall.ch/discovery/search?vid=41SNL_51_INST:helveticall&lang=de">HelveticAll</a></li>'
+                        '<li><a href="https://www.e-rara.ch/doc/home?lang=de">E-rara.ch</a></li>'
+                        '</ul>'
+                    ),
+                },
+                {
+                    "language": "it",
+                    "value": (
+                        '<h5>Catalogues collectifs</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="/">Tout Rero+</a></li>'
+                        '<li><a href="https://www.bibliovalais-cbv.biz/NetBiblio/">Biblioteche vallesane</a></li>'
+                        '<li><a href="https://swisscovery.ch/discovery/search?vid=41SLSP_NETWORK:VU1_UNION&lang=fr">Swisscovery</a></li>'
+                        '</ul>'
+                        '<h5>Altri cataloghi</h5>'
+                        '<ul class="list-unstyled">'
+                        '<li><a href="https://www.vallesiana.ch/#!search">Vallesiana</a></li>'
+                        '<li><a href="https://renouvaud1.primo.exlibrisgroup.com/discovery/search?vid=41BCULAUSA_LIB:VU2&lang=fr">Renouvaud</a></li>'
+                        '<li><a href="https://helveticall.ch/discovery/search?vid=41SNL_51_INST:helveticall&lang=fr">HelveticAll</a></li>'
+                        '<li><a href="https://www.e-rara.ch/?lang=fr">E-rara.ch</a></li>'
+                        '</ul>'
+                    ),
+                },
+            ],
+        },
+    },
+}
+
+for uuid in Organisation.get_all_ids():
+    org = Organisation.get_record(uuid)
+    code = org.get("code")
+    if code not in HOMEPAGE_BY_CODE:
+        continue
+    if org.get("homepage"):
+        print(f"org#{org.pid} [{code}] already has homepage, skipping")
+        continue
+    print(f"Setting homepage for org#{org.pid} [{code}]")
+    org["homepage"] = HOMEPAGE_BY_CODE[code]
+    org.update(org, dbcommit=True, reindex=True)
+
+print("Done.")
+```
 
 ### Zabbix
 Update Zabbix monitoring Templates ES --> Search
