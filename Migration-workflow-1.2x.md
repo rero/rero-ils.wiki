@@ -53,8 +53,7 @@ INVENIO_SQLALCHEMY_DATABASE_URI="$INVENIO_SQLALCHEMY_DATABASE_URI?options=-c%20s
 
 ### load slogan, html block, placeholders for the 3 organisations in the data (github.com/rero/rero-ils/pull/4112)
 
-```python
-from logging import getLogger
+```pythonfrom logging import getLogger
 
 from rero_ils.modules.organisations.api import Organisation
 
@@ -146,10 +145,10 @@ HOMEPAGE_BY_CODE = {
                 {
                     "language": "en",
                     "value": (
-                        '<p class="mb-3 font-weight-bold">When you log in for the'
+                        '<p class="mb-3"><strong>When you log in for the'
                         " first time, please reset your password using your e-mail"
                         ' (function "Forgot password"). Registrants without an'
-                        " e-mail address can contact the lending desk.</p>"
+                        " e-mail address can contact the lending desk.</strong></p>"
                         "<h5>Services and opening hours</h5>"
                         '<ul class="list-unstyled">'
                         '<li><a href="https://musee-gruerien.ch/bibliotheque-de-bulle/">Bulle Library</a></li>'
@@ -161,11 +160,11 @@ HOMEPAGE_BY_CODE = {
                 {
                     "language": "fr",
                     "value": (
-                        '<p class="mb-3 font-weight-bold">Lors de votre première'
+                        '<p class="mb-3"><strong>Lors de votre première'
                         " connexion, merci de redéfinir votre mot de passe au moyen"
                         ' de votre e-mail (fonction "Mot de passe oublié"). Les'
                         " personnes inscrites sans e-mail peuvent s'adresser au"
-                        " bureau de prêt.</p>"
+                        " bureau de prêt.</strong></p>"
                         "<h5>Services et horaires</h5>"
                         '<ul class="list-unstyled">'
                         '<li><a href="https://musee-gruerien.ch/bibliotheque-de-bulle/">Bibliothèque de Bulle</a></li>'
@@ -177,11 +176,11 @@ HOMEPAGE_BY_CODE = {
                 {
                     "language": "de",
                     "value": (
-                        '<p class="mb-3 font-weight-bold">Wenn Sie sich zum ersten'
+                        '<p class="mb-3"><strong>Wenn Sie sich zum ersten'
                         " Mal einloggen, setzen Sie bitte Ihr Passwort mit Hilfe Ihrer"
                         ' E-Mail zurück (Funktion "Passwort vergessen"). Registrierte'
                         " Benutzer ohne E-Mail-Adresse können sich an die Ausleihtheke"
-                        " wenden.</p>"
+                        " wenden.</strong></p>"
                         "<h5>Dienstleistungen und Öffnungszeiten</h5>"
                         '<ul class="list-unstyled">'
                         '<li><a href="https://musee-gruerien.ch/bibliotheque-de-bulle/">Bibliothek Bulle</a></li>'
@@ -193,11 +192,11 @@ HOMEPAGE_BY_CODE = {
                 {
                     "language": "it",
                     "value": (
-                        '<p class="mb-3 font-weight-bold">Quando accedi per la prima'
+                        '<p class="mb-3"><strong>Quando accedi per la prima'
                         " volta, reimposta la tua password usando la tua e-mail"
                         ' (funzione "Password dimenticata"). Gli utenti registrati'
                         " senza un indirizzo e-mail possono contattare il banco"
-                        " prestiti.</p>"
+                        " prestiti.</strong></p>"
                         "<h5>Servizi e orari</h5>"
                         '<ul class="list-unstyled">'
                         '<li><a href="https://musee-gruerien.ch/bibliotheque-de-bulle/">Biblioteca di Bulle</a></li>'
@@ -267,9 +266,9 @@ HOMEPAGE_BY_CODE = {
         "placeholder": PLACEHOLDER,
         "slogan": [
             {"language": "fr", "value": "Nouveau catalogue des bibliothèques de lecture publique et patrimoniales"},
-            {"language": "en", "value": "Nouveau catalogue des bibliothèques de lecture publique et patrimoniales"},
-            {"language": "de", "value": "Nouveau catalogue des bibliothèques de lecture publique et patrimoniales"},
-            {"language": "it", "value": "Nouveau catalogue des bibliothèques de lecture publique et patrimoniales"},
+            {"language": "en", "value": "New catalogue of public and heritage libraries"},
+            {"language": "de", "value": "Neuer Katalog der öffentlichen und patrimonialen Bibliotheken"},
+            {"language": "it", "value": "Nuovo catalogo delle biblioteche di lettura pubblica e patrimoniali"},
         ],
         "blocks": {
             "left": [
@@ -285,34 +284,34 @@ HOMEPAGE_BY_CODE = {
                 {
                     "language": "en",
                     "value": (
-                        "<h5>Le nouveau catalogue</h5>"
-                        "<p>Le nouveau catalogue RERO ILS donne accès aux documents"
-                        " et ressources disponibles dans les <b>bibliothèques de"
-                        " lecture publique</b> et les <b>bibliothèques patrimoniales</b>.</p>"
+                        "<h5>The new catalogue</h5>"
+                        "<p>The new RERO ILS catalogue gives access to the documents"
+                        " and resources available in <b>public libraries</b>"
+                        " and <b>heritage libraries</b>.</p>"
                     ),
                 },
                 {
                     "language": "de",
                     "value": (
-                        "<h5>Le nouveau catalogue</h5>"
-                        "<p>Le nouveau catalogue RERO ILS donne accès aux documents"
-                        " et ressources disponibles dans les <b>bibliothèques de"
-                        " lecture publique</b> et les <b>bibliothèques patrimoniales</b>.</p>"
+                        "<h5>Der neue Katalog</h5>"
+                        "<p>Der neue Katalog RERO ILS bietet Zugang zu den Dokumenten"
+                        " und Ressourcen, die in den <b>öffentlichen Bibliotheken</b>"
+                        " und den <b>patrimonialen Bibliotheken</b> verfügbar sind.</p>"
                     ),
                 },
                 {
                     "language": "it",
                     "value": (
-                        "<h5>Le nouveau catalogue</h5>"
-                        "<p>Le nouveau catalogue RERO ILS donne accès aux documents"
-                        " et ressources disponibles dans les <b>bibliothèques de"
-                        " lecture publique</b> et les <b>bibliothèques patrimoniales</b>.</p>"
+                        "<h5>Il nuovo catalogo</h5>"
+                        "<p>Il nuovo catalogo RERO ILS dà accesso ai documenti"
+                        " e alle risorse disponibili nelle <b>biblioteche di"
+                        " lettura pubblica</b> e nelle <b>biblioteche patrimoniali</b>.</p>"
                     ),
                 },
             ],
             "center": [
                 {
-                    "language": lang,
+                    "language": "fr",
                     "value": (
                         "<h5>Que devient le RBNJ ?</h5>"
                         "Le réseau des bibliothèques neuchâteloises et jurassiennes continue d'exister."
@@ -337,12 +336,92 @@ HOMEPAGE_BY_CODE = {
                         "</ul></li>"
                         "</ul>"
                     ),
-                }
-                for lang in ["fr", "en", "de", "it"]
+                },
+                {
+                    "language": "en",
+                    "value": (
+                        "<h5>What is happening to the RBNJ?</h5>"
+                        "The network of Neuchâtel and Jura libraries continues to exist."
+                        " It is now organised by library category:"
+                        '<ul class="list-unstyled mt-2">'
+                        '<li><b>Public and heritage libraries (<a href="/">RERO+</a>):</b>'
+                        '<ul class="pl-3">'
+                        "<li>Bibliothèque publique de Neuchâtel</li>"
+                        "<li>Bibliothèques de la Ville de La Chaux-de-Fonds</li>"
+                        "<li>Bibliothèque de la Ville du Locle</li>"
+                        "<li>Bibliothèque cantonale jurassienne</li>"
+                        '<li><a href="https://www.rero.ch/about/clients/clients-rero-ils#rbnj">Other libraries</a></li>'
+                        "</ul></li>"
+                        '<li class="mt-2"><b>University and higher education libraries'
+                        ' (<a href="https://swisscovery.ch/discovery/search?vid=41SLSP_NETWORK:VU1_UNION&lang=en">Swisscovery</a>):</b>'
+                        '<ul class="pl-3">'
+                        "<li>Université de Neuchâtel</li>"
+                        "<li>HE-Arc</li>"
+                        "<li>HEP − BEJUNE</li>"
+                        "<li>IRDP − Conférence intercantonale de l'instruction publique</li>"
+                        "<li>CIES − Centre international d'étude du sport</li>"
+                        "</ul></li>"
+                        "</ul>"
+                    ),
+                },
+                {
+                    "language": "de",
+                    "value": (
+                        "<h5>Was wird aus dem RBNJ?</h5>"
+                        "Das Netzwerk der Neuenburger und Jurassischen Bibliotheken besteht weiterhin."
+                        " Es ist neu nach Bibliothekskategorien gegliedert:"
+                        '<ul class="list-unstyled mt-2">'
+                        '<li><b>Öffentliche und patrimoniale Bibliotheken (<a href="/">RERO+</a>):</b>'
+                        '<ul class="pl-3">'
+                        "<li>Bibliothèque publique de Neuchâtel</li>"
+                        "<li>Bibliothèques de la Ville de La Chaux-de-Fonds</li>"
+                        "<li>Bibliothèque de la Ville du Locle</li>"
+                        "<li>Bibliothèque cantonale jurassienne</li>"
+                        '<li><a href="https://www.rero.ch/about/clients/clients-rero-ils#rbnj">Weitere Bibliotheken</a></li>'
+                        "</ul></li>"
+                        '<li class="mt-2"><b>Bibliotheken der Universitäten und Hochschulen'
+                        ' (<a href="https://swisscovery.ch/discovery/search?vid=41SLSP_NETWORK:VU1_UNION&lang=de">Swisscovery</a>):</b>'
+                        '<ul class="pl-3">'
+                        "<li>Université de Neuchâtel</li>"
+                        "<li>HE-Arc</li>"
+                        "<li>HEP − BEJUNE</li>"
+                        "<li>IRDP − Conférence intercantonale de l'instruction publique</li>"
+                        "<li>CIES − Centre international d'étude du sport</li>"
+                        "</ul></li>"
+                        "</ul>"
+                    ),
+                },
+                {
+                    "language": "it",
+                    "value": (
+                        "<h5>Cosa ne è del RBNJ?</h5>"
+                        "La rete delle biblioteche di Neuchâtel e del Giura continua a esistere."
+                        " Ora è strutturata per categorie di biblioteche:"
+                        '<ul class="list-unstyled mt-2">'
+                        '<li><b>Biblioteche pubbliche e patrimoniali (<a href="/">RERO+</a>):</b>'
+                        '<ul class="pl-3">'
+                        "<li>Bibliothèque publique de Neuchâtel</li>"
+                        "<li>Bibliothèques de la Ville de La Chaux-de-Fonds</li>"
+                        "<li>Bibliothèque de la Ville du Locle</li>"
+                        "<li>Bibliothèque cantonale jurassienne</li>"
+                        '<li><a href="https://www.rero.ch/about/clients/clients-rero-ils#rbnj">Altre biblioteche</a></li>'
+                        "</ul></li>"
+                        '<li class="mt-2"><b>Biblioteche delle università e delle scuole universitarie'
+                        ' (<a href="https://swisscovery.ch/discovery/search?vid=41SLSP_NETWORK:VU1_UNION&lang=it">Swisscovery</a>):</b>'
+                        '<ul class="pl-3">'
+                        "<li>Université de Neuchâtel</li>"
+                        "<li>HE-Arc</li>"
+                        "<li>HEP − BEJUNE</li>"
+                        "<li>IRDP − Conférence intercantonale de l'instruction publique</li>"
+                        "<li>CIES − Centre international d'étude du sport</li>"
+                        "</ul></li>"
+                        "</ul>"
+                    ),
+                },
             ],
             "right": [
                 {
-                    "language": lang,
+                    "language": "fr",
                     "value": (
                         "<h5>Principaux catalogues romands</h5>"
                         '<ul class="list-unstyled">'
@@ -353,8 +432,46 @@ HOMEPAGE_BY_CODE = {
                         '<li><a href="https://catalogue-bm.geneve.ch/">Bibliothèque de la Ville de Genève</a></li>'
                         "</ul>"
                     ),
-                }
-                for lang in ["fr", "en", "de", "it"]
+                },
+                {
+                    "language": "en",
+                    "value": (
+                        "<h5>Main catalogues of French-speaking Switzerland</h5>"
+                        '<ul class="list-unstyled">'
+                        '<li><a href="/">All RERO</a></li>'
+                        '<li><a href="https://swisscovery.ch/discovery/search?vid=41SLSP_NETWORK:VU1_UNION&lang=en">Swisscovery (universities and higher education)</a></li>'
+                        '<li><a href="https://renouvaud1.primo.exlibrisgroup.com/discovery/search?vid=41BCULAUSA_LIB:VU2&lang=en">RenouVaud (Vaud)</a></li>'
+                        '<li><a href="https://www.helveticat.ch/discovery/search?vid=41SNL_51_INST:helveticat&lang=en">Helveticat (Swiss National Library)</a></li>'
+                        '<li><a href="https://catalogue-bm.geneve.ch/">Bibliothèque de la Ville de Genève</a></li>'
+                        "</ul>"
+                    ),
+                },
+                {
+                    "language": "de",
+                    "value": (
+                        "<h5>Wichtigste Westschweizer Kataloge</h5>"
+                        '<ul class="list-unstyled">'
+                        '<li><a href="/">RERO gesamt</a></li>'
+                        '<li><a href="https://swisscovery.ch/discovery/search?vid=41SLSP_NETWORK:VU1_UNION&lang=de">Swisscovery (Universitäten und Hochschulen)</a></li>'
+                        '<li><a href="https://renouvaud1.primo.exlibrisgroup.com/discovery/search?vid=41BCULAUSA_LIB:VU2&lang=de">RenouVaud (Waadt)</a></li>'
+                        '<li><a href="https://www.helveticat.ch/discovery/search?vid=41SNL_51_INST:helveticat&lang=de">Helveticat (Schweizerische Nationalbibliothek)</a></li>'
+                        '<li><a href="https://catalogue-bm.geneve.ch/">Bibliothèque de la Ville de Genève</a></li>'
+                        "</ul>"
+                    ),
+                },
+                {
+                    "language": "it",
+                    "value": (
+                        "<h5>Principali cataloghi della Svizzera romanda</h5>"
+                        '<ul class="list-unstyled">'
+                        '<li><a href="/">Tutto RERO</a></li>'
+                        '<li><a href="https://swisscovery.ch/discovery/search?vid=41SLSP_NETWORK:VU1_UNION&lang=it">Swisscovery (università e scuole universitarie)</a></li>'
+                        '<li><a href="https://renouvaud1.primo.exlibrisgroup.com/discovery/search?vid=41BCULAUSA_LIB:VU2&lang=it">RenouVaud (Vaud)</a></li>'
+                        '<li><a href="https://www.helveticat.ch/discovery/search?vid=41SNL_51_INST:helveticat&lang=it">Helveticat (Biblioteca nazionale svizzera)</a></li>'
+                        '<li><a href="https://catalogue-bm.geneve.ch/">Bibliothèque de la Ville de Genève</a></li>'
+                        "</ul>"
+                    ),
+                },
             ],
         },
     },
@@ -387,18 +504,18 @@ HOMEPAGE_BY_CODE = {
                     "value": (
                         "<h5>Services</h5>"
                         '<ul class="list-unstyled">'
-                        "<li>Prêt entre bibliothèques (pour les documents hors Valais)"
+                        "<li>Interlibrary loan (for documents outside Valais)"
                         "<ul>"
-                        '<li><a href="/vs/ill_requests/new">Formulaire</a></li>'
-                        '<li><a href="https://www.mediatheque.ch/data/documents/infos_pratiques/PEBpourREROILSVS_franais.pdf">Tarifs</a></li>'
+                        '<li><a href="/vs/ill_requests/new">Form</a></li>'
+                        '<li><a href="https://www.mediatheque.ch/data/documents/infos_pratiques/PEBpourREROILSVS_franais.pdf">Rates</a></li>'
                         "</ul></li>"
-                        '<li><a href="https://www.rero.ch/about/clients/clients-rero-ils#vs">Partenaires RERO+ VALAIS</a></li>'
+                        '<li><a href="https://www.rero.ch/about/clients/clients-rero-ils#vs">RERO+ VALAIS partners</a></li>'
                         "</ul>"
-                        "<h5>e-Offres</h5>"
+                        "<h5>e-Offers</h5>"
                         '<ul class="list-unstyled">'
-                        '<li><a href="https://www.mediatheque.ch/fr/ressources-ligne-70.html">Ressources en ligne</a></li>'
-                        '<li><a href="https://www.mediatheque.ch/fr/journaux-articles-88.html">Presse en ligne</a></li>'
-                        '<li><a href="https://www.mediatheque.ch/fr/ressources-ligne-autres-documents-252.html">Ressources numériques pédagogiques</a></li>'
+                        '<li><a href="https://www.mediatheque.ch/fr/ressources-ligne-70.html">Online resources</a></li>'
+                        '<li><a href="https://www.mediatheque.ch/fr/journaux-articles-88.html">Online press</a></li>'
+                        '<li><a href="https://www.mediatheque.ch/fr/ressources-ligne-autres-documents-252.html">Educational digital resources</a></li>'
                         "</ul>"
                     ),
                 },
@@ -425,20 +542,20 @@ HOMEPAGE_BY_CODE = {
                 {
                     "language": "it",
                     "value": (
-                        "<h5>Services</h5>"
+                        "<h5>Servizi</h5>"
                         '<ul class="list-unstyled">'
-                        "<li>Prêt entre bibliothèques (pour les documents hors Valais)"
+                        "<li>Prestito interbibliotecario (per i documenti fuori dal Vallese)"
                         "<ul>"
-                        '<li><a href="/vs/ill_requests/new">Formulaire</a></li>'
-                        '<li><a href="https://www.mediatheque.ch/data/documents/infos_pratiques/PEBpourREROILSVS_franais.pdf">Tarifs</a></li>'
+                        '<li><a href="/vs/ill_requests/new">Modulo</a></li>'
+                        '<li><a href="https://www.mediatheque.ch/data/documents/infos_pratiques/PEBpourREROILSVS_franais.pdf">Tariffe</a></li>'
                         "</ul></li>"
-                        '<li><a href="https://www.rero.ch/about/clients/clients-rero-ils#vs">Partenaires RERO+ VALAIS</a></li>'
+                        '<li><a href="https://www.rero.ch/about/clients/clients-rero-ils#vs">Partner RERO+ VALLESE</a></li>'
                         "</ul>"
-                        "<h5>e-Offres</h5>"
+                        "<h5>e-Offerte</h5>"
                         '<ul class="list-unstyled">'
-                        '<li><a href="https://www.mediatheque.ch/fr/ressources-ligne-70.html">Ressources en ligne</a></li>'
-                        '<li><a href="https://www.mediatheque.ch/fr/journaux-articles-88.html">Presse en ligne</a></li>'
-                        '<li><a href="https://www.mediatheque.ch/fr/ressources-ligne-autres-documents-252.html">Ressources numériques pédagogiques</a></li>'
+                        '<li><a href="https://www.mediatheque.ch/fr/ressources-ligne-70.html">Risorse online</a></li>'
+                        '<li><a href="https://www.mediatheque.ch/fr/journaux-articles-88.html">Stampa online</a></li>'
+                        '<li><a href="https://www.mediatheque.ch/fr/ressources-ligne-autres-documents-252.html">Risorse digitali didattiche</a></li>'
                         "</ul>"
                     ),
                 },
@@ -450,15 +567,15 @@ HOMEPAGE_BY_CODE = {
                 },
                 {
                     "language": "en",
-                    "value": '<h4 class="text-center">Bienvenue dans le catalogue RERO+ Valais</h4><h4 class="text-center">Mille et une connaissances à portée de clic</h4><p class="mt-3 text-center"><a href="/help/public/">Aide</a></p>',
+                    "value": '<h4 class="text-center">Welcome to the RERO+ Valais catalogue</h4><h4 class="text-center">A thousand and one pieces of knowledge a click away</h4><p class="mt-3 text-center"><a href="/help/public/">Help</a></p>',
                 },
                 {
                     "language": "de",
-                    "value": '<h4>Willkommen im Katalog RERO+ Wallis</h4><h4>Unendliches Wissen nur einen Klick entfernt</h4><p class="mt-3 text-center"><a href="/help/public/">Hilfe</a></p>',
+                    "value": '<h4 class="text-center">Willkommen im Katalog RERO+ Wallis</h4><h4 class="text-center">Unendliches Wissen nur einen Klick entfernt</h4><p class="mt-3 text-center"><a href="/help/public/">Hilfe</a></p>',
                 },
                 {
                     "language": "it",
-                    "value": '<h4>Bienvenue dans le catalogue RERO+ Valais</h4><h4>Mille et une connaissances à portée de clic</h4><p class="mt-3 text-center"><a href="/help/public/">Aide</a></p>',
+                    "value": '<h4 class="text-center">Benvenuti nel catalogo RERO+ Vallese</h4><h4 class="text-center">Mille e una conoscenza a portata di clic</h4><p class="mt-3 text-center"><a href="/help/public/">Aiuto</a></p>',
                 },
             ],
             "right": [
@@ -483,18 +600,18 @@ HOMEPAGE_BY_CODE = {
                 {
                     "language": "en",
                     "value": (
-                        "<h5>Catalogues collectifs</h5>"
+                        "<h5>Union catalogues</h5>"
                         '<ul class="list-unstyled">'
-                        '<li><a href="/">Tout Rero+</a></li>'
-                        '<li><a href="https://www.bibliovalais-cbv.biz/NetBiblio/">Bibliothèques valaisannes</a></li>'
-                        '<li><a href="https://swisscovery.ch/discovery/search?vid=41SLSP_NETWORK:VU1_UNION&lang=fr">Swisscovery</a></li>'
+                        '<li><a href="/">All Rero+</a></li>'
+                        '<li><a href="https://www.bibliovalais-cbv.biz/NetBiblio/">Valais libraries</a></li>'
+                        '<li><a href="https://swisscovery.ch/discovery/search?vid=41SLSP_NETWORK:VU1_UNION&lang=en">Swisscovery</a></li>'
                         "</ul>"
-                        "<h5>Autres catalogues</h5>"
+                        "<h5>Other catalogues</h5>"
                         '<ul class="list-unstyled">'
                         '<li><a href="https://www.vallesiana.ch/#!search">Vallesiana</a></li>'
-                        '<li><a href="https://renouvaud1.primo.exlibrisgroup.com/discovery/search?vid=41BCULAUSA_LIB:VU2&lang=fr">Renouvaud</a></li>'
-                        '<li><a href="https://helveticall.ch/discovery/search?vid=41SNL_51_INST:helveticall&lang=fr">HelveticAll</a></li>'
-                        '<li><a href="https://www.e-rara.ch/?lang=fr">E-rara.ch</a></li>'
+                        '<li><a href="https://renouvaud1.primo.exlibrisgroup.com/discovery/search?vid=41BCULAUSA_LIB:VU2&lang=en">Renouvaud</a></li>'
+                        '<li><a href="https://helveticall.ch/discovery/search?vid=41SNL_51_INST:helveticall&lang=en">HelveticAll</a></li>'
+                        '<li><a href="https://www.e-rara.ch/?lang=en">E-rara.ch</a></li>'
                         "</ul>"
                     ),
                 },
@@ -519,18 +636,18 @@ HOMEPAGE_BY_CODE = {
                 {
                     "language": "it",
                     "value": (
-                        "<h5>Catalogues collectifs</h5>"
+                        "<h5>Cataloghi collettivi</h5>"
                         '<ul class="list-unstyled">'
-                        '<li><a href="/">Tout Rero+</a></li>'
+                        '<li><a href="/">Tutto Rero+</a></li>'
                         '<li><a href="https://www.bibliovalais-cbv.biz/NetBiblio/">Biblioteche vallesane</a></li>'
-                        '<li><a href="https://swisscovery.ch/discovery/search?vid=41SLSP_NETWORK:VU1_UNION&lang=fr">Swisscovery</a></li>'
+                        '<li><a href="https://swisscovery.ch/discovery/search?vid=41SLSP_NETWORK:VU1_UNION&lang=it">Swisscovery</a></li>'
                         "</ul>"
                         "<h5>Altri cataloghi</h5>"
                         '<ul class="list-unstyled">'
                         '<li><a href="https://www.vallesiana.ch/#!search">Vallesiana</a></li>'
-                        '<li><a href="https://renouvaud1.primo.exlibrisgroup.com/discovery/search?vid=41BCULAUSA_LIB:VU2&lang=fr">Renouvaud</a></li>'
-                        '<li><a href="https://helveticall.ch/discovery/search?vid=41SNL_51_INST:helveticall&lang=fr">HelveticAll</a></li>'
-                        '<li><a href="https://www.e-rara.ch/?lang=fr">E-rara.ch</a></li>'
+                        '<li><a href="https://renouvaud1.primo.exlibrisgroup.com/discovery/search?vid=41BCULAUSA_LIB:VU2&lang=it">Renouvaud</a></li>'
+                        '<li><a href="https://helveticall.ch/discovery/search?vid=41SNL_51_INST:helveticall&lang=it">HelveticAll</a></li>'
+                        '<li><a href="https://www.e-rara.ch/?lang=it">E-rara.ch</a></li>'
                         "</ul>"
                     ),
                 },
