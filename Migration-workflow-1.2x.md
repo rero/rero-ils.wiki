@@ -671,6 +671,11 @@ for uuid in Organisation.get_all_ids():
 print("Done.")
 ```
 
+### enable new task
+```bash
+uv run invenio reroils scheduler enable-tasks -n celery.delete-inactive-patrons -v
+```
+
 ### Zabbix
 Update Zabbix monitoring Templates ES --> Search
 
