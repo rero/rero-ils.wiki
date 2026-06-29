@@ -53,8 +53,8 @@ INVENIO_SQLALCHEMY_DATABASE_URI="$INVENIO_SQLALCHEMY_DATABASE_URI?options=-c%20s
 
 ### load slogan, html block, placeholders for the 3 organisations in the data (github.com/rero/rero-ils/pull/4112)
 
-```pythonfrom logging import getLogger
-
+```python
+from logging import getLogger
 from rero_ils.modules.organisations.api import Organisation
 
 LOGGER = getLogger("migration")
