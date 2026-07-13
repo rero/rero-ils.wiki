@@ -1,5 +1,11 @@
 ## `v1.30.0`
 
+### Alembic (Invenio)
+
+```bash
+uv run invenio alembic upgrade
+````
+
 ### API Harvester
 ```bash
 uv run invenio reroils api-harvester add-source VS-MEMO --url https://archives.memovs.ch/docs/api/ --classname rero_ils.modules.api_harvester.memovs.api.ApiMemovs --code memovs --update --setting location_pid=21 --setting item_type_pid=85
