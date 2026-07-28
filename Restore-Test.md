@@ -15,7 +15,7 @@ chown -R ubuntu:ubuntu /network/nfs/files/*
 
 ### Corrections
 ```bash
-uv run /network/nfs/data_ils/ils/scripts/correct_mef.py reroils utils correct-wrong-pids -t notif -v -c
+uv run /network/nfs/data_ils/ils/scripts/correct.py reroils utils correct-wrong-pids -t notif -v -c
 ```
 
 ### Restart Scheduler
