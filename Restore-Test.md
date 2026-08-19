@@ -10,7 +10,12 @@ rsync -avr --delete /network/nfs/files_prod/ /network/nfs/files/  --exclude=lost
 chown -R ubuntu:ubuntu /network/nfs/files/*
 ```
 
-### DB barnabe
+### DB ilstestdb
+ssh root@10.247.5.12
+/rero/scripts/backup/refresh_db_from_avensen_with_dump_to_data_dir.sh
+
+
+### DB barnabe (old)
 /rero/scripts/backup/refresh_db_from_avensen_to_data_dir.sh
 
 ### Corrections
