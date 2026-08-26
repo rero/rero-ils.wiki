@@ -14,6 +14,10 @@ uv run invenio reroils api-harvester add-source VS-MEMO --url https://archives.m
 uv run invenio reroils api-harvester harvest -n VS-MEMO -v -f 1990-01-01 2>&1 |tee /network/nfs/data_ils/ils/test/logs/memovs.log
 ```
 
+### Cache
+
+Change the variable for cache : "INVENIO_CACHE_TYPE=redis" -> "INVENIO_CACHE_TYPE=RedisCache"
+
 ## `v1.28.0` --> `v1.29.0`
 
 
