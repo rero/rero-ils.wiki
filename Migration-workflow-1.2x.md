@@ -88,12 +88,11 @@ Templates only apply to new indices. Existing indices keep their shard count unt
 Use the production PIDs for the location and the item type:
 
 ```bash
-invenio reroils api-harvester add-source VS-MEMO \
-  -U https://archives.memovs.ch/docs/api/ \
-  -n rero_ils.modules.api_harvester.memovs.api.ApiMemovs \
-  -c memovs \
-  -s location_pid=<PID> -s item_type_pid=<PID>
+# verify "Archives audiovisuelles" location pid
+uv run invenio reroils api-harvester add-source VS-MEMO --url https://archives.memovs.ch/docs/api/ --classname rero_ils.modules.api_harvester.memovs.api.ApiMemovs --code memovs --update --setting location_pid=1223 --setting item_type_pid=67
 invenio reroils api-harvester info
+
+uv run invenio reroils api-harvester harvest -n VS-MEMO -v -f 1990-01-01 2>&1 |tee /network/nfs/data_ils/ils/test/logs/memovs.log
 ```
 
 ### 6. Scheduled tasks
@@ -105,12 +104,7 @@ invenio reroils scheduler enable-tasks -n celery.harvest-vs-memo -n celery.delet
 ```
 
 ### API Harvester
-```bash
-# verify "Archives audiovisuelles" location pid
-uv run invenio reroils api-harvester add-source VS-MEMO --url https://archives.memovs.ch/docs/api/ --classname rero_ils.modules.api_harvester.memovs.api.ApiMemovs --code memovs --update --setting location_pid=1223 --setting item_type_pid=67
 
-uv run invenio reroils api-harvester harvest -n VS-MEMO -v -f 1990-01-01 2>&1 |tee /network/nfs/data_ils/ils/test/logs/memovs.log
-```
 
 ### Delete old MEMOVS
 ```bash
