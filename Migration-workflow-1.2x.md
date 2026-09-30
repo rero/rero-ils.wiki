@@ -17,7 +17,6 @@ uv run invenio reroils api-harvester harvest -n VS-MEMO -v -f 1990-01-01 2>&1 |t
 ### Environment
 
 - Change the variable for cache : "INVENIO_CACHE_TYPE=redis" -> "INVENIO_CACHE_TYPE=RedisCache"
-- Add `OAUTH2SERVER_AUTHORIZE_TEMPLATE = "rero_ils/oauth/authorize.html"`
 
 ## `v1.28.0` --> `v1.29.0`
 
