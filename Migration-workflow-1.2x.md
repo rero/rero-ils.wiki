@@ -112,6 +112,21 @@ uv run invenio reroils api-harvester add-source VS-MEMO --url https://archives.m
 uv run invenio reroils api-harvester harvest -n VS-MEMO -v -f 1990-01-01 2>&1 |tee /network/nfs/data_ils/ils/test/logs/memovs.log
 ```
 
+### Delete old MEMOVS
+```bash
+# dry run, keeping the PIDs listed in the xlsx keep-list
+uv run --with openpyxl /network/nfs/data_ils/ils/scripts/memovs/delete_memovs_records.py \
+    reroils utils delete-memovs --mode old \
+    --keep-file /network/nfs/data_ils/ils/scripts/memovs/Notice_Rero_a_garder.xlsx
+
+# commit, backing up every deleted record and logging results to xlsx
+uv run --with openpyxl /network/nfs/data_ils/ils/scripts/memovs/delete_memovs_records.py \
+    reroils utils delete-memovs --mode old \
+    --keep-file /network/nfs/data_ils/ils/scripts/memovs/Notice_Rero_a_garder.xlsx \
+    --save /network/nfs/data_ils/ils/scripts/memovs/memovs_backup.json \
+    --log /network/nfs/data_ils/ils/scripts/memovs/memovs_delete.xlsx -c
+```
+
 ### Environment
 
 - Change the variable for cache : "INVENIO_CACHE_TYPE=redis" -> "INVENIO_CACHE_TYPE=RedisCache"
