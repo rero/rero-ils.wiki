@@ -2,6 +2,10 @@
 
 ## Before deployment
 
+### Environment
+
+- Change the variable for cache : "INVENIO_CACHE_TYPE=redis" -> "INVENIO_CACHE_TYPE=RedisCache"
+
 ### 1. Check the issues against their holdings (blocking)
 
 Issues must now have the same location and circulation category as their serial holdings. This is checked on every commit, including during circulation. An issue that does not match can no longer be checked out or checked in.
@@ -120,10 +124,6 @@ uv run --with openpyxl /network/nfs/data_ils/ils/scripts/memovs/delete_memovs_re
     --save /network/nfs/data_ils/ils/scripts/memovs/memovs_backup.json \
     --log /network/nfs/data_ils/ils/scripts/memovs/memovs_delete.xlsx -c
 ```
-
-### Environment
-
-- Change the variable for cache : "INVENIO_CACHE_TYPE=redis" -> "INVENIO_CACHE_TYPE=RedisCache"
 
 ### Flask wiki
 
