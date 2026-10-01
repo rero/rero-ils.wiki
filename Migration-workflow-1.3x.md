@@ -71,10 +71,23 @@ echo 'from invenio_search.proxies import current_search; print(list(current_sear
 
 # new fields: items.harvested, patron_transactions.transaction_library
 uv run invenio reroils index update_mapping
-
+```
+```python
 # the library of a fee is now the item's owning library
-uv run invenio reroils index reindex -t pttr --yes-i-know
-uv run invenio reroils index run -d -c 4
+from rero_ils.modules.patron_transactions.api import PatronTransactionsSearch, PatronTransaction
+s = PatronTransactionsSearch()
+pids = [hit.pid for hit in s.filter('term', status='open').source('pid').scan()]
+errors = []
+total = len(pids)
+for idx, pid in enumerate(pids, 1):
+    pttr = PatronTransaction.get_record_by_pid(pid)
+    try:
+        pttr.reindex()
+        print(f'{idx}/{total}', end='\r')
+    except Exception as err:
+        #raise(err)
+        print(f'error: {pid}', err)
+        errors.append(pid)
 ```
 
 ## After deployment (Memovs)
