@@ -6,7 +6,7 @@
 
 - Change the variable for cache : "INVENIO_CACHE_TYPE=redis" -> "INVENIO_CACHE_TYPE=RedisCache"
 
-### 1. Check the issues against their holdings (blocking)
+### Check the issues against their holdings (blocking)
 
 Issues must now have the same location and circulation category as their serial holdings. This is checked on every commit, including during circulation. An issue that does not match can no longer be checked out or checked in.
 
@@ -52,49 +52,41 @@ for item_pid, hold_pid, item_loc, hold_loc, item_type, hold_type in rows:
 print(f"{len(rows)} divergent issues")
 ```
 
-Fix every issue it reports before deploying, for example by saving the parent holdings again.
+Fix every issue it reports before deploying, for example by saving the item from the professional interface.
 
-### 2. Coordinate the deployment
-
-- The item CSV export has moved from `/api/items/?format=csv` to the export endpoint, which also offers XLSX.
-- Tell the migration team that every new patron now receives a welcome email, including patrons created by a bulk load.
 
 ## Deployment
 
-### 3. Database
+### Database
 
 ```bash
 invenio alembic upgrade
 ```
 
-### 4. Search index
+### Search index
 
 ```bash
 # ES templates: operation_logs goes from 8 to 2 shards; migrations goes to 1 shard / 1 replica
 echo 'from invenio_search.proxies import current_search; print(list(current_search.put_templates()))' | invenio shell
 
 # new fields: items.harvested, patron_transactions.transaction_library
-invenio reroils index update_mapping -a items -a patron_transactions
+uv run invenio reroils index update_mapping
 
 # the library of a fee is now the item's owning library
-invenio reroils index reindex -t pttr --yes-i-know
-invenio reroils index run -d -c 4
+uv run invenio reroils index reindex -t pttr --yes-i-know
+uv run invenio reroils index run -d -c 4
 ```
-
-Templates only apply to new indices. Existing indices keep their shard count until they are rebuilt.
-
-> `scripts/update` calls `invenio reroils utils update_mapping`, but the command lives in the `index` group. Run the commands above by hand.
 
 ## After deployment (Memovs)
 
-### 5. Harvester configuration
+### Harvester configuration
 
 Use the production PIDs for the location and the item type:
 
 ```bash
 # verify "Archives audiovisuelles" location pid
 uv run invenio reroils api-harvester add-source VS-MEMO --url https://archives.memovs.ch/docs/api/ --classname rero_ils.modules.api_harvester.memovs.api.ApiMemovs --code memovs --update --setting location_pid=1223 --setting item_type_pid=67
-invenio reroils api-harvester info
+uv run invenio reroils api-harvester info
 
 uv run invenio reroils api-harvester harvest -n VS-MEMO -v -f 1990-01-01 2>&1 |tee /network/nfs/data_ils/ils/test/logs/memovs.log
 ```
