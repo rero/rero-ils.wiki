@@ -119,5 +119,4 @@ uv run --with openpyxl /network/nfs/data_ils/ils/scripts/memovs/delete_memovs_re
 
 ### Flask wiki
 
-- Create the `editor` role, which now opens the help edition (`Permission(RoleNeed("editor"))`): `invenio roles create editor`.
 - Reindex the wiki search: `invenio flask_wiki init-index && invenio flask_wiki index`
