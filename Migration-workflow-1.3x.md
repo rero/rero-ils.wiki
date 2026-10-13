@@ -60,14 +60,14 @@ Fix every issue it reports before deploying, for example by saving the item from
 ### Database
 
 ```bash
-invenio alembic upgrade
+uv run invenio alembic upgrade
 ```
 
 ### Search index
 
 ```bash
 # ES templates: operation_logs goes from 8 to 2 shards; migrations goes to 1 shard / 1 replica
-echo 'from invenio_search.proxies import current_search; print(list(current_search.put_templates()))' | invenio shell
+echo 'from invenio_search.proxies import current_search; print(list(current_search.put_templates()))' | uv run invenio shell
 
 # new fields: items.harvested, patron_transactions.transaction_library
 uv run invenio reroils index update_mapping
@@ -109,7 +109,7 @@ uv run invenio reroils api-harvester harvest -n VS-MEMO -v -f 1990-01-01 2>&1 |t
 The tasks are created disabled. Enable them once the harvesting should start:
 
 ```bash
-invenio reroils scheduler enable-tasks -n celery.harvest-vs-memo -n celery.delete-vs-memo -v
+uv run invenio reroils scheduler enable-tasks -n celery.harvest-vs-memo -n celery.delete-vs-memo -v
 ```
 
 ### API Harvester
@@ -132,4 +132,4 @@ uv run --with openpyxl /network/nfs/data_ils/ils/scripts/memovs/delete_memovs_re
 
 ### Flask wiki
 
-- Reindex the wiki search: `invenio flask_wiki init-index && invenio flask_wiki index`
+- Reindex the wiki search: `uv run invenio flask_wiki init-index && uv run invenio flask_wiki index`
