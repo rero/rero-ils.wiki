@@ -1,6 +1,6 @@
 ## `v1.30.1` --> `v2.0.0`
 
-### Anonymise notification logs
+### Anonymise notification logs (https://github.com/rero/rero-ils/pull/4315)
 
 ```python
 """Anonymize the notification logs of already anonymized loans.
