@@ -15,8 +15,9 @@ invenio reroils index queue init
 invenio index delete loans-loan-v1.0.0 --force --yes-i-know
 ```
 
-#### Remote reindex
+#### Remote reindex [5h]
 
+Duration: operation_logs-2026(0:34:48), documents(0:17:08), hodings(0:05:12), items(0:08:39), loans(0:16:03) 
 ```python
 import time
 
