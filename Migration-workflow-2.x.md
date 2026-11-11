@@ -6,6 +6,14 @@ Update the configuration on the opensearch cluster: `reindex.remote.allowlist: [
 
 Update the config: `INVENIO_SEARCH_HOSTS`.
 
+#### Clear organisation cache
+```python
+from rero_ils.theme.views import current_cache
+
+current_cache.delete('organisation_by_viewcode:nj')
+current_cache.delete('organisation_by_viewcode:bulle')
+current_cache.delete('organisation_by_viewcode:rbnj')
+```
 #### Create indexes
 
 ```bash
