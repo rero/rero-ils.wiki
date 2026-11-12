@@ -79,7 +79,7 @@ def reindex(source, dest, size=1000):
     task = new.reindex(
         body={
             "source": {"remote": REMOTE, "index": source, "size": size},
-            "dest": {"index": dest},
+            "dest": {"index": dest, "version_type": "external"},
         },
         wait_for_completion=False,
     )["task"]
