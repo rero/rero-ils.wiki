@@ -112,7 +112,7 @@ for alias in sorted(current_search.mappings):
 # 2. The operation logs, only in the search engine: one index per year,
 #    created from the operation_logs template. 2025 first, then the other
 #    years in order.
-FIRST_OPERATION_LOGS = "operation_logs-2025"
+FIRST_OPERATION_LOGS = "operation_logs-2026"
 operation_logs = sorted(i["index"] for i in old.cat.indices(index="operation_logs-*", format="json"))
 for name in sorted(operation_logs, key=lambda name: name != FIRST_OPERATION_LOGS):
     if not new.indices.exists(index=name):
