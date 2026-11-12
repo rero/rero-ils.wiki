@@ -5,6 +5,16 @@
 Update the configuration on the opensearch cluster: `reindex.remote.allowlist: ["10.247.6.41:9200", "10.247.6.42:9200", "10.247.6.43:9200"]`
 
 Update the config: `INVENIO_SEARCH_HOSTS`.
+#### Cluster configuration
+
+```python
+from invenio_app.factory import create_api
+from invenio_search import current_search_client
+with create_api().app_context():
+    current_search_client.cluster.put_settings(
+        body={"persistent": {"indices.query.bool.max_clause_count": 65536}})
+    print(current_search_client.cluster.get_settings(flat_settings=True)["persistent"])
+```
 
 #### Clear organisation cache
 ```python
