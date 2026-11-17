@@ -41,7 +41,7 @@ print(FileInstance.query.filter(FileInstance.uri.like(f"{NEW}/%")).count())
 
 ### DB ilstestdb
 ssh root@10.247.5.12
-/rero/scripts/backup/refresh_db_from_avensen_with_dump_to_data_dir.sh
+/rero/scripts/backup/refresh_db_from_avensen_with_dump_from_data_dir.sh
 
 
 ### DB barnabe (old)
