@@ -181,3 +181,5 @@ for chunk in batched(loan_pids, 1000):
 OperationLogsSearch.flush_and_refresh()
 print(f"Anonymized notification logs: {updated}")
 ```
+
+### Active the es snapshots
