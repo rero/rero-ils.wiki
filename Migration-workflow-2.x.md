@@ -2,7 +2,7 @@
 
 ### Opensearch3
 
-Update the configuration on the opensearch cluster: `reindex.remote.allowlist: ["10.247.6.41:9200", "10.247.6.42:9200", "10.247.6.43:9200"]`
+Update the configuration on the opensearch cluster: `reindex.remote.allowlist: []`
 
 Update the config: `INVENIO_SEARCH_HOSTS`.
 #### Cluster configuration
