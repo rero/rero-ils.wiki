@@ -46,9 +46,9 @@ from opensearchpy import OpenSearch
 from rero_ils.modules.migrations.api import Migration
 
 # Old Elasticsearch 7 cluster: listed in reindex.remote.allowlist of the new one.
-OLD_HOSTS = ["10.247.6.41:9200", "10.247.6.42:9200", "10.247.6.43:9200"]
+OLD_HOSTS = []
 REMOTE = {
-    "host": "http://10.247.6.41:9200",
+    "host": "",
     "socket_timeout": "5m",
     "connect_timeout": "30s",
 }
