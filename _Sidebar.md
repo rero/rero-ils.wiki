@@ -12,7 +12,6 @@
     - [[Troubleshooting|Troubleshooting]]
 - For Developers:
     - [dev-resources](https://github.com/rero/developer-resources)
-    - [[Migration workflow 2.x|Migration-workflow-2.x]]
     - [[Migration workflow 1.3x|Migration-workflow-1.3x]]
     - [[Migration workflow 1.2x|Migration-workflow-1.2x]]
     - [[Migration workflow 1.1x|Migration-workflow-1.1x]]
