@@ -9,7 +9,6 @@
       - [Users](Public-demo-help#users)
       - [Circulation](Public-demo-help#circulation)
       - [Authorities](Public-demo-help#authorities)
-    - [[Troubleshooting|Troubleshooting]]
 - For Developers:
     - [dev-resources](https://github.com/rero/developer-resources)
     - [[Migration workflow 1.3x|Migration-workflow-1.3x]]
